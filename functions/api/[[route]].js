@@ -174,6 +174,8 @@ export async function onRequest(context) {
       if (market) { q += ' AND market=?'; args.push(market); }
       if (priority) { q += ' AND priority=?'; args.push(priority); }
       if (search) { q += ' AND (name LIKE ? OR company LIKE ? OR email LIKE ? OR country LIKE ?)'; args.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`); }
+      const followup = url.searchParams.get('followup') || '';
+      if (followup === '1') { q += " AND followup_date != ''"; }
       const countQ = q.replace('SELECT *', 'SELECT COUNT(*) as n');
       const [{ results }, countRow] = await Promise.all([
         env.DB.prepare(q + ' ORDER BY added DESC LIMIT ? OFFSET ?').bind(...args, limit, offset).all(),
@@ -377,7 +379,7 @@ export async function onRequest(context) {
       env.DB.prepare("SELECT priority, COUNT(*) as n FROM contacts GROUP BY priority").all(),
       env.DB.prepare('SELECT COUNT(*) as n FROM emails_sent WHERE sent_at > ?').bind(now() - 7*86400000).first(),
       env.DB.prepare('SELECT COUNT(*) as n FROM contacts WHERE added > ?').bind(now() - 7*86400000).first(),
-      env.DB.prepare("SELECT id,name,company,status,priority,followup_date FROM contacts WHERE followup_date != '' AND followup_date <= ? ORDER BY followup_date ASC LIMIT 10").bind(today).all(),
+      env.DB.prepare("SELECT id,name,company,status,priority,followup_date FROM contacts WHERE followup_date != '' AND followup_date <= ? ORDER BY followup_date ASC LIMIT 50").bind(today).all(),
     ]);
     return json({
       total: total.n,

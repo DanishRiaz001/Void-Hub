@@ -219,6 +219,7 @@ tr.selected td{background:rgba(215,255,63,.07)}
     <div class="nav-section">
       <div class="nav-label">Contacts</div>
       <div class="nav-item" onclick="nav('contacts');closeSidebar()"><span class="nav-icon">👤</span> All Contacts <span class="nav-badge" id="nb-total">0</span></div>
+      <div class="nav-item" onclick="nav('followups');closeSidebar()"><span class="nav-icon">📅</span> Follow-Ups <span class="nav-badge" id="nb-followups" style="display:none;background:rgba(220,38,38,.12);color:var(--red);border-color:rgba(220,38,38,.2)">0</span></div>
       <div class="nav-item" onclick="nav('import');closeSidebar()"><span class="nav-icon">📥</span> Import</div>
       <div class="nav-item" onclick="nav('prospect');closeSidebar()"><span class="nav-icon">🔍</span> Prospect Search</div>
     </div>
@@ -331,7 +332,17 @@ async function loadContacts(params={}) {
   contacts = data.results || data;
   totalContacts = data.total || contacts.length;
   document.getElementById('nb-total').textContent = totalContacts;
+  updateFollowupNavBadge();
   return contacts;
+}
+
+function updateFollowupNavBadge() {
+  const today = new Date().toISOString().slice(0,10);
+  const overdue = contacts.filter(c=>c.followup_date && c.followup_date <= today).length;
+  const badge = document.getElementById('nb-followups');
+  if (!badge) return;
+  if (overdue > 0) { badge.textContent = overdue; badge.style.display = ''; }
+  else badge.style.display = 'none';
 }
 async function loadTemplates() { templates = await api('templates'); return templates; }
 async function checkGmail() {
@@ -344,13 +355,13 @@ async function checkGmail() {
 }
 
 // ── NAVIGATION ────────────────────────────────────────────────────────────────
-const PAGE_TITLES = {dashboard:'Dashboard',contacts:'All Contacts',import:'Import Contacts',prospect:'Prospect Search',products:'Products',compose:'Compose Email',bulk:'Bulk Email',sent:'Sent Emails',templates:'Email Templates',activity:'Activity Log',settings:'Settings'};
+const PAGE_TITLES = {dashboard:'Dashboard',contacts:'All Contacts',import:'Import Contacts',followups:'Follow-Ups',prospect:'Prospect Search',products:'Products',compose:'Compose Email',bulk:'Bulk Email',sent:'Sent Emails',templates:'Email Templates',activity:'Activity Log',settings:'Settings'};
 
 async function nav(page) {
   currentPage = page;
   selectedIds.clear();
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
-  const navMap = {dashboard:0,activity:1,contacts:2,import:3,prospect:4,products:5,compose:6,bulk:7,sent:8,templates:9,settings:10,};
+  const navMap = {dashboard:0,activity:1,contacts:2,followups:3,import:4,prospect:5,products:6,compose:7,bulk:8,sent:9,templates:10,settings:11,};
   const items = document.querySelectorAll('.nav-item');
   if (navMap[page] !== undefined) items[navMap[page]]?.classList.add('active');
   document.getElementById('page-title').textContent = PAGE_TITLES[page] || page;
@@ -360,6 +371,7 @@ async function nav(page) {
   if (page==='dashboard') await renderDashboard();
   else if (page==='contacts') await renderContacts();
   else if (page==='import') renderImport();
+  else if (page==='followups') await renderFollowups();
   else if (page==='prospect') await renderProspect();
   else if (page==='products') await renderProducts();
   else if (page==='compose') await renderCompose();
@@ -476,9 +488,13 @@ function filterContactsTable() {
   list.sort((a,b)=>{ const va=a[sortKey]||'',vb=b[sortKey]||''; return sortDir*(va<vb?-1:va>vb?1:0); });
   const body = document.getElementById('contacts-body');
   const cnt = document.getElementById('contacts-count');
-  if (body) body.innerHTML = list.map(c=>`<tr onclick="openPanel('${c.id}')" class="${selectedIds.has(c.id)?'selected':''}">
+  const _today = new Date().toISOString().slice(0,10);
+  if (body) body.innerHTML = list.map(c=>{
+    const fu = c.followup_date;
+    const fuBadge = fu ? `<span title="Follow-up: ${fu}" style="font-size:10px;padding:1px 5px;border-radius:5px;font-weight:700;background:${fu<_today?'rgba(220,38,38,.1)':fu===_today?'rgba(217,119,6,.1)':'rgba(37,99,235,.07)'};color:${fu<_today?'var(--red)':fu===_today?'var(--orange)':'var(--blue)'};border:1px solid ${fu<_today?'rgba(220,38,38,.2)':fu===_today?'rgba(217,119,6,.2)':'rgba(37,99,235,.12)'}">📅 ${fu===_today?'Today':fu<_today?'Overdue':fu}</span>` : '';
+    return `<tr onclick="openPanel('${c.id}')" class="${selectedIds.has(c.id)?'selected':''}">
           <td onclick="event.stopPropagation()"><input type="checkbox" ${selectedIds.has(c.id)?'checked':''} onchange="toggleSelect('${c.id}',this.checked)" style="width:14px;height:14px;cursor:pointer"></td>
-          <td><strong>${esc(c.name)}</strong></td>
+          <td><strong>${esc(c.name)}</strong>${fuBadge?'<br>'+fuBadge:''}</td>
           <td>${esc(c.company)}</td>
           <td><a href="mailto:${c.email}" onclick="event.stopPropagation()" style="color:var(--blue)">${c.email||'—'}</a></td>
           <td>${c.market||'—'}</td>
@@ -491,7 +507,7 @@ function filterContactsTable() {
               <button class="btn btn-red btn-xs" onclick="deleteContact('${c.id}')">✕</button>
             </div>
           </td>
-        </tr>`).join('') || `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--fg2)">No contacts found</td></tr>`;
+        </tr>`;}).join('') || `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--fg2)">No contacts found</td></tr>`;
   if (cnt) cnt.textContent = `${list.length} contacts`;
 }
 
@@ -755,7 +771,16 @@ function openPanel(id) {
       <button class="btn btn-red btn-sm" onclick="closePanel();deleteContact('${c.id}')">🗑 Delete</button>
     </div>
     ${c.followup_date?`<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?'rgba(255,79,79,.1)':'rgba(215,255,63,.06)'};border:1px solid ${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?'rgba(255,79,79,.3)':'rgba(215,255,63,.2)'};border-radius:8px;font-size:12px"><span>📅</span><span style="flex:1"><strong>Follow-Up:</strong> ${c.followup_date}${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?' <span style="color:var(--red);font-weight:700">OVERDUE</span>':''}</span><button class="btn btn-ghost btn-xs" onclick="clearFollowup('${c.id}')">✕</button></div>`:''}
-    <div style="margin-bottom:14px"><label style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;display:block;margin-bottom:6px">Set Follow-Up Date</label><div style="display:flex;gap:6px"><input type="date" id="panel-followup" value="${esc(c.followup_date||'')}" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--fg);flex:1"><button class="btn btn-ghost btn-sm" onclick="saveFollowup('${c.id}')">Save</button></div></div>
+    <div style="margin-bottom:14px">
+      <label style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;display:block;margin-bottom:6px">Set Follow-Up Date</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input type="date" id="panel-followup" value="${esc(c.followup_date||'')}" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--fg);flex:1">
+        <button class="btn btn-ghost btn-sm" onclick="saveFollowup('${c.id}')">Save</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${[['Tomorrow',1],['+3 days',3],['+1 week',7],['+2 weeks',14],['+1 month',30]].map(([label,days])=>`<button class="btn btn-ghost btn-xs" onclick="quickFollowup('${c.id}',${days})">${label}</button>`).join('')}
+      </div>
+    </div>
     <div class="card" style="margin-bottom:12px">
       <div class="card-title">Update Status</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -1418,6 +1443,18 @@ async function saveFollowup(id) {
   await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify({...c,followup_date:date})});
   c.followup_date = date;
   toast(date ? `Follow-up set for ${date}` : 'Follow-up cleared','📅');
+  updateFollowupNavBadge();
+  openPanel(id);
+}
+
+async function quickFollowup(id, days) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  const date = new Date(Date.now() + days*86400000).toISOString().slice(0,10);
+  await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify({...c,followup_date:date})});
+  c.followup_date = date;
+  toast(`Follow-up set for ${date}`,'📅');
+  updateFollowupNavBadge();
   openPanel(id);
 }
 
@@ -1586,6 +1623,80 @@ async function applyHunterEmail(contactId, email) {
 
 // ── PROSPECT SEARCH ───────────────────────────────────────────────────────────
 const PROSPECT_COUNTRIES = ['Afghanistan','Albania','Algeria','Argentina','Australia','Austria','Bahrain','Bangladesh','Belgium','Brazil','Bulgaria','Canada','Chile','China','Colombia','Croatia','Czech Republic','Denmark','Egypt','Finland','France','Germany','Greece','Hungary','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Japan','Jordan','Kuwait','Lebanon','Malaysia','Mexico','Morocco','Netherlands','New Zealand','Nigeria','Norway','Oman','Pakistan','Philippines','Poland','Portugal','Qatar','Romania','Russia','Saudi Arabia','Serbia','Singapore','South Africa','South Korea','Spain','Sweden','Switzerland','Thailand','Tunisia','Turkey','UAE','Ukraine','United Kingdom','United States','Vietnam'];
+// ── FOLLOW-UPS ────────────────────────────────────────────────────────────────
+async function renderFollowups() {
+  await loadContacts();
+  const today = new Date().toISOString().slice(0,10);
+  const in7 = new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  const in30 = new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+
+  const all = contacts.filter(c=>c.followup_date).sort((a,b)=>a.followup_date.localeCompare(b.followup_date));
+  const overdue = all.filter(c=>c.followup_date < today);
+  const dueToday = all.filter(c=>c.followup_date === today);
+  const thisWeek = all.filter(c=>c.followup_date > today && c.followup_date <= in7);
+  const later = all.filter(c=>c.followup_date > in7);
+
+  const fuCard = (c) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="nav('contacts');setTimeout(()=>openPanel('${c.id}'),400)">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--fg)">${esc(c.name)}</div>
+        <div style="font-size:11px;color:var(--fg2)">${esc(c.company)}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:${c.followup_date<today?'var(--red)':c.followup_date===today?'var(--orange)':'var(--fg2)'}">${fmtFollowupDate(c.followup_date, today)}</div>
+        <span class="badge badge-${(c.status||'New').replace(/ /g,'-')}" style="font-size:9px">${c.status||'New'}</span>
+      </div>
+      <button class="btn btn-blue btn-xs" onclick="event.stopPropagation();closePanel();openComposeFor('${c.id}')">✉</button>
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();clearFollowupById('${c.id}')">✓ Done</button>
+    </div>`;
+
+  const section = (title, color, items) => items.length === 0 ? '' : `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title" style="color:${color}">${title} <span style="font-weight:400;font-size:10px;opacity:.7">${items.length}</span></div>
+      ${items.map(fuCard).join('')}
+    </div>`;
+
+  document.getElementById('content').innerHTML = `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+    <div style="font-size:13px;color:var(--fg2)">${all.length} contact${all.length!==1?'s':''} with follow-up dates</div>
+    <button class="btn btn-ghost" onclick="nav('contacts')">View All Contacts →</button>
+  </div>
+  ${all.length === 0 ? `
+  <div class="empty" style="padding:60px 20px">
+    <div style="font-size:40px;margin-bottom:16px">📅</div>
+    <div style="font-size:18px;font-weight:600;color:var(--fg);margin-bottom:8px">No follow-ups set</div>
+    <div style="color:var(--fg2);margin-bottom:20px">Open a contact's panel and set a follow-up date to track it here</div>
+    <button class="btn btn-acid" onclick="nav('contacts')">Go to Contacts</button>
+  </div>` : `
+  ${section('🔴 Overdue', 'var(--red)', overdue)}
+  ${section('🟠 Due Today', 'var(--orange)', dueToday)}
+  ${section('📅 This Week', 'var(--blue)', thisWeek)}
+  ${section('🗓 Later', 'var(--fg2)', later)}
+  `}`;
+}
+
+function fmtFollowupDate(date, today) {
+  if (date < today) {
+    const days = Math.round((new Date(today)-new Date(date))/86400000);
+    return days === 1 ? 'Yesterday' : `${days}d overdue`;
+  }
+  if (date === today) return 'Today';
+  const days = Math.round((new Date(date)-new Date(today))/86400000);
+  if (days === 1) return 'Tomorrow';
+  if (days <= 7) return `In ${days} days`;
+  return date;
+}
+
+async function clearFollowupById(id) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  await api(`contacts/${id}`, {method:'PUT', body: JSON.stringify({...c, followup_date:''})});
+  c.followup_date = '';
+  toast('Follow-up cleared ✓');
+  updateFollowupNavBadge();
+  renderFollowups();
+}
+
 // ── PRODUCTS ──────────────────────────────────────────────────────────────────
 let _products = [];
 const PRODUCT_CATEGORIES = ['Apparel','Outerwear','Knitwear','Accessories','Footwear','Medical Equipment','Surgical Instruments','Sportswear','Hosiery','Uniforms','Other'];
