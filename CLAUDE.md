@@ -1,5 +1,7 @@
 # VOID HUB — Claude Context
 
+> **New version planned.** The plan for the next version is in `docs/new-version`. For any work on it, read `docs/new-version/START_HERE.md` first and build in `/app`. Everything below describes the current (old) app only.
+
 B2B outreach CRM for VOID SUPPLY CO. (Pakistani streetwear manufacturer). Tracks retailer/boutique contacts across Europe, Scandinavia, North America. Sends emails via Gmail API. Deployed on Cloudflare Pages + D1.
 
 ## Stack

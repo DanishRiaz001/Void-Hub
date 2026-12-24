@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Today</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4B;text-decoration:none}a:hover{color:#08463A}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F2B134;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F3F6F5; color: #14201C; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<!--NAV-->
+<nav aria-label="Main" style="flex: 1 0 224px; box-sizing: border-box; padding: 24px 16px; background: #0E2A23; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 4px 12px 20px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Buyer Desk</div>
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #0E2A23; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span>Today</span></a>
+<a href="FindBuyers.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Find buyers</span></a>
+<a href="Leads.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.5-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"></path></svg><span>Leads</span></a>
+<a href="Messages.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg><span>Messages</span></a>
+<a href="Products.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 2-2.500 3-4 3S9 6 8 4z"></path></svg><span>Products</span></a>
+<a href="Orders.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg><span>Orders</span></a>
+<div style="margin-top: auto; padding: 20px 12px 0; font-size: 14px; color: #B5CAC3">Sample data shown</div>
+</nav>
+<!--/NAV-->
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px 40px 48px; display: flex; flex-direction: column; gap: 28px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div>
+<div style="color: #51635D; font-weight: 500">Monday 28 December</div>
+<h1 style="margin: 4px 0 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Three jobs need you today</h1>
+</div>
+<a href="FindBuyers.dc.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: #0B5D4B; color: #FFFFFF; font-weight: 600">Find new buyers</a>
+</header>
+
+<section aria-label="Jobs for you" style="background: #FFFFFF; border-radius: 18px; padding: 8px 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 0; border-bottom: 1px solid #E1E8E5">
+<div style="flex: 0 0 72px; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em">4</div>
+<div style="flex: 1 1 260px"><div style="font-size: 19px; font-weight: 600">Buyers have replied</div><div style="color: #51635D">Two want a price. One asks for a sample. One has a question.</div></div>
+<a href="Messages.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 156px; box-sizing: border-box; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #F2B134; color: #14201C; font-weight: 600">Answer replies</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 0; border-bottom: 1px solid #E1E8E5">
+<div style="flex: 0 0 72px; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em">12</div>
+<div style="flex: 1 1 260px"><div style="font-size: 19px; font-weight: 600">Messages are ready to check</div><div style="color: #51635D">Nothing is sent until you approve it.</div></div>
+<a href="Messages.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 156px; box-sizing: border-box; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #F2B134; color: #14201C; font-weight: 600">Check messages</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 22px 0">
+<div style="flex: 0 0 72px; font-size: 44px; line-height: 1; font-weight: 700; letter-spacing: -0.03em">2</div>
+<div style="flex: 1 1 260px"><div style="font-size: 19px; font-weight: 600">Quotes need your price</div><div style="color: #51635D">150 hoodies and 80 tracksuits.</div></div>
+<a href="Orders.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-width: 156px; box-sizing: border-box; min-height: 48px; padding: 0 20px; border-radius: 12px; background: #F2B134; color: #14201C; font-weight: 600">Confirm quotes</a>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; padding: 26px 28px">
+<h2 style="margin: 0 0 18px; font-size: 20px; font-weight: 700">Where your buyers are</h2>
+<div style="display: grid; grid-template-columns: 96px minmax(0, 1fr) 40px; gap: 14px 14px; align-items: center">
+<span>New</span><div style="height: 18px; border-radius: 5px; background: #0B5D4B; width: 100%"></div><strong style="text-align: right">148</strong>
+<span>Contacted</span><div style="height: 18px; border-radius: 5px; background: #0B5D4B; width: 42%"></div><strong style="text-align: right">62</strong>
+<span>Replied</span><div style="height: 18px; border-radius: 5px; background: #0B5D4B; width: 7.4%"></div><strong style="text-align: right">11</strong>
+<span>Sample</span><div style="height: 18px; border-radius: 5px; background: #0B5D4B; width: 2%"></div><strong style="text-align: right">3</strong>
+<span>Won</span><div style="height: 18px; border-radius: 5px; background: #F2B134; width: 1%; min-width: 5px"></div><strong style="text-align: right">1</strong>
+</div>
+</section>
+<section style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border-radius: 18px; padding: 26px 28px">
+<h2 style="margin: 0 0 18px; font-size: 20px; font-weight: 700">Done for you today</h2>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px 14px">
+<span style="color: #51635D">09:00</span><span>Found 23 clothing brands in Texas</span>
+<span style="color: #51635D">09:10</span><span>Skipped 3 that were already saved</span>
+<span style="color: #51635D">09:25</span><span>Scored 20 and wrote 12 messages</span>
+<span style="color: #51635D">19:00</span><span><strong>Next:</strong> sends what you approve, at 9 am in New York</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":820}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

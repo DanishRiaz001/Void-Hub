@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4B;text-decoration:none}a:hover{color:#08463A}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F2B134;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F3F6F5; color: #14201C; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<!--NAV-->
+<nav aria-label="Main" style="flex: 1 0 224px; box-sizing: border-box; padding: 24px 16px; background: #0E2A23; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 4px 12px 20px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Buyer Desk</div>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span>Today</span></a>
+<a href="FindBuyers.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Find buyers</span></a>
+<a href="Leads.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #0E2A23; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.5-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"></path></svg><span>Leads</span></a>
+<a href="Messages.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg><span>Messages</span></a>
+<a href="Products.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 2-2.500 3-4 3S9 6 8 4z"></path></svg><span>Products</span></a>
+<a href="Orders.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg><span>Orders</span></a>
+<div style="margin-top: auto; padding: 20px 12px 0; font-size: 14px; color: #B5CAC3">Sample data shown</div>
+</nav>
+<!--/NAV-->
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Leads</h1>
+<p style="margin: 6px 0 0; color: #51635D; max-width: 62ch">Every company you have saved, with who to contact and what to do next.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box; background: #FFFFFF; color: #14201C; box-shadow: inset 0 0 0 1.5px #A9BAB4">Import a file</button><button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box; background: #0B5D4B; color: #FFFFFF">Add a lead</button></div>
+</header>
+<section aria-label="Filter leads" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%)">Search leads</label>
+<input id="q" type="search" placeholder="Search name, owner or city" value="{{ q }}" onChange="{{ setQ }}" style="flex: 1 1 260px; max-width: 360px; min-height: 48px; box-sizing: border-box; padding: 0 16px; border: 1.5px solid #8FA39C; border-radius: 12px; font: inherit; color: #14201C; background: #FFFFFF">
+<sc-for list="{{ filters }}" as="c" hint-placeholder-count="5"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</section>
+<section style="background: #FFFFFF; border-radius: 18px; box-sizing: border-box; padding: 8px 12px; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 900px; border-collapse: separate; border-spacing: 0">
+<thead><tr>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 25%">Company and owner</th>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 24%">Email and phone</th>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 16%">Place</th>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 8%">Fit</th>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 12%">Status</th>
+<th scope="col" style="text-align: left; font-size: 14px; font-weight: 600; color: #51635D; padding: 12px 16px; border-bottom: 1px solid #D3DEDA; width: 15%">Next step</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><tr>
+<th scope="row" style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle; text-align: left; font-weight: 400"><a href="Lead.dc.html" style="font-weight: 600; font-size: 17px">{{ r.name }}</a><div style="color: #51635D">{{ r.owner }}</div></th>
+<td style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle"><div>{{ r.email }}</div><div style="color: #51635D">{{ r.phone }}</div></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle">{{ r.place }}</td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle; font-weight: 700">{{ r.fit }}</td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle"><span style="{{ r.tag }}">{{ r.status }}</span></td>
+<td style="padding: 14px 16px; border-bottom: 1px solid #E1E8E5; vertical-align: middle">{{ r.next }}</td>
+</tr></sc-for>
+</tbody>
+</table>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="padding: 24px 16px; margin: 0">No leads match. Clear the search or choose All.</p></sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":940}}'>
+class Component extends DCLogic {
+state = { q: '', f: 'All' };
+renderVals() {
+const chip = (on) => `min-height:44px;padding:0 18px;border-radius:22px;border:0;font:inherit;font-weight:600;cursor:pointer;${on ? 'background:#0B5D4B;color:#FFFFFF' : 'background:#E7EEEB;color:#14201C'}`;
+const s = this.state;
+const tint = { New: '#E7EEEB', Contacted: '#D5E6F5', Replied: '#FBE3AE', Sample: '#E6DDF4', Won: '#BFE3D3', Stopped: '#F3D6D0' };
+const all = [
+['Northline Supply', 'Dana Whitlock', 'dana@northline.example', '+1 555 0142', 'Austin, US', 9, 'Replied', 'Send price'],
+['Kerb & Co', 'Luis Ortega', 'luis@kerbco.example', '+1 555 0117', 'Los Angeles, US', 8, 'New', 'Check message'],
+['Red Mesa Goods', 'Owner not found', 'hello@redmesa.example', '+1 555 0168', 'Phoenix, US', 7, 'New', 'Check message'],
+['Paper Kite Apparel', 'Joel Marsh', 'joel@paperkite.example', '+1 555 0176', 'Denver, US', 8, 'Contacted', 'Follow up 31 Dec'],
+['Iron Lane Moto', 'Chris Bell', 'chris@ironlane.example', '+1 555 0123', 'Dallas, US', 8, 'New', 'Check message'],
+['Field Day Prints', 'Mina Cho', 'mina@fieldday.example', '+1 555 0190', 'Chicago, US', 7, 'Sample', 'Track courier'],
+['Oakwell Studio', 'Tom Avery', 'tom@oakwell.example', '+1 555 0155', 'Portland, US', 9, 'Won', 'Reorder in March'],
+['Bright Row Boutique', 'Sara Lind', 'sara@brightrow.example', '+1 555 0131', 'Miami, US', 6, 'Stopped', 'Do not contact']
+].map(([name, owner, email, phone, place, fit, status, next]) => ({ name, owner, email, phone, place, fit, status, next, tag: `display:inline-block;padding:4px 12px;border-radius:14px;font-size:14px;font-weight:600;color:#14201C;background:${tint[status]}` }));
+const q = s.q.trim().toLowerCase();
+const rows = all.filter((r) => (s.f === 'All' || r.status === s.f) && (!q || `${r.name} ${r.owner} ${r.place}`.toLowerCase().includes(q)));
+return { q: s.q, setQ: (e) => this.setState({ q: e.target.value }), rows, none: rows.length === 0,
+filters: ['All', 'New', 'Contacted', 'Replied', 'Sample', 'Won', 'Stopped'].map((label) => ({ label, on: s.f === label, style: chip(s.f === label), pick: () => this.setState({ f: label }) })) };
+}
+}
+</script>
+</body>
+</html>

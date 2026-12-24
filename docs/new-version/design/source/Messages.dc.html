@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Messages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B5D4B;text-decoration:none}a:hover{color:#08463A}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #F2B134;outline-offset:2px}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 100vh; background: #F3F6F5; color: #14201C; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.45">
+<!--NAV-->
+<nav aria-label="Main" style="flex: 1 0 224px; box-sizing: border-box; padding: 24px 16px; background: #0E2A23; color: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
+<div style="padding: 4px 12px 20px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em">Buyer Desk</div>
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg><span>Today</span></a>
+<a href="FindBuyers.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg><span>Find buyers</span></a>
+<a href="Leads.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c0-3.5 2.5-6 6-6s6 2.500 6 6M16 5a3.500 3.500 0 010 6.500M18 14.500c2 .8 3 2.800 3 5.500"></path></svg><span>Leads</span></a>
+<a href="Messages.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; background: #FFFFFF; color: #0E2A23; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path></svg><span>Messages</span></a>
+<a href="Products.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4l-5 3 2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 2-2.500 3-4 3S9 6 8 4z"></path></svg><span>Products</span></a>
+<a href="Orders.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 10px; color: #DCE8E4; font-weight: 500"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"></path></svg><span>Orders</span></a>
+<div style="margin-top: auto; padding: 20px 12px 0; font-size: 14px; color: #B5CAC3">Sample data shown</div>
+</nav>
+<!--/NAV-->
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 36px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="min-width: 0">
+<h1 style="margin: 0; font-size: 36px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em">Messages</h1>
+<p style="margin: 6px 0 0; color: #51635D; max-width: 62ch">AI writes the first version. You change anything you like, then approve.</p>
+</div>
+
+</header>
+<div role="group" aria-label="Show" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ tabs }}" as="c" hint-placeholder-count="2"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="{{ c.style }}">{{ c.label }}</button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="List" style="flex: 1 1 280px; min-width: 0; background: #FFFFFF; border-radius: 18px; box-sizing: border-box; padding: 10px; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ list }}" as="m" hint-placeholder-count="4">
+<button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}"><span style="display: block; font-weight: 600; font-size: 17px">{{ m.name }}</span><span style="display: block; color: #51635D">{{ m.line }}</span></button>
+</sc-for>
+<p style="margin: 6px 16px 10px; color: #51635D; font-size: 15px">{{ more }}</p>
+</section>
+<section aria-label="Message" style="flex: 3 1 480px; min-width: 0; background: #FFFFFF; border-radius: 18px; box-sizing: border-box; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px">
+<div><h2 style="margin: 0; font-size: 22px; font-weight: 700">{{ cur.name }}</h2><div style="color: #51635D">{{ cur.to }}</div></div>
+<div style="background: #EDF3F1; border-radius: 12px; padding: 14px 18px"><strong>{{ cur.noteTitle }}</strong> {{ cur.note }}</div>
+<div><label for="msg" style="display: block; font-weight: 600; margin-bottom: 8px">Your message</label>
+<textarea id="msg" value="{{ cur.text }}" onChange="{{ edit }}" style="width: 100%; box-sizing: border-box; min-height: 340px; padding: 16px 18px; border: 1.5px solid #8FA39C; border-radius: 12px; font: inherit; line-height: 1.55; color: #14201C; resize: vertical"></textarea>
+<p style="margin: 8px 0 0; color: #51635D; font-size: 15px">Your business address and a stop link are added to every first message.</p></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" onClick="{{ approve }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box; background: #0B5D4B; color: #FFFFFF">{{ approveLabel }}</button>
+<button type="button" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box; background: #FFFFFF; color: #14201C; box-shadow: inset 0 0 0 1.5px #A9BAB4">Rewrite with AI</button>
+<button type="button" onClick="{{ skip }}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; font: inherit; font-weight: 600; cursor: pointer; box-sizing: border-box; background: #FFFFFF; color: #14201C; box-shadow: inset 0 0 0 1.5px #A9BAB4">Skip</button>
+<span role="status" style="color: #0B4A3C; font-weight: 600">{{ status }}</span>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":960}}'>
+class Component extends DCLogic {
+state = { tab: 'check', i: 0, text: {}, done: {}, status: '' };
+renderVals() {
+const chip = (on) => `min-height:44px;padding:0 18px;border-radius:22px;border:0;font:inherit;font-weight:600;cursor:pointer;${on ? 'background:#0B5D4B;color:#FFFFFF' : 'background:#E7EEEB;color:#14201C'}`;
+const s = this.state;
+const data = {
+check: [
+{ id: 'a', name: 'Kerb & Co', line: 'Hoodies, fit 8', to: 'To Luis Ortega, luis@kerbco.example', noteTitle: 'Why this buyer:', note: 'small brand, new drop each month, asks for wholesale contacts.', text: 'Hi Luis,\n\nI saw your December drop at Kerb & Co. The boxy hoodie is a strong piece.\n\nWe make custom heavyweight hoodies in Pakistan for small brands, with your own label, colours and print. We can start with one paid sample, so you can check the fabric and stitching first.\n\nShall I send photos and the minimum order?\n\nDanish' },
+{ id: 'b', name: 'Red Mesa Goods', line: 'Tracksuits, fit 7', to: 'To hello@redmesa.example', noteTitle: 'Why this buyer:', note: 'sells printed blanks today and could move to custom pieces.', text: 'Hi Red Mesa team,\n\nYou print on ready-made blanks today. We can make the whole tracksuit for you: your fit, fabric weight and label.\n\nWould a paid sample in one size be useful?\n\nDanish' },
+{ id: 'c', name: 'Iron Lane Moto', line: 'Motorbike suits, fit 8', to: 'To Chris Bell, chris@ironlane.example', noteTitle: 'Why this buyer:', note: 'sells riding gear under its own name and lists custom fitting.', text: 'Hi Chris,\n\nIron Lane offers custom fitting, so I thought of you. We make leather riding suits to measure, with your branding.\n\nMay I send photos and the test certificate for the model?\n\nDanish' }
+],
+replies: [
+{ id: 'd', name: 'Northline Supply', line: 'Wants a price', to: 'From Dana Whitlock, 28 December', noteTitle: 'Dana wrote:', note: '“What would 150 heavyweight hoodies cost with our woven label?”', text: 'Hi Dana,\n\nThank you. For 150 heavyweight hoodies with your woven label, the price is [YOUR PRICE] each. A sample is [SAMPLE PRICE].\n\nWhich sizes and colours do you need?\n\nDanish' },
+{ id: 'e', name: 'Field Day Prints', line: 'Asks for a sample', to: 'From Mina Cho, 27 December', noteTitle: 'Mina wrote:', note: '“Can you send one black hoodie in large first?”', text: 'Hi Mina,\n\nYes. One black hoodie in large is [SAMPLE PRICE] including courier.\n\nPlease send the delivery address and I will confirm the date.\n\nDanish' }
+]
+};
+const list = data[s.tab]; const cur0 = list[Math.min(s.i, list.length - 1)];
+const cur = { ...cur0, text: s.text[cur0.id] ?? cur0.text };
+const go = (status, mark) => this.setState({ i: (s.i + 1) % list.length, status, done: mark ? { ...s.done, [cur0.id]: true } : s.done });
+return {
+tabs: [['check', 'To check: 12'], ['replies', 'Replies: 4']].map(([k, label]) => ({ label, on: s.tab === k, style: chip(s.tab === k), pick: () => this.setState({ tab: k, i: 0, status: '' }) })),
+list: list.map((m, i) => ({ name: m.name, line: s.done[m.id] ? 'Approved' : m.line, on: i === s.i, style: `text-align:left;width:100%;border:0;font:inherit;color:#14201C;cursor:pointer;padding:14px 16px;border-radius:12px;background:${i === s.i ? '#DDEDE7' : 'transparent'}`, pick: () => this.setState({ i, status: '' }) })),
+cur, edit: (e) => this.setState({ text: { ...s.text, [cur0.id]: e.target.value } }),
+approve: () => go(`${cur0.name} approved`, true), skip: () => go('', false),
+approveLabel: s.tab === 'check' ? 'Approve and send' : 'Send reply', status: s.status, more: s.tab === 'check' ? '9 more after these' : '2 more after these'
+};
+}
+}
+</script>
+</body>
+</html>
