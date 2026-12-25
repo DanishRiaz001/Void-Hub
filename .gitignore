@@ -1,0 +1,12 @@
+# Secrets
+.env*
+!.env.example
+.dev.vars*
+
+# Customer data and exports
+*.csv
+
+# Tools
+.DS_Store
+.wrangler/
+node_modules/

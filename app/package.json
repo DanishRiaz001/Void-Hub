@@ -1,0 +1,61 @@
+{
+  "name": "void-hub",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:e2e": "node scripts/with-local-supabase.mjs playwright test",
+    "db:start": "supabase start --runtime native --exclude studio,mail,analytics,realtime,functions,pooler",
+    "db:stop": "supabase stop",
+    "dev:local": "node scripts/with-local-supabase.mjs next dev",
+    "db:reset": "supabase db reset --no-seed && npm run db:seed",
+    "db:seed": "node scripts/with-local-supabase.mjs node scripts/seed-local.mjs",
+    "test:db": "node scripts/with-local-supabase.mjs vitest run --config vitest.db.config.mts",
+    "test:jobs": "node scripts/with-local-supabase.mjs vitest run --config vitest.jobs.config.mts",
+    "test:mail": "node scripts/with-local-supabase.mjs vitest run --config vitest.mail.config.mts",
+    "agent": "node --env-file-if-exists=.env.local scripts/agent.mjs",
+    "agent:install": "node scripts/agent-setup.mjs install",
+    "agent:remove": "node scripts/agent-setup.mjs remove"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
+    "next": "16.5.3",
+    "papaparse": "^5.7.2",
+    "pdfkit": "^0.21.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "tldts": "^7.6.10",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/papaparse": "^5.5.3",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "jsdom": "^31.3.0",
+    "pg": "^8.23.1",
+    "supabase": "^3.8.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  }
+}

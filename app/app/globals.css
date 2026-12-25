@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+}
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-page: #f3f6f5;
+  --color-ink: #14201c;
+  --color-quiet: #51635d;
+  --color-menu: #0e2a23;
+  --color-menu-hover: #1b3a32;
+  --color-menu-text: #dce8e4;
+  --color-menu-quiet: #b5cac3;
+  --color-brand: #0b5d4b;
+  --color-brand-dark: #08463a;
+  --color-brand-soft: #ddede7;
+  --color-act: #f2b134;
+  --color-act-dark: #e3a01f;
+  --color-act-soft: #fff4d9;
+  --color-danger: #a3281c;
+  --color-line: #e1e8e5;
+  --color-line-strong: #d3deda;
+  --color-outline: #a9bab4;
+  --color-field: #8fa39c;
+  --color-chip: #e7eeeb;
+  --color-chip-hover: #dce5e2;
+  --color-status-new: #e7eeeb;
+  --color-status-contacted: #d5e6f5;
+  --color-status-replied: #fbe3ae;
+  --color-status-sample: #e6ddf4;
+  --color-status-won: #bfe3d3;
+  --color-status-lost: #dce5e2;
+  --color-status-stopped: #f3d6d0;
+
+  --radius-panel: 18px;
+  --radius-panel-phone: 16px;
+  --radius-button: 12px;
+  --radius-menu: 10px;
+
+  --text-title: 36px;
+  --text-title--line-height: 1.15;
+  --text-title--letter-spacing: -0.02em;
+  --text-title-phone: 31px;
+  --text-title-phone--line-height: 1.15;
+  --text-title-phone--letter-spacing: -0.02em;
+  --text-logo: 21px;
+  --text-heading: 20px;
+  --text-heading-phone: 18px;
+  --text-row: 17px;
+  --text-note: 15px;
+  --text-label: 14px;
+  --text-tab: 13px;
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 16px;
+    line-height: 1.45;
+  }
+
+  /* Yellow alone is too faint on a light page, so the gap inside the ring is dark. */
+  :focus-visible {
+    outline: 3px solid var(--color-act);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-menu);
+  }
+
+  main:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  /* Keeps the focused control clear of the phone bar. */
+  @media (width < 48rem) {
+    html {
+      scroll-padding-bottom: 104px;
+    }
+  }
+}
