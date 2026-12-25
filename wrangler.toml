@@ -5,7 +5,7 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "void-hub-db"
-database_id = "REPLACE_WITH_YOUR_D1_ID"
+database_id = "12b43956-4de9-4101-96d0-10c42d8238b0"
 
 [vars]
 APP_NAME = "VOID HUB"

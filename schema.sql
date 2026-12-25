@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS contacts (
   status TEXT DEFAULT 'New',
   priority TEXT DEFAULT 'Warm',
   notes TEXT DEFAULT '',
+  followup_date TEXT DEFAULT '',
   added INTEGER NOT NULL,
   updated INTEGER NOT NULL
 );
@@ -29,6 +30,7 @@ CREATE TABLE IF NOT EXISTS emails_sent (
   body TEXT NOT NULL,
   status TEXT DEFAULT 'sent',
   gmail_id TEXT DEFAULT '',
+  template_id TEXT DEFAULT '',
   sent_at INTEGER NOT NULL,
   FOREIGN KEY (contact_id) REFERENCES contacts(id)
 );
@@ -55,6 +57,18 @@ CREATE TABLE IF NOT EXISTS activity (
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
   value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  sku TEXT DEFAULT '',
+  description TEXT DEFAULT '',
+  category TEXT DEFAULT '',
+  price TEXT DEFAULT '',
+  unit TEXT DEFAULT 'piece',
+  images TEXT DEFAULT '',
+  created_at INTEGER NOT NULL
 );
 
 -- Default templates

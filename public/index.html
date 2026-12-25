@@ -7,127 +7,168 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{--bg:#0b0b0e;--bg2:#111116;--bg3:#18181f;--border:rgba(255,255,255,.07);--fg:#e8e8f0;--fg2:#8888a0;--acid:#d7ff3f;--blue:#3fb0ff;--green:#3fdf7f;--orange:#ff9f3f;--red:#ff4f4f;--purple:#c07fff;color-scheme:dark}
+/* ── TOKENS ───────────────────────────────────────────────────────────────── */
+:root{
+  --bg:#f5f6fa;--bg2:#ffffff;--bg3:#f9fafb;--bg4:#f0f1f5;
+  --border:rgba(0,0,30,.07);--border2:rgba(0,0,30,.11);
+  --fg:#111827;--fg2:#6b7280;--fg3:#9ca3af;
+  --acid:#d7ff3f;--acid-text:#4d6400;--acid-dim:rgba(215,255,63,.18);
+  --blue:#2563eb;--green:#059669;--orange:#d97706;--red:#dc2626;--purple:#7c3aed;
+  --shadow:0 1px 3px rgba(0,0,30,.08),0 4px 12px rgba(0,0,30,.04);
+  --shadow-lg:0 8px 32px rgba(0,0,30,.12);
+  color-scheme:light
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:14px}
+body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.5}
 a{text-decoration:none;color:inherit}
 
-/* LOGIN */
+/* ── LOGIN ────────────────────────────────────────────────────────────────── */
 .login-screen{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:999}
-.login-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;width:380px;max-width:95vw}
-.login-logo{font-size:11px;font-weight:800;letter-spacing:5px;color:var(--acid);margin-bottom:4px}
-.login-sub{font-size:12px;color:var(--fg2);margin-bottom:32px}
-.login-title{font-size:24px;font-weight:800;margin-bottom:28px}
-.login-err{background:rgba(255,79,79,.1);border:1px solid rgba(255,79,79,.2);color:var(--red);border-radius:8px;padding:10px 12px;font-size:12px;margin-bottom:14px;display:none}
+.login-box{background:var(--bg2);border:1.5px solid var(--border2);border-radius:20px;padding:44px;width:400px;max-width:95vw;box-shadow:var(--shadow-lg)}
+.login-logo{font-size:11px;font-weight:900;letter-spacing:5px;color:#111;margin-bottom:4px}
+.login-sub{font-size:11px;color:var(--fg3);margin-bottom:36px;letter-spacing:2px;text-transform:uppercase}
+.login-title{font-size:26px;font-weight:800;margin-bottom:28px;color:var(--fg);letter-spacing:-.5px}
+.login-err{background:rgba(220,38,38,.08);border:1px solid rgba(220,38,38,.2);color:#991b1b;border-radius:10px;padding:10px 14px;font-size:12px;margin-bottom:14px;display:none}
 
-/* LAYOUT */
+/* ── LAYOUT ───────────────────────────────────────────────────────────────── */
 .app{display:flex;height:100dvh;overflow:hidden}
-.sidebar{width:220px;min-width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:20px 0;overflow-y:auto;transition:transform .2s}
-.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:49}
-.logo{padding:0 20px 24px}
-.logo-mark{font-size:11px;font-weight:800;letter-spacing:4px;color:var(--acid)}
-.logo-sub{font-size:9px;letter-spacing:2px;color:var(--fg2);margin-top:2px}
-.nav-section{padding:0 12px 8px;margin-bottom:4px}
-.nav-label{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--fg2);padding:0 8px 6px;text-transform:uppercase}
-.nav-item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--fg2);font-weight:500;transition:all .15s}
-.nav-item:hover{background:var(--bg3);color:var(--fg)}.nav-item.active{background:rgba(215,255,63,.1);color:var(--acid)}
-.nav-icon{font-size:15px;width:20px;text-align:center}
-.nav-badge{margin-left:auto;background:var(--acid);color:#111;font-size:10px;font-weight:800;border-radius:99px;padding:1px 6px}
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;gap:10px;flex-shrink:0}
-.topbar-title{font-size:16px;font-weight:700;flex:1}
-.hamburger{background:none;border:none;color:var(--fg2);font-size:20px;cursor:pointer;display:none;padding:4px;line-height:1}
-.content{flex:1;overflow-y:auto;padding:24px}
 
-/* COMPONENTS */
-.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.5px;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;font-family:inherit}
-.btn-acid{background:var(--acid);color:#111}.btn-acid:hover{opacity:.9}
-.btn-ghost{background:var(--bg3);color:var(--fg2);border:1px solid var(--border)}.btn-ghost:hover{color:var(--fg)}
-.btn-blue{background:rgba(63,176,255,.15);color:var(--blue);border:1px solid rgba(63,176,255,.2)}.btn-blue:hover{background:rgba(63,176,255,.25)}
-.btn-green{background:rgba(63,223,127,.15);color:var(--green);border:1px solid rgba(63,223,127,.2)}.btn-green:hover{background:rgba(63,223,127,.25)}
-.btn-red{background:rgba(255,79,79,.15);color:var(--red);border:1px solid rgba(255,79,79,.2)}.btn-red:hover{background:rgba(255,79,79,.25)}
-.btn-purple{background:rgba(192,127,255,.15);color:var(--purple);border:1px solid rgba(192,127,255,.2)}
-.btn-orange{background:rgba(255,159,63,.15);color:var(--orange);border:1px solid rgba(255,159,63,.2)}
-.btn-sm{padding:5px 10px;font-size:11px}
+/* White sidebar */
+.sidebar{width:228px;min-width:228px;background:var(--bg2);border-right:1.5px solid var(--border2);display:flex;flex-direction:column;padding:0 0 20px;overflow-y:auto;transition:transform .2s;flex-shrink:0}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:49}
+.logo{padding:22px 20px 18px;border-bottom:1px solid var(--border2);margin-bottom:16px}
+.logo-mark{font-size:12px;font-weight:900;letter-spacing:5px;color:var(--fg);display:flex;align-items:center;gap:8px}
+.logo-mark::before{content:'';width:7px;height:7px;background:#d7ff3f;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+.logo-sub{font-size:9px;letter-spacing:3px;color:var(--fg3);margin-top:5px;text-transform:uppercase}
+.nav-section{padding:0 10px 12px}
+.nav-label{font-size:9px;font-weight:700;letter-spacing:2.5px;color:var(--fg3);padding:0 8px 8px;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--fg2);font-weight:500;transition:all .15s;position:relative}
+.nav-item:hover{background:var(--bg3);color:var(--fg)}
+.nav-item.active{background:var(--acid-dim);color:var(--acid-text);font-weight:600}
+.nav-item.active::before{content:'';position:absolute;left:0;top:5px;bottom:5px;width:3px;background:#d7ff3f;border-radius:0 3px 3px 0}
+.nav-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--bg4);color:var(--fg2);font-size:10px;font-weight:800;border-radius:99px;padding:1px 7px;border:1px solid var(--border2)}
+
+/* Light main area */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border2);padding:0 24px;height:56px;display:flex;align-items:center;gap:12px;flex-shrink:0;box-shadow:0 1px 0 var(--border)}
+.topbar-title{font-size:15px;font-weight:700;flex:1;color:var(--fg)}
+.hamburger{background:none;border:none;color:var(--fg2);font-size:20px;cursor:pointer;display:none;padding:4px;line-height:1}
+.content{flex:1;overflow-y:auto;padding:28px 28px 48px}
+
+/* ── BUTTONS ──────────────────────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.3px;cursor:pointer;border:none;transition:all .15s;white-space:nowrap;font-family:inherit;line-height:1}
+.btn-acid{background:var(--acid);color:#111;box-shadow:0 2px 8px rgba(215,255,63,.25)}.btn-acid:hover{box-shadow:0 4px 16px rgba(215,255,63,.4);transform:translateY(-1px)}
+.btn-ghost{background:var(--bg2);color:var(--fg2);border:1.5px solid var(--border2)}.btn-ghost:hover{color:var(--fg);border-color:rgba(0,0,30,.22);background:var(--bg3)}
+.btn-blue{background:rgba(37,99,235,.1);color:var(--blue);border:1px solid rgba(37,99,235,.2)}.btn-blue:hover{background:rgba(37,99,235,.16)}
+.btn-green{background:rgba(5,150,105,.1);color:var(--green);border:1px solid rgba(5,150,105,.2)}.btn-green:hover{background:rgba(5,150,105,.16)}
+.btn-red{background:rgba(220,38,38,.1);color:var(--red);border:1px solid rgba(220,38,38,.2)}.btn-red:hover{background:rgba(220,38,38,.16)}
+.btn-purple{background:rgba(124,58,237,.1);color:var(--purple);border:1px solid rgba(124,58,237,.2)}.btn-purple:hover{background:rgba(124,58,237,.16)}
+.btn-orange{background:rgba(217,119,6,.1);color:var(--orange);border:1px solid rgba(217,119,6,.2)}.btn-orange:hover{background:rgba(217,119,6,.16)}
+.btn-sm{padding:6px 12px;font-size:11px}
 .btn-xs{padding:3px 8px;font-size:10px}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
-.card-title{font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
-.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
-.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px}
-.stat-label{font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;margin-bottom:8px}
-.stat-value{font-size:28px;font-weight:800;line-height:1}
-.stat-sub{font-size:11px;color:var(--fg2);margin-top:4px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-group{display:flex;flex-direction:column;gap:6px}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+/* ── CARDS ────────────────────────────────────────────────────────────────── */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card-title{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--fg2);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--sc,#e5e7eb)}
+.stat-label{font-size:9px;font-weight:800;letter-spacing:2px;color:var(--fg2);text-transform:uppercase;margin-bottom:10px}
+.stat-value{font-size:32px;font-weight:900;line-height:1;letter-spacing:-1.5px}
+.stat-sub{font-size:11px;color:var(--fg3);margin-top:6px}
+
+/* ── FORMS ────────────────────────────────────────────────────────────────── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:7px}
 .form-group.full{grid-column:1/-1}
-.form-label{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--fg2);text-transform:uppercase}
-input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],textarea,select{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;color:var(--fg);outline:none;width:100%;font-family:inherit}
-input:focus,textarea:focus,select:focus{border-color:rgba(215,255,63,.5)}
+.form-label{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--fg2);text-transform:uppercase}
+input[type=text],input[type=email],input[type=password],input[type=tel],input[type=url],input[type=number],input[type=date],textarea,select{background:var(--bg2);border:1.5px solid var(--border2);border-radius:9px;padding:9px 12px;font-size:13px;color:var(--fg);outline:none;width:100%;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:rgba(215,255,63,.6);box-shadow:0 0 0 3px rgba(215,255,63,.12)}
 textarea{resize:vertical;min-height:80px}
+select{cursor:pointer}
+
+/* ── FILTER BAR ───────────────────────────────────────────────────────────── */
 .filter-bar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
-.search-wrap{position:relative;flex:1;min-width:180px}
-.search-wrap input{padding-left:34px}
-.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--fg2);pointer-events:none;font-size:13px}
-.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid var(--border)}
+.search-wrap{position:relative;flex:1;min-width:200px}
+.search-wrap input{padding-left:36px}
+.search-icon{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--fg3);pointer-events:none;font-size:13px}
+
+/* ── TABLE ────────────────────────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;min-width:600px}
-th{background:var(--bg2);padding:10px 14px;text-align:left;font-size:9px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+th{background:var(--bg3);padding:11px 16px;text-align:left;font-size:9px;font-weight:800;letter-spacing:2px;color:var(--fg2);text-transform:uppercase;border-bottom:1.5px solid var(--border2);white-space:nowrap;cursor:pointer;user-select:none}
 th:hover{color:var(--fg)}
-td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+td{padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle;color:var(--fg)}
 tr:last-child td{border-bottom:none}
-tr:hover td{background:rgba(255,255,255,.02);cursor:pointer}
-tr.selected td{background:rgba(215,255,63,.04)}
-.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:700}
-.badge-New{background:rgba(215,255,63,.1);color:var(--acid)}
-.badge-Email-Sent{background:rgba(63,176,255,.1);color:var(--blue)}
-.badge-Replied{background:rgba(63,223,127,.1);color:var(--green)}
-.badge-Meeting-Set{background:rgba(192,127,255,.1);color:var(--purple)}
-.badge-Closed{background:rgba(63,223,127,.2);color:var(--green)}
-.badge-Bounced{background:rgba(255,79,79,.1);color:var(--red)}
-.badge-Opt-Out{background:rgba(136,136,160,.1);color:var(--fg2)}
-.badge-Hot{background:rgba(255,79,79,.12);color:var(--red)}
-.badge-Warm{background:rgba(255,159,63,.12);color:var(--orange)}
-.badge-Cold{background:rgba(63,176,255,.1);color:var(--blue)}
-.badge-sent{background:rgba(63,176,255,.1);color:var(--blue)}
-.badge-replied{background:rgba(63,223,127,.1);color:var(--green)}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
-.modal{background:var(--bg2);border:1px solid var(--border);border-radius:16px;width:100%;max-width:640px;max-height:90vh;overflow-y:auto}
-.modal-header{padding:20px 24px 0;display:flex;justify-content:space-between;align-items:center}
-.modal-close{background:none;border:none;color:var(--fg2);font-size:22px;cursor:pointer;line-height:1}
-.modal-body{padding:20px 24px 24px}
-.panel{position:fixed;right:0;top:0;bottom:0;width:min(480px,100vw);background:var(--bg2);border-left:1px solid var(--border);z-index:91;overflow-y:auto;padding:24px;transition:transform .25s}
+tr:hover td{background:var(--bg3);cursor:pointer}
+tr.selected td{background:rgba(215,255,63,.07)}
+
+/* ── BADGES ───────────────────────────────────────────────────────────────── */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.2px}
+.badge-New{background:rgba(215,255,63,.18);color:var(--acid-text);border:1px solid rgba(170,210,0,.3)}
+.badge-Email-Sent{background:rgba(37,99,235,.1);color:#1d4ed8;border:1px solid rgba(37,99,235,.2)}
+.badge-Replied{background:rgba(5,150,105,.1);color:#065f46;border:1px solid rgba(5,150,105,.2)}
+.badge-Meeting-Set{background:rgba(124,58,237,.1);color:#5b21b6;border:1px solid rgba(124,58,237,.2)}
+.badge-Closed{background:rgba(5,150,105,.14);color:#065f46;border:1px solid rgba(5,150,105,.22)}
+.badge-Bounced{background:rgba(220,38,38,.1);color:#991b1b;border:1px solid rgba(220,38,38,.2)}
+.badge-Opt-Out{background:rgba(107,114,128,.1);color:var(--fg2);border:1px solid var(--border2)}
+.badge-Hot{background:rgba(220,38,38,.1);color:#991b1b;border:1px solid rgba(220,38,38,.2)}
+.badge-Warm{background:rgba(217,119,6,.1);color:#92400e;border:1px solid rgba(217,119,6,.2)}
+.badge-Cold{background:rgba(37,99,235,.1);color:#1d4ed8;border:1px solid rgba(37,99,235,.2)}
+.badge-sent{background:rgba(37,99,235,.1);color:#1d4ed8;border:1px solid rgba(37,99,235,.2)}
+.badge-replied{background:rgba(5,150,105,.1);color:#065f46;border:1px solid rgba(5,150,105,.2)}
+
+/* ── MODAL ────────────────────────────────────────────────────────────────── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px)}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;width:100%;max-width:660px;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow-lg)}
+.modal-header{padding:22px 24px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.modal-close{background:var(--bg3);border:1.5px solid var(--border2);color:var(--fg2);font-size:16px;cursor:pointer;line-height:1;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .15s}.modal-close:hover{color:var(--fg);background:var(--bg4)}
+.modal-body{padding:20px 24px 26px}
+
+/* ── PANEL ────────────────────────────────────────────────────────────────── */
+.panel{position:fixed;right:0;top:0;bottom:0;width:min(500px,100vw);background:var(--bg2);border-left:1.5px solid var(--border2);z-index:91;overflow-y:auto;padding:0;transition:transform .25s;box-shadow:var(--shadow-lg)}
 .panel.hidden{transform:translateX(100%)}
-.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:90}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#222230;border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 18px;font-size:13px;font-weight:500;z-index:200;opacity:0;transition:all .25s;pointer-events:none;max-width:90vw;text-align:center}
+.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:90;backdrop-filter:blur(2px)}
+
+/* ── TOAST ────────────────────────────────────────────────────────────────── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--fg);color:var(--bg2);border-radius:12px;padding:10px 20px;font-size:13px;font-weight:600;z-index:200;opacity:0;transition:all .22s cubic-bezier(.4,0,.2,1);pointer-events:none;max-width:90vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.funnel-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.funnel-label{font-size:12px;width:100px;color:var(--fg2)}
-.funnel-bar-wrap{flex:1;height:5px;background:var(--bg3);border-radius:99px;overflow:hidden}
-.funnel-bar{height:100%;border-radius:99px;transition:width .4s}
-.funnel-num{font-size:12px;font-weight:700;width:28px;text-align:right}
-.info-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+
+/* ── MISC COMPONENTS ──────────────────────────────────────────────────────── */
+.funnel-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.funnel-label{font-size:12px;width:106px;color:var(--fg2);font-weight:500}
+.funnel-bar-wrap{flex:1;height:5px;background:var(--bg3);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.funnel-bar{height:100%;border-radius:99px;transition:width .5s cubic-bezier(.4,0,.2,1)}
+.funnel-num{font-size:12px;font-weight:700;width:30px;text-align:right;color:var(--fg)}
+.info-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
 .info-row:last-child{border-bottom:none}
-.info-label{color:var(--fg2);width:76px;font-size:11px;flex-shrink:0}
-.copy-btn{background:none;border:none;color:var(--fg2);cursor:pointer;padding:2px 6px;border-radius:4px;font-size:12px}
-.copy-btn:hover{background:var(--bg3)}
-.tpl-card{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all .15s;margin-bottom:10px}
-.tpl-card:hover{border-color:rgba(215,255,63,.3)}
-.tpl-card.selected-tpl{border-color:var(--acid);background:rgba(215,255,63,.05)}
-.tpl-name{font-size:13px;font-weight:700;margin-bottom:4px}
+.info-label{color:var(--fg3);width:72px;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;flex-shrink:0}
+.copy-btn{background:none;border:1px solid var(--border2);color:var(--fg2);cursor:pointer;padding:2px 8px;border-radius:5px;font-size:11px;transition:all .15s}.copy-btn:hover{background:var(--bg3);color:var(--fg)}
+.tpl-card{background:var(--bg3);border:1.5px solid var(--border);border-radius:12px;padding:14px;cursor:pointer;transition:all .15s;margin-bottom:10px}
+.tpl-card:hover{border-color:rgba(215,255,63,.4);background:var(--bg4)}
+.tpl-card.selected-tpl{border-color:var(--acid);background:rgba(215,255,63,.07)}
+.tpl-name{font-size:13px;font-weight:700;margin-bottom:4px;color:var(--fg)}
 .tpl-preview{font-size:11px;color:var(--fg2);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.act-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.act-item{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--border)}
 .act-item:last-child{border-bottom:none}
-.act-icon{width:28px;height:28px;border-radius:8px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
-.act-text{font-size:12px;line-height:1.5}
-.act-time{font-size:10px;color:var(--fg2);margin-top:2px}
-.empty{text-align:center;padding:48px;color:var(--fg2);font-size:13px}
-.bulk-bar{background:rgba(215,255,63,.08);border:1px solid rgba(215,255,63,.2);border-radius:8px;padding:10px 14px;margin-bottom:14px;display:none;align-items:center;gap:10px;flex-wrap:wrap}
+.act-icon{width:30px;height:30px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.act-text{font-size:12px;line-height:1.5;color:var(--fg)}
+.act-time{font-size:10px;color:var(--fg3);margin-top:3px}
+.empty{text-align:center;padding:52px 24px;color:var(--fg2);font-size:13px}
+.bulk-bar{background:rgba(215,255,63,.08);border:1.5px solid rgba(215,255,63,.25);border-radius:10px;padding:10px 16px;margin-bottom:14px;display:none;align-items:center;gap:10px;flex-wrap:wrap}
 .bulk-bar.show{display:flex}
-.bulk-count{font-size:13px;font-weight:700;color:var(--acid);margin-right:4px}
-.skeleton{background:linear-gradient(90deg,var(--bg3) 25%,var(--bg2) 50%,var(--bg3) 75%);background-size:200%;animation:shimmer 1.2s infinite;border-radius:6px}
+.bulk-count{font-size:13px;font-weight:700;color:var(--acid-text);margin-right:4px}
+.skeleton{background:linear-gradient(90deg,var(--bg3) 25%,var(--bg4) 50%,var(--bg3) 75%);background-size:200%;animation:shimmer 1.4s infinite;border-radius:8px}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .contact-preview{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:12px;margin-top:8px;font-size:12px;color:var(--fg2);display:none}
 .contact-preview.show{display:block}
+
+/* Product card */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.product-card{background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;padding:16px;transition:all .15s;display:flex;flex-direction:column}
+.product-card:hover{border-color:rgba(215,255,63,.35);box-shadow:0 4px 16px rgba(215,255,63,.08)}
 
 @media(max-width:768px){
   .sidebar{position:fixed;left:0;top:0;bottom:0;z-index:50;transform:translateX(-100%)}
@@ -136,7 +177,7 @@ tr.selected td{background:rgba(215,255,63,.04)}
   .hamburger{display:block}
   .content{padding:16px}
   .form-grid{grid-template-columns:1fr}
-  .topbar{padding:12px 16px;gap:8px}
+  .topbar{padding:0 16px}
   .stats-row{grid-template-columns:repeat(2,1fr)}
 }
 </style>
@@ -178,7 +219,13 @@ tr.selected td{background:rgba(215,255,63,.04)}
     <div class="nav-section">
       <div class="nav-label">Contacts</div>
       <div class="nav-item" onclick="nav('contacts');closeSidebar()"><span class="nav-icon">👤</span> All Contacts <span class="nav-badge" id="nb-total">0</span></div>
+      <div class="nav-item" onclick="nav('followups');closeSidebar()"><span class="nav-icon">📅</span> Follow-Ups <span class="nav-badge" id="nb-followups" style="display:none;background:rgba(220,38,38,.12);color:var(--red);border-color:rgba(220,38,38,.2)">0</span></div>
       <div class="nav-item" onclick="nav('import');closeSidebar()"><span class="nav-icon">📥</span> Import</div>
+      <div class="nav-item" onclick="nav('prospect');closeSidebar()"><span class="nav-icon">🔍</span> Prospect Search</div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-label">Catalog</div>
+      <div class="nav-item" onclick="nav('products');closeSidebar()"><span class="nav-icon">📦</span> Products</div>
     </div>
     <div class="nav-section">
       <div class="nav-label">Outreach</div>
@@ -285,7 +332,17 @@ async function loadContacts(params={}) {
   contacts = data.results || data;
   totalContacts = data.total || contacts.length;
   document.getElementById('nb-total').textContent = totalContacts;
+  updateFollowupNavBadge();
   return contacts;
+}
+
+function updateFollowupNavBadge() {
+  const today = new Date().toISOString().slice(0,10);
+  const overdue = contacts.filter(c=>c.followup_date && c.followup_date <= today).length;
+  const badge = document.getElementById('nb-followups');
+  if (!badge) return;
+  if (overdue > 0) { badge.textContent = overdue; badge.style.display = ''; }
+  else badge.style.display = 'none';
 }
 async function loadTemplates() { templates = await api('templates'); return templates; }
 async function checkGmail() {
@@ -298,13 +355,13 @@ async function checkGmail() {
 }
 
 // ── NAVIGATION ────────────────────────────────────────────────────────────────
-const PAGE_TITLES = {dashboard:'Dashboard',contacts:'All Contacts',import:'Import Contacts',compose:'Compose Email',bulk:'Bulk Email',sent:'Sent Emails',templates:'Email Templates',activity:'Activity Log',settings:'Settings'};
+const PAGE_TITLES = {dashboard:'Dashboard',contacts:'All Contacts',import:'Import Contacts',followups:'Follow-Ups',prospect:'Prospect Search',products:'Products',compose:'Compose Email',bulk:'Bulk Email',sent:'Sent Emails',templates:'Email Templates',activity:'Activity Log',settings:'Settings'};
 
 async function nav(page) {
   currentPage = page;
   selectedIds.clear();
   document.querySelectorAll('.nav-item').forEach(el=>el.classList.remove('active'));
-  const navMap = {dashboard:0,activity:1,contacts:2,import:3,compose:4,bulk:5,sent:6,templates:7,settings:8,};
+  const navMap = {dashboard:0,activity:1,contacts:2,followups:3,import:4,prospect:5,products:6,compose:7,bulk:8,sent:9,templates:10,settings:11,};
   const items = document.querySelectorAll('.nav-item');
   if (navMap[page] !== undefined) items[navMap[page]]?.classList.add('active');
   document.getElementById('page-title').textContent = PAGE_TITLES[page] || page;
@@ -314,6 +371,9 @@ async function nav(page) {
   if (page==='dashboard') await renderDashboard();
   else if (page==='contacts') await renderContacts();
   else if (page==='import') renderImport();
+  else if (page==='followups') await renderFollowups();
+  else if (page==='prospect') await renderProspect();
+  else if (page==='products') await renderProducts();
   else if (page==='compose') await renderCompose();
   else if (page==='bulk') await renderBulk();
   else if (page==='sent') await renderSent();
@@ -335,14 +395,16 @@ async function renderDashboard() {
   const topMarkets = (stats.byMarket||[]).slice(0,6);
   const recent = await api('activity?limit=6');
   const recentItems = recent.results || [];
+  const followups = stats.followups || [];
+  const today = new Date().toISOString().slice(0,10);
 
   document.getElementById('content').innerHTML = `
   <div class="stats-row">
-    <div class="stat-card"><div class="stat-label">Total Contacts</div><div class="stat-value" style="color:var(--acid)">${stats.total||0}</div><div class="stat-sub">${stats.newThisWeek||0} added this week</div></div>
-    <div class="stat-card"><div class="stat-label">Emails This Week</div><div class="stat-value" style="color:var(--blue)">${stats.emailsThisWeek||0}</div><div class="stat-sub">sent via Gmail</div></div>
-    <div class="stat-card"><div class="stat-label">Replied</div><div class="stat-value" style="color:var(--green)">${byStatus['Replied']||0}</div><div class="stat-sub">responded</div></div>
-    <div class="stat-card"><div class="stat-label">Meetings Set</div><div class="stat-value" style="color:var(--purple)">${byStatus['Meeting Set']||0}</div><div class="stat-sub">calls booked</div></div>
-    <div class="stat-card"><div class="stat-label">Reply Rate</div><div class="stat-value" style="color:var(--orange)">${replyRate}%</div><div class="stat-sub">of all contacts</div></div>
+    <div class="stat-card" style="--sc:#d7ff3f"><div class="stat-label">Total Contacts</div><div class="stat-value" style="color:var(--acid-text)">${stats.total||0}</div><div class="stat-sub">${stats.newThisWeek||0} added this week</div></div>
+    <div class="stat-card" style="--sc:var(--blue)"><div class="stat-label">Emails This Week</div><div class="stat-value" style="color:var(--blue)">${stats.emailsThisWeek||0}</div><div class="stat-sub">sent via Gmail</div></div>
+    <div class="stat-card" style="--sc:var(--green)"><div class="stat-label">Replied</div><div class="stat-value" style="color:var(--green)">${byStatus['Replied']||0}</div><div class="stat-sub">responded</div></div>
+    <div class="stat-card" style="--sc:var(--purple)"><div class="stat-label">Meetings Set</div><div class="stat-value" style="color:var(--purple)">${byStatus['Meeting Set']||0}</div><div class="stat-sub">calls booked</div></div>
+    <div class="stat-card" style="--sc:var(--orange)"><div class="stat-label">Reply Rate</div><div class="stat-value" style="color:var(--orange)">${replyRate}%</div><div class="stat-sub">of all contacts</div></div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
     <div class="card">
@@ -354,12 +416,19 @@ async function renderDashboard() {
       ${topMarkets.length ? topMarkets.map(m=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px"><span>${m.market||'Unknown'}</span><strong>${m.n}</strong></div>`).join('') : '<div class="empty" style="padding:20px">No market data yet</div>'}
     </div>
     <div class="card">
+      <div class="card-title">📅 Follow-Ups Due</div>
+      ${followups.length ? followups.map(c=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="nav('contacts');setTimeout(()=>openPanel('${c.id}'),400)">
+        <div style="flex:1"><div style="font-size:13px;font-weight:600">${esc(c.name)}</div><div style="font-size:11px;color:var(--fg2)">${esc(c.company)}</div></div>
+        <div style="text-align:right"><div style="font-size:11px;${c.followup_date<today?'color:var(--red);font-weight:700':''}">${c.followup_date}</div><span class="badge badge-${(c.priority||'Warm')}" style="font-size:9px">${c.priority||'Warm'}</span></div>
+      </div>`).join('') : '<div class="empty" style="padding:20px;color:var(--fg2);font-size:13px">No follow-ups due — set dates in contact panel</div>'}
+    </div>
+    <div class="card">
       <div class="card-title">Recent Activity <button class="btn btn-ghost btn-sm" onclick="nav('activity')" style="font-size:10px;padding:3px 8px">See all</button></div>
       ${recentItems.map(a=>`<div class="act-item"><div class="act-icon">${a.icon||'📝'}</div><div><div class="act-text">${a.message}${a.contact_name?' — '+a.contact_name:''}</div><div class="act-time">${timeAgo(a.created_at)}</div></div></div>`).join('') || '<div class="empty" style="padding:20px">No activity yet</div>'}
     </div>
-    <div class="card">
+    <div class="card" style="grid-column:1/-1">
       <div class="card-title">Quick Actions</div>
-      <div style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-acid" onclick="nav('import')" style="justify-content:center">＋ Add New Contact</button>
         <button class="btn btn-blue" onclick="nav('compose')" style="justify-content:center">✉ Compose Email</button>
         <button class="btn btn-purple" onclick="nav('bulk')" style="justify-content:center">📨 Bulk Email Campaign</button>
@@ -372,12 +441,6 @@ async function renderDashboard() {
 // ── CONTACTS ──────────────────────────────────────────────────────────────────
 async function renderContacts(reload=true) {
   if (reload) await loadContacts(filterApplied);
-  let list = [...contacts];
-  if (searchQ) {
-    const q = searchQ.toLowerCase();
-    list = list.filter(c=>[c.name,c.company,c.email,c.phone,c.country].some(v=>(v||'').toLowerCase().includes(q)));
-  }
-  list.sort((a,b)=>{ const va=a[sortKey]||'',vb=b[sortKey]||''; return sortDir*(va<vb?-1:va>vb?1:0); });
   const markets = [...new Set(contacts.map(c=>c.market).filter(Boolean))].sort();
   const statuses = ['New','Email Sent','Replied','Meeting Set','Closed','Bounced','Opt-Out'];
 
@@ -390,14 +453,17 @@ async function renderContacts(reload=true) {
     <button class="btn btn-ghost btn-sm" onclick="clearSelection()">✕ Clear</button>
   </div>
   <div class="filter-bar">
-    <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search name, company, email…" value="${searchQ}" oninput="searchQ=this.value;renderContacts(false)"></div>
+    <div class="search-wrap"><span class="search-icon">🔍</span><input type="text" placeholder="Search name, company, email…" value="${esc(searchQ)}" oninput="searchQ=this.value;filterContactsTable()"></div>
     <select onchange="filterApplied.status=this.value||undefined;renderContacts()" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--fg)">
       <option value="">All Statuses</option>${statuses.map(s=>`<option value="${s}" ${filterApplied.status===s?'selected':''}>${s}</option>`).join('')}
     </select>
     <select onchange="filterApplied.market=this.value||undefined;renderContacts()" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--fg)">
       <option value="">All Markets</option>${markets.map(m=>`<option value="${m}" ${filterApplied.market===m?'selected':''}>${m}</option>`).join('')}
     </select>
-    <span style="font-size:12px;color:var(--fg2);white-space:nowrap">${list.length} contacts</span>
+    <select onchange="filterApplied.priority=this.value||undefined;renderContacts()" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--fg)">
+      <option value="">All Priorities</option>${['Hot','Warm','Cold'].map(p=>`<option value="${p}" ${filterApplied.priority===p?'selected':''}>${p}</option>`).join('')}
+    </select>
+    <span style="font-size:12px;color:var(--fg2);white-space:nowrap" id="contacts-count"></span>
     <button class="btn btn-ghost btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
   </div>
   <div class="table-wrap">
@@ -407,10 +473,28 @@ async function renderContacts(reload=true) {
         ${['name','company','email','market','status','priority'].map(k=>`<th onclick="sortContacts('${k}')">${k.charAt(0).toUpperCase()+k.slice(1)} ${sortKey===k?(sortDir>0?'↑':'↓'):''}</th>`).join('')}
         <th>Actions</th>
       </tr></thead>
-      <tbody>
-        ${list.map(c=>`<tr onclick="openPanel('${c.id}')" class="${selectedIds.has(c.id)?'selected':''}">
+      <tbody id="contacts-body"></tbody>
+    </table>
+  </div>`;
+  filterContactsTable();
+}
+
+function filterContactsTable() {
+  let list = [...contacts];
+  if (searchQ) {
+    const q = searchQ.toLowerCase();
+    list = list.filter(c=>[c.name,c.company,c.email,c.phone,c.country].some(v=>(v||'').toLowerCase().includes(q)));
+  }
+  list.sort((a,b)=>{ const va=a[sortKey]||'',vb=b[sortKey]||''; return sortDir*(va<vb?-1:va>vb?1:0); });
+  const body = document.getElementById('contacts-body');
+  const cnt = document.getElementById('contacts-count');
+  const _today = new Date().toISOString().slice(0,10);
+  if (body) body.innerHTML = list.map(c=>{
+    const fu = c.followup_date;
+    const fuBadge = fu ? `<span title="Follow-up: ${fu}" style="font-size:10px;padding:1px 5px;border-radius:5px;font-weight:700;background:${fu<_today?'rgba(220,38,38,.1)':fu===_today?'rgba(217,119,6,.1)':'rgba(37,99,235,.07)'};color:${fu<_today?'var(--red)':fu===_today?'var(--orange)':'var(--blue)'};border:1px solid ${fu<_today?'rgba(220,38,38,.2)':fu===_today?'rgba(217,119,6,.2)':'rgba(37,99,235,.12)'}">📅 ${fu===_today?'Today':fu<_today?'Overdue':fu}</span>` : '';
+    return `<tr onclick="openPanel('${c.id}')" class="${selectedIds.has(c.id)?'selected':''}">
           <td onclick="event.stopPropagation()"><input type="checkbox" ${selectedIds.has(c.id)?'checked':''} onchange="toggleSelect('${c.id}',this.checked)" style="width:14px;height:14px;cursor:pointer"></td>
-          <td><strong>${esc(c.name)}</strong></td>
+          <td><strong>${esc(c.name)}</strong>${fuBadge?'<br>'+fuBadge:''}</td>
           <td>${esc(c.company)}</td>
           <td><a href="mailto:${c.email}" onclick="event.stopPropagation()" style="color:var(--blue)">${c.email||'—'}</a></td>
           <td>${c.market||'—'}</td>
@@ -423,15 +507,13 @@ async function renderContacts(reload=true) {
               <button class="btn btn-red btn-xs" onclick="deleteContact('${c.id}')">✕</button>
             </div>
           </td>
-        </tr>`).join('') || `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--fg2)">No contacts found</td></tr>`}
-      </tbody>
-    </table>
-  </div>`;
+        </tr>`;}).join('') || `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--fg2)">No contacts found</td></tr>`;
+  if (cnt) cnt.textContent = `${list.length} contacts`;
 }
 
 function sortContacts(key) {
   if (sortKey===key) sortDir*=-1; else {sortKey=key;sortDir=1;}
-  renderContacts(false);
+  filterContactsTable();
 }
 
 function toggleSelect(id, checked) {
@@ -540,11 +622,12 @@ function renderImport() {
         ${fg('email','Email','email','')} ${fg('phone','Phone','tel','')}
         ${fg('country','Country','text','')} ${fgsel('market','Market',['EU - DACH','EU - France','EU - Italy','EU - South','Scandinavia','North America','Middle East','Asia Pacific','Other'])}
         ${fg('website','Website','url','')} ${fg('instagram','Instagram','text','')}
-        ${fgsel('type','Type',['Retailer','Boutique','Distributor','Multi-Brand Store','Online Retailer','Designer Boutique','Concept Store','Brand Owner','Other'])}
+        ${fgsel('type','Type',['Retailer','Boutique','Distributor','Multi-Brand Store','Online Retailer','Designer Boutique','Concept Store','Brand Owner','Hosiery Store','Sports Store','Gym/Fitness','Sportswear Brand','Clothing Brand','Fashion Brand','Pharmacy','Hospital','Clinic','Surgeon','Medical Distributor','Wholesale Buyer','Other'])}
         ${fgsel('source','Source',['LinkedIn','Cold Email','Instagram DM','Referral','Trade Show','Website','CSV Import','Other'])}
         ${fgsel('status','Status',['New','Email Sent','Replied','Meeting Set','Closed'])}
         ${fgsel('priority','Priority',['Hot','Warm','Cold'])}
         <div class="form-group full"><label class="form-label">Notes</label><textarea id="f-notes" rows="3"></textarea></div>
+        <div class="form-group"><label class="form-label">Follow-Up Date</label><input type="date" id="f-followup_date"></div>
       </div>
       <div style="margin-top:16px;display:flex;gap:10px">
         <button class="btn btn-acid" onclick="submitAdd()">＋ Add Contact</button>
@@ -589,7 +672,7 @@ function gv(id) { const e=document.getElementById('f-'+id); return e?e.value.tri
 async function submitAdd() {
   const name=gv('name'),company=gv('company');
   if (!name||!company) { toast('Name and company required','⚠'); return; }
-  const c={name,company,email:gv('email'),phone:gv('phone'),country:gv('country'),market:gv('market'),website:gv('website'),instagram:gv('instagram'),type:gv('type'),source:gv('source'),status:gv('status')||'New',priority:gv('priority')||'Warm',notes:gv('notes')};
+  const c={name,company,email:gv('email'),phone:gv('phone'),country:gv('country'),market:gv('market'),website:gv('website'),instagram:gv('instagram'),type:gv('type'),source:gv('source'),status:gv('status')||'New',priority:gv('priority')||'Warm',notes:gv('notes'),followup_date:gv('followup_date')};
   const r = await api('contacts',{method:'POST',body:JSON.stringify(c)});
   if (r.error) { toast(r.error,'⚠'); return; }
   toast(`${name} added!`,'✅');
@@ -687,6 +770,17 @@ function openPanel(id) {
       <button class="btn btn-ghost btn-sm" onclick="closePanel();openEdit('${c.id}')">✏ Edit</button>
       <button class="btn btn-red btn-sm" onclick="closePanel();deleteContact('${c.id}')">🗑 Delete</button>
     </div>
+    ${c.followup_date?`<div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:10px 12px;background:${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?'rgba(255,79,79,.1)':'rgba(215,255,63,.06)'};border:1px solid ${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?'rgba(255,79,79,.3)':'rgba(215,255,63,.2)'};border-radius:8px;font-size:12px"><span>📅</span><span style="flex:1"><strong>Follow-Up:</strong> ${c.followup_date}${new Date(c.followup_date)<new Date(new Date().toISOString().slice(0,10))?' <span style="color:var(--red);font-weight:700">OVERDUE</span>':''}</span><button class="btn btn-ghost btn-xs" onclick="clearFollowup('${c.id}')">✕</button></div>`:''}
+    <div style="margin-bottom:14px">
+      <label style="font-size:10px;font-weight:700;letter-spacing:1.5px;color:var(--fg2);text-transform:uppercase;display:block;margin-bottom:6px">Set Follow-Up Date</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input type="date" id="panel-followup" value="${esc(c.followup_date||'')}" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:7px 10px;font-size:12px;color:var(--fg);flex:1">
+        <button class="btn btn-ghost btn-sm" onclick="saveFollowup('${c.id}')">Save</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${[['Tomorrow',1],['+3 days',3],['+1 week',7],['+2 weeks',14],['+1 month',30]].map(([label,days])=>`<button class="btn btn-ghost btn-xs" onclick="quickFollowup('${c.id}',${days})">${label}</button>`).join('')}
+      </div>
+    </div>
     <div class="card" style="margin-bottom:12px">
       <div class="card-title">Update Status</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -743,7 +837,7 @@ function closePanel() {
 
 // ── COMPOSE EMAIL ─────────────────────────────────────────────────────────────
 async function renderCompose(contactId, templateId) {
-  await Promise.all([loadContacts(), loadTemplates()]);
+  await Promise.all([loadContacts(), loadTemplates(), (async()=>{ try{_products=await api('products');}catch{} })()]);
   const selContact = contacts.find(c=>c.id===contactId);
   const selTemplate = templates.find(t=>t.id===templateId) || (templates[0] || null);
 
@@ -792,6 +886,17 @@ async function renderCompose(contactId, templateId) {
         <div class="card-title">Templates</div>
         ${templates.map(t=>`<div class="tpl-card ${t.id===(templateId||selTemplate?.id)?'selected-tpl':''}" id="tpl-${t.id}" onclick="quickLoadTemplate('${t.id}')"><div class="tpl-name">${t.name}</div><div class="tpl-preview">${t.body.substring(0,80)}…</div><div style="font-size:10px;color:var(--fg2);margin-top:6px">Sent ${t.sent_count||0}</div></div>`).join('')}
       </div>
+      ${_products.length>0?`
+      <div class="card" style="margin-top:16px">
+        <div class="card-title">📦 Products</div>
+        <div style="font-size:11px;color:var(--fg2);margin-bottom:10px">Click to insert into email body</div>
+        ${_products.map(p=>`
+        <div style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:background .12s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''" onclick="insertProduct('${esc(p.id)}')">
+          <div style="font-size:13px;font-weight:600;color:var(--fg)">${esc(p.name)}</div>
+          ${p.price?`<div style="font-size:11px;color:var(--fg2)">${esc(p.price)} / ${esc(p.unit||'piece')}</div>`:''}
+        </div>`).join('')}
+        <a onclick="nav('products')" style="font-size:11px;color:var(--blue);cursor:pointer;display:block;margin-top:4px">Manage Products →</a>
+      </div>`:''}
     </div>
   </div>`;
 }
@@ -857,6 +962,23 @@ function copyEmailText() {
   const s = document.getElementById('compose-subject')?.value||'';
   const b = document.getElementById('compose-body')?.value||'';
   navigator.clipboard.writeText(`Subject: ${s}\n\n${b}`).then(()=>toast('Copied!','⧉')).catch(()=>toast('Use Ctrl+C to copy manually','⚠'));
+}
+
+function insertProduct(id) {
+  const p = _products.find(x=>x.id===id);
+  if (!p) return;
+  const textarea = document.getElementById('compose-body');
+  if (!textarea) return;
+  const lines = [`\n• ${p.name}`];
+  if (p.sku) lines.push(`  SKU: ${p.sku}`);
+  if (p.description) lines.push(`  ${p.description}`);
+  if (p.price) lines.push(`  Price: ${p.price} / ${p.unit||'piece'}`);
+  const insert = lines.join('\n');
+  const pos = textarea.selectionEnd;
+  textarea.value = textarea.value.slice(0,pos) + insert + textarea.value.slice(pos);
+  textarea.selectionStart = textarea.selectionEnd = pos + insert.length;
+  textarea.focus();
+  toast(`${p.name} inserted`,'📦');
 }
 
 // ── BULK EMAIL ─────────────────────────────────────────────────────────────────
@@ -1177,21 +1299,31 @@ function renderSettings() {
       </div>
     </div>
     <div class="card">
-      <div class="card-title">All Secrets Reference</div>
-      <div style="font-size:13px;color:var(--fg2);line-height:2">
-        <code style="color:var(--acid)">ADMIN_EMAIL</code> — Login email<br>
-        <code style="color:var(--acid)">ADMIN_PASSWORD</code> — Login password (plain text, gets hashed)<br>
-        <code style="color:var(--acid)">JWT_SECRET</code> — Random 32-char string<br>
-        <code style="color:var(--acid)">GMAIL_CLIENT_ID</code> · <code style="color:var(--acid)">GMAIL_CLIENT_SECRET</code> · <code style="color:var(--acid)">GMAIL_REFRESH_TOKEN</code> · <code style="color:var(--acid)">GMAIL_FROM_EMAIL</code>
-      </div>
-    </div>
-    <div class="card">
       <div class="card-title">Hunter.io Integration</div>
       <div id="hunter-status-section"><div style="color:var(--fg2);font-size:13px">Checking…</div></div>
       <div style="margin-top:14px;font-size:13px;color:var(--fg2);line-height:1.9">
         Hunter.io finds email addresses by company domain. Free plan gives <strong>25 searches/month</strong>. Get your API key at <strong>hunter.io</strong> → API.<br>
         <code style="color:var(--acid);background:var(--bg3);padding:6px 8px;border-radius:4px;display:block;margin:8px 0">wrangler secret put HUNTER_API_KEY</code>
         Then redeploy. Once connected, every contact panel shows a <strong>🔍 Find Email</strong> button.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Google Custom Search Integration</div>
+      <div id="google-search-status-section"><div style="color:var(--fg2);font-size:13px">Checking…</div></div>
+      <div style="margin-top:14px;font-size:13px;color:var(--fg2);line-height:1.9">
+        Powers <strong>Prospect Search → Google</strong> tab. Free tier: <strong>100 searches/day</strong>.<br>
+        <strong style="color:var(--fg)">1.</strong> Go to <strong>programmablesearchengine.google.com</strong> → Create new search engine → Search the entire web → Copy the <strong>Search engine ID (CX)</strong><br>
+        <strong style="color:var(--fg)">2.</strong> Go to <strong>console.cloud.google.com</strong> → Enable <strong>Custom Search API</strong> → Create API key<br>
+        <code style="color:var(--acid);background:var(--bg3);padding:6px 8px;border-radius:4px;display:block;margin:8px 0;line-height:2">wrangler secret put GOOGLE_SEARCH_API_KEY<br>wrangler secret put GOOGLE_SEARCH_CX</code>
+        Then redeploy: <code style="color:var(--acid)">wrangler pages deploy public --project-name void-hub</code>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">All Secrets Reference</div>
+      <div style="font-size:13px;color:var(--fg2);line-height:2">
+        <code style="color:var(--acid)">ADMIN_EMAIL</code> · <code style="color:var(--acid)">ADMIN_PASSWORD</code> · <code style="color:var(--acid)">JWT_SECRET</code><br>
+        <code style="color:var(--acid)">GMAIL_CLIENT_ID</code> · <code style="color:var(--acid)">GMAIL_CLIENT_SECRET</code> · <code style="color:var(--acid)">GMAIL_REFRESH_TOKEN</code> · <code style="color:var(--acid)">GMAIL_FROM_EMAIL</code><br>
+        <code style="color:var(--acid)">HUNTER_API_KEY</code> · <code style="color:var(--acid)">GOOGLE_SEARCH_API_KEY</code> · <code style="color:var(--acid)">GOOGLE_SEARCH_CX</code>
       </div>
     </div>
     <div class="card">
@@ -1203,6 +1335,20 @@ function renderSettings() {
   </div>`;
   loadGmailStatus();
   loadHunterStatus();
+  loadGoogleSearchStatus();
+}
+
+async function loadGoogleSearchStatus() {
+  const el = document.getElementById('google-search-status-section');
+  if (!el) return;
+  try {
+    const d = await api('prospect/status');
+    if (d.connected) {
+      el.innerHTML = `<div style="background:rgba(63,223,127,.08);border:1px solid rgba(63,223,127,.2);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--green)">✅ Google Search connected — Prospect Search is active</div>`;
+    } else {
+      el.innerHTML = `<div style="background:rgba(255,159,63,.08);border:1px solid rgba(255,159,63,.2);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--orange)">○ Google Search not configured. Add GOOGLE_SEARCH_API_KEY and GOOGLE_SEARCH_CX to enable.</div>`;
+    }
+  } catch { el.innerHTML = ''; }
 }
 
 async function loadGmailStatus() {
@@ -1234,7 +1380,7 @@ function openEdit(id) {
   const c = contacts.find(x=>x.id===id);
   if (!c) return;
   const markets = ['EU - DACH','EU - France','EU - Italy','EU - South','Scandinavia','North America','Middle East','Asia Pacific','Other'];
-  const types = ['Retailer','Boutique','Distributor','Multi-Brand Store','Online Retailer','Designer Boutique','Concept Store','Brand Owner','Other'];
+  const types = ['Retailer','Boutique','Distributor','Multi-Brand Store','Online Retailer','Designer Boutique','Concept Store','Brand Owner','Hosiery Store','Sports Store','Gym/Fitness','Sportswear Brand','Clothing Brand','Fashion Brand','Pharmacy','Hospital','Clinic','Surgeon','Medical Distributor','Wholesale Buyer','Other'];
   const sources = ['LinkedIn','Cold Email','Instagram DM','Referral','Trade Show','Website','CSV Import','Other'];
   const statuses = ['New','Email Sent','Replied','Meeting Set','Closed','Bounced','Opt-Out'];
   const priorities = ['Hot','Warm','Cold'];
@@ -1259,6 +1405,7 @@ function openEdit(id) {
         <div class="form-group"><label class="form-label">Status</label><select id="e-status">${sel(statuses,c.status)}</select></div>
         <div class="form-group"><label class="form-label">Priority</label><select id="e-priority">${sel(priorities,c.priority)}</select></div>
         <div class="form-group full"><label class="form-label">Notes</label><textarea id="e-notes">${esc(c.notes||'')}</textarea></div>
+        <div class="form-group"><label class="form-label">Follow-Up Date</label><input type="date" id="e-followup_date" value="${esc(c.followup_date||'')}"></div>
       </div>
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
         <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
@@ -1270,7 +1417,7 @@ function openEdit(id) {
 function gev(id) { const e=document.getElementById(id); return e?e.value.trim():''; }
 
 async function saveEdit(id) {
-  const c = { name:gev('e-name'),company:gev('e-company'),email:gev('e-email'),phone:gev('e-phone'),country:gev('e-country'),market:gev('e-market'),website:gev('e-website'),instagram:gev('e-instagram'),type:gev('e-type'),source:gev('e-source'),status:gev('e-status'),priority:gev('e-priority'),notes:gev('e-notes') };
+  const c = { name:gev('e-name'),company:gev('e-company'),email:gev('e-email'),phone:gev('e-phone'),country:gev('e-country'),market:gev('e-market'),website:gev('e-website'),instagram:gev('e-instagram'),type:gev('e-type'),source:gev('e-source'),status:gev('e-status'),priority:gev('e-priority'),notes:gev('e-notes'),followup_date:gev('e-followup_date') };
   const r = await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify(c)});
   if (r.error) { toast(r.error,'⚠'); return; }
   toast('Saved','✅');
@@ -1287,6 +1434,37 @@ async function setStatus(id, status) {
   toast(`Status → ${status}`,'✅');
   closePanel();
   await loadContacts();
+}
+
+async function saveFollowup(id) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  const date = document.getElementById('panel-followup')?.value || '';
+  await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify({...c,followup_date:date})});
+  c.followup_date = date;
+  toast(date ? `Follow-up set for ${date}` : 'Follow-up cleared','📅');
+  updateFollowupNavBadge();
+  openPanel(id);
+}
+
+async function quickFollowup(id, days) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  const date = new Date(Date.now() + days*86400000).toISOString().slice(0,10);
+  await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify({...c,followup_date:date})});
+  c.followup_date = date;
+  toast(`Follow-up set for ${date}`,'📅');
+  updateFollowupNavBadge();
+  openPanel(id);
+}
+
+async function clearFollowup(id) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  await api(`contacts/${id}`,{method:'PUT',body:JSON.stringify({...c,followup_date:''})});
+  c.followup_date = '';
+  toast('Follow-up cleared','✅');
+  openPanel(id);
 }
 
 async function deleteContact(id) {
@@ -1441,6 +1619,527 @@ async function applyHunterEmail(contactId, email) {
   await loadContacts();
   closeModal();
   openPanel(contactId);
+}
+
+// ── PROSPECT SEARCH ───────────────────────────────────────────────────────────
+const PROSPECT_COUNTRIES = ['Afghanistan','Albania','Algeria','Argentina','Australia','Austria','Bahrain','Bangladesh','Belgium','Brazil','Bulgaria','Canada','Chile','China','Colombia','Croatia','Czech Republic','Denmark','Egypt','Finland','France','Germany','Greece','Hungary','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Japan','Jordan','Kuwait','Lebanon','Malaysia','Mexico','Morocco','Netherlands','New Zealand','Nigeria','Norway','Oman','Pakistan','Philippines','Poland','Portugal','Qatar','Romania','Russia','Saudi Arabia','Serbia','Singapore','South Africa','South Korea','Spain','Sweden','Switzerland','Thailand','Tunisia','Turkey','UAE','Ukraine','United Kingdom','United States','Vietnam'];
+// ── FOLLOW-UPS ────────────────────────────────────────────────────────────────
+async function renderFollowups() {
+  await loadContacts();
+  const today = new Date().toISOString().slice(0,10);
+  const in7 = new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+  const in30 = new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+
+  const all = contacts.filter(c=>c.followup_date).sort((a,b)=>a.followup_date.localeCompare(b.followup_date));
+  const overdue = all.filter(c=>c.followup_date < today);
+  const dueToday = all.filter(c=>c.followup_date === today);
+  const thisWeek = all.filter(c=>c.followup_date > today && c.followup_date <= in7);
+  const later = all.filter(c=>c.followup_date > in7);
+
+  const fuCard = (c) => `
+    <div style="display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);cursor:pointer" onclick="nav('contacts');setTimeout(()=>openPanel('${c.id}'),400)">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:600;color:var(--fg)">${esc(c.name)}</div>
+        <div style="font-size:11px;color:var(--fg2)">${esc(c.company)}</div>
+      </div>
+      <div style="text-align:right;flex-shrink:0">
+        <div style="font-size:12px;font-weight:600;color:${c.followup_date<today?'var(--red)':c.followup_date===today?'var(--orange)':'var(--fg2)'}">${fmtFollowupDate(c.followup_date, today)}</div>
+        <span class="badge badge-${(c.status||'New').replace(/ /g,'-')}" style="font-size:9px">${c.status||'New'}</span>
+      </div>
+      <button class="btn btn-blue btn-xs" onclick="event.stopPropagation();closePanel();openComposeFor('${c.id}')">✉</button>
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();clearFollowupById('${c.id}')">✓ Done</button>
+    </div>`;
+
+  const section = (title, color, items) => items.length === 0 ? '' : `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title" style="color:${color}">${title} <span style="font-weight:400;font-size:10px;opacity:.7">${items.length}</span></div>
+      ${items.map(fuCard).join('')}
+    </div>`;
+
+  document.getElementById('content').innerHTML = `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+    <div style="font-size:13px;color:var(--fg2)">${all.length} contact${all.length!==1?'s':''} with follow-up dates</div>
+    <button class="btn btn-ghost" onclick="nav('contacts')">View All Contacts →</button>
+  </div>
+  ${all.length === 0 ? `
+  <div class="empty" style="padding:60px 20px">
+    <div style="font-size:40px;margin-bottom:16px">📅</div>
+    <div style="font-size:18px;font-weight:600;color:var(--fg);margin-bottom:8px">No follow-ups set</div>
+    <div style="color:var(--fg2);margin-bottom:20px">Open a contact's panel and set a follow-up date to track it here</div>
+    <button class="btn btn-acid" onclick="nav('contacts')">Go to Contacts</button>
+  </div>` : `
+  ${section('🔴 Overdue', 'var(--red)', overdue)}
+  ${section('🟠 Due Today', 'var(--orange)', dueToday)}
+  ${section('📅 This Week', 'var(--blue)', thisWeek)}
+  ${section('🗓 Later', 'var(--fg2)', later)}
+  `}`;
+}
+
+function fmtFollowupDate(date, today) {
+  if (date < today) {
+    const days = Math.round((new Date(today)-new Date(date))/86400000);
+    return days === 1 ? 'Yesterday' : `${days}d overdue`;
+  }
+  if (date === today) return 'Today';
+  const days = Math.round((new Date(date)-new Date(today))/86400000);
+  if (days === 1) return 'Tomorrow';
+  if (days <= 7) return `In ${days} days`;
+  return date;
+}
+
+async function clearFollowupById(id) {
+  const c = contacts.find(x=>x.id===id);
+  if (!c) return;
+  await api(`contacts/${id}`, {method:'PUT', body: JSON.stringify({...c, followup_date:''})});
+  c.followup_date = '';
+  toast('Follow-up cleared ✓');
+  updateFollowupNavBadge();
+  renderFollowups();
+}
+
+// ── PRODUCTS ──────────────────────────────────────────────────────────────────
+let _products = [];
+const PRODUCT_CATEGORIES = ['Apparel','Outerwear','Knitwear','Accessories','Footwear','Medical Equipment','Surgical Instruments','Sportswear','Hosiery','Uniforms','Other'];
+
+async function renderProducts() {
+  _products = await api('products');
+  _renderProductsPage();
+}
+
+function _renderProductsPage() {
+  document.getElementById('content').innerHTML = `
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+    <div>
+      <div style="font-size:14px;color:var(--fg2)">${_products.length} product${_products.length!==1?'s':''} in catalog</div>
+    </div>
+    <button class="btn btn-acid" onclick="productAddModal()">＋ Add Product</button>
+  </div>
+  ${_products.length===0?`
+  <div class="empty" style="padding:60px 20px">
+    <div style="font-size:40px;margin-bottom:16px">📦</div>
+    <div style="font-size:18px;font-weight:600;color:var(--fg);margin-bottom:8px">No products yet</div>
+    <div style="color:var(--fg2);margin-bottom:20px">Add your products to attach them to outreach emails</div>
+    <button class="btn btn-acid" onclick="productAddModal()">＋ Add First Product</button>
+  </div>`:`
+  <div class="product-grid">
+    ${_products.map((p,i)=>`
+    <div class="product-card">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px">
+        <div>
+          <div style="font-weight:600;color:var(--fg);font-size:15px">${esc(p.name)}</div>
+          ${p.sku?`<div style="font-size:11px;color:var(--fg3);margin-top:2px">SKU: ${esc(p.sku)}</div>`:''}
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn btn-ghost btn-xs" onclick="productEditModal('${esc(p.id)}')">Edit</button>
+          <button class="btn btn-ghost btn-xs" style="color:var(--red)" onclick="productDelete('${esc(p.id)}')">×</button>
+        </div>
+      </div>
+      ${p.category?`<span class="badge" style="background:var(--bg4);color:var(--fg2);margin-bottom:8px;font-size:11px">${esc(p.category)}</span>`:''}
+      ${p.description?`<div style="font-size:13px;color:var(--fg2);line-height:1.5;margin-bottom:8px">${esc(p.description)}</div>`:''}
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px;border-top:1px solid var(--border)">
+        ${p.price?`<div style="font-weight:600;color:var(--fg);font-size:15px">${esc(p.price)} <span style="font-size:11px;font-weight:400;color:var(--fg2)">/ ${esc(p.unit||'piece')}</span></div>`:`<div style="color:var(--fg3);font-size:13px">No price set</div>`}
+        <button class="btn btn-ghost btn-xs" onclick="productCopyText('${esc(p.id)}')">📋 Copy</button>
+      </div>
+    </div>`).join('')}
+  </div>`}`;
+}
+
+function productAddModal() {
+  showModal(`
+  <h3 style="margin:0 0 20px">Add Product</h3>
+  <div class="form-row">
+    <label>Product Name *</label>
+    <input id="pm-name" class="form-input" placeholder="e.g. Cargo Jacket — Winter 2025">
+  </div>
+  <div class="form-row">
+    <label>SKU</label>
+    <input id="pm-sku" class="form-input" placeholder="e.g. CJ-W25-BLK">
+  </div>
+  <div class="form-row">
+    <label>Category</label>
+    <select id="pm-cat" class="form-input">
+      <option value="">— Select —</option>
+      ${PRODUCT_CATEGORIES.map(c=>`<option>${c}</option>`).join('')}
+    </select>
+  </div>
+  <div class="form-row">
+    <label>Description</label>
+    <textarea id="pm-desc" class="form-input" rows="3" placeholder="Brief product description, materials, specs..."></textarea>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="form-row">
+      <label>Price</label>
+      <input id="pm-price" class="form-input" placeholder="e.g. $12.50 or €10 ex-works">
+    </div>
+    <div class="form-row">
+      <label>Unit</label>
+      <input id="pm-unit" class="form-input" placeholder="piece, pair, dozen..." value="piece">
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:4px">
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-acid" onclick="productSave(null)">Add Product</button>
+  </div>`);
+}
+
+function productEditModal(id) {
+  const p = _products.find(x=>x.id===id);
+  if (!p) return;
+  showModal(`
+  <h3 style="margin:0 0 20px">Edit Product</h3>
+  <div class="form-row">
+    <label>Product Name *</label>
+    <input id="pm-name" class="form-input" value="${esc(p.name)}">
+  </div>
+  <div class="form-row">
+    <label>SKU</label>
+    <input id="pm-sku" class="form-input" value="${esc(p.sku||'')}">
+  </div>
+  <div class="form-row">
+    <label>Category</label>
+    <select id="pm-cat" class="form-input">
+      <option value="">— Select —</option>
+      ${PRODUCT_CATEGORIES.map(c=>`<option${p.category===c?' selected':''}>${c}</option>`).join('')}
+    </select>
+  </div>
+  <div class="form-row">
+    <label>Description</label>
+    <textarea id="pm-desc" class="form-input" rows="3">${esc(p.description||'')}</textarea>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+    <div class="form-row">
+      <label>Price</label>
+      <input id="pm-price" class="form-input" value="${esc(p.price||'')}">
+    </div>
+    <div class="form-row">
+      <label>Unit</label>
+      <input id="pm-unit" class="form-input" value="${esc(p.unit||'piece')}">
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:4px">
+    <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+    <button class="btn btn-acid" onclick="productSave('${esc(id)}')">Save Changes</button>
+  </div>`);
+}
+
+async function productSave(id) {
+  const name = document.getElementById('pm-name').value.trim();
+  if (!name) return toast('Product name is required', '⚠');
+  const body = {
+    name,
+    sku: document.getElementById('pm-sku').value.trim(),
+    category: document.getElementById('pm-cat').value,
+    description: document.getElementById('pm-desc').value.trim(),
+    price: document.getElementById('pm-price').value.trim(),
+    unit: document.getElementById('pm-unit').value.trim() || 'piece',
+  };
+  if (id) {
+    await api(`products/${id}`, {method:'PUT', body: JSON.stringify(body)});
+    toast('Product updated');
+  } else {
+    await api('products', {method:'POST', body: JSON.stringify(body)});
+    toast('Product added');
+  }
+  closeModal();
+  _products = await api('products');
+  _renderProductsPage();
+}
+
+async function productDelete(id) {
+  const p = _products.find(x=>x.id===id);
+  if (!confirm(`Delete "${p?.name}"? This cannot be undone.`)) return;
+  await api(`products/${id}`, {method:'DELETE'});
+  toast('Product deleted');
+  _products = await api('products');
+  _renderProductsPage();
+}
+
+function productCopyText(id) {
+  const p = _products.find(x=>x.id===id);
+  if (!p) return;
+  const lines = [`• ${p.name}`];
+  if (p.sku) lines.push(`  SKU: ${p.sku}`);
+  if (p.description) lines.push(`  ${p.description}`);
+  if (p.price) lines.push(`  Price: ${p.price} / ${p.unit||'piece'}`);
+  navigator.clipboard.writeText(lines.join('\n')).then(()=>toast('Copied to clipboard'));
+}
+
+// ── PROSPECT ──────────────────────────────────────────────────────────────────
+let _prospectTab = 'google';
+let _prospectResults = [];
+let _prospectTotal = 0;
+
+async function renderProspect() {
+  let gStatus = { connected: false };
+  try { gStatus = await api('prospect/status'); } catch {}
+  document.getElementById('content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+      <div style="display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:4px">
+        <button onclick="prospectTabSwitch('google')" id="ptab-google" class="btn btn-sm ${_prospectTab==='google'?'btn-acid':'btn-ghost'}">🌐 Google Search</button>
+        <button onclick="prospectTabSwitch('linkedin')" id="ptab-linkedin" class="btn btn-sm ${_prospectTab==='linkedin'?'btn-acid':'btn-ghost'}">💼 LinkedIn</button>
+        <button onclick="prospectTabSwitch('instagram')" id="ptab-instagram" class="btn btn-sm ${_prospectTab==='instagram'?'btn-acid':'btn-ghost'}">📸 Instagram</button>
+      </div>
+      ${!gStatus.connected&&_prospectTab==='google'?`<span style="font-size:11px;color:var(--orange)">⚠ Google Search API not configured — <a onclick="nav('settings')" style="color:var(--blue);cursor:pointer">Set up in Settings</a></span>`:''}
+    </div>
+    <div id="prospect-panel"></div>`;
+  renderProspectPanel();
+}
+
+function prospectTabSwitch(tab) {
+  _prospectTab = tab;
+  ['google','linkedin','instagram'].forEach(t=>{
+    const btn=document.getElementById(`ptab-${t}`);
+    if(btn) btn.className=`btn btn-sm ${tab===t?'btn-acid':'btn-ghost'}`;
+  });
+  renderProspectPanel();
+}
+
+function renderProspectPanel() {
+  const panel = document.getElementById('prospect-panel');
+  if (!panel) return;
+  if (_prospectTab==='google') panel.innerHTML = _prospectGoogleHTML();
+  else if (_prospectTab==='linkedin') panel.innerHTML = _prospectLinkedInHTML();
+  else if (_prospectTab==='instagram') panel.innerHTML = _prospectInstagramHTML();
+}
+
+function _prospectGoogleHTML() {
+  const co = PROSPECT_COUNTRIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+  const chips = ['Orthopedic Surgeon','Plastic Surgeon','General Surgeon','Dental Clinic','Neurosurgeon','Cardiac Surgeon','Hospital Procurement','Medical Supplies Distributor'];
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">Find Medical Contacts via Google</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:10px">
+        <div class="form-group">
+          <label class="form-label">Specialty / Keyword</label>
+          <input type="text" id="ps-q" placeholder="e.g. orthopedic surgeon, surgical instruments buyer" onkeydown="if(event.key==='Enter')prospectSearch(1)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <select id="ps-country"><option value="">Any Country</option>${co}</select>
+        </div>
+        <button class="btn btn-acid" id="ps-btn" onclick="prospectSearch(1)">🔍 Search</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${chips.map(k=>`<button class="btn btn-ghost btn-xs" onclick="document.getElementById('ps-q').value='${k}';prospectSearch(1)">${k}</button>`).join('')}
+      </div>
+    </div>
+    <div id="ps-results">${_prospectResults.length?_renderGoogleResults(_prospectResults):'<div class="empty" style="color:var(--fg2)">Enter a specialty and country, then click Search</div>'}</div>`;
+}
+
+function _prospectLinkedInHTML() {
+  const co = PROSPECT_COUNTRIES.map(c=>`<option value="${c}">${c}</option>`).join('');
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">LinkedIn — Find Decision Makers</div>
+      <div style="font-size:12px;color:var(--fg2);margin-bottom:12px">LinkedIn opens in a new tab with your search pre-filled. Browse results, then add contacts manually with the + button.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="form-group">
+          <label class="form-label">Job Title / Keyword</label>
+          <input type="text" id="li-q" placeholder="e.g. Chief Medical Officer, Hospital Procurement">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Country</label>
+          <select id="li-country"><option value="">Any Country</option>${co}</select>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-blue" onclick="_liOpenPeople()">👤 Search People</button>
+        <button class="btn btn-ghost" onclick="_liOpenCompanies()">🏢 Search Companies</button>
+        <button class="btn btn-purple btn-sm" onclick="_liOpenSalesNav()">⭐ Sales Navigator</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Quick Searches</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        ${['Chief Medical Officer','Hospital Procurement Manager','Surgical Director','Medical Devices Buyer','Hospital Administrator','Head of Surgery','Medical Equipment Purchasing'].map(k=>`<button class="btn btn-ghost btn-sm" onclick="document.getElementById('li-q').value='${k}';_liOpenPeople()">${k}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function _prospectInstagramHTML() {
+  const tags=['plasticsurgery','orthopedicsurgeon','medicaltourism','surgerytraveler','hospitalprocurement','medicalsupplies','surgicalinstruments','healthcareprofessional','medicaldevices','surgeonsofinstagram','clinicsurgery','hospitallife'];
+  return `
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-title">Instagram — Explore Medical Professionals</div>
+      <div style="font-size:12px;color:var(--fg2);margin-bottom:12px">Search hashtags to discover clinics, surgeons, and medical businesses. Opens Instagram in a new tab.</div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:12px">
+        <div class="form-group">
+          <label class="form-label">Hashtag (without #)</label>
+          <input type="text" id="ig-q" placeholder="e.g. plasticsurgery, orthopaedics" onkeydown="if(event.key==='Enter')_igOpenHashtag()">
+        </div>
+        <button class="btn btn-acid" onclick="_igOpenHashtag()">📸 Explore</button>
+      </div>
+      <div style="font-size:11px;color:var(--fg2);margin-bottom:8px">Popular tags:</div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        ${tags.map(h=>`<button class="btn btn-ghost btn-xs" onclick="window.open('https://www.instagram.com/explore/tags/${h}/','_blank')">#${h}</button>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Instagram DM Outreach Workflow</div>
+      <div style="font-size:13px;color:var(--fg2);line-height:2">
+        <strong style="color:var(--fg)">1.</strong> Find the clinic/hospital's Instagram profile<br>
+        <strong style="color:var(--fg)">2.</strong> Note their email from bio or website link<br>
+        <strong style="color:var(--fg)">3.</strong> Add them as a contact (Source = Instagram DM)<br>
+        <strong style="color:var(--fg)">4.</strong> Send email via the Compose page or switch to Google Search to find email
+      </div>
+    </div>`;
+}
+
+function _liOpenPeople() {
+  const q = document.getElementById('li-q')?.value.trim();
+  const c = document.getElementById('li-country')?.value;
+  if (!q && !c) { toast('Enter a keyword or country','⚠'); return; }
+  window.open(`https://www.linkedin.com/search/results/people/?keywords=${encodeURIComponent([q,c].filter(Boolean).join(' '))}&origin=GLOBAL_SEARCH_HEADER`,'_blank');
+}
+function _liOpenCompanies() {
+  const q = document.getElementById('li-q')?.value.trim();
+  const c = document.getElementById('li-country')?.value;
+  window.open(`https://www.linkedin.com/search/results/companies/?keywords=${encodeURIComponent([q,c,'hospital clinic surgery'].filter(Boolean).join(' '))}&origin=GLOBAL_SEARCH_HEADER`,'_blank');
+}
+function _liOpenSalesNav() {
+  const q = document.getElementById('li-q')?.value.trim();
+  window.open(`https://www.linkedin.com/sales/search/people?query=${encodeURIComponent(q||'medical procurement')}`,'_blank');
+}
+function _igOpenHashtag() {
+  const q = (document.getElementById('ig-q')?.value.trim()||'').replace(/^#/,'').replace(/\s+/g,'');
+  if (!q) { toast('Enter a hashtag','⚠'); return; }
+  window.open(`https://www.instagram.com/explore/tags/${encodeURIComponent(q)}/`,'_blank');
+}
+
+async function prospectSearch(start) {
+  const q = document.getElementById('ps-q')?.value.trim();
+  const country = document.getElementById('ps-country')?.value;
+  if (!q) { toast('Enter a keyword','⚠'); return; }
+  const btn = document.getElementById('ps-btn');
+  if (btn) { btn.disabled=true; btn.textContent='⏳ Searching…'; }
+  document.getElementById('ps-results').innerHTML = '<div style="text-align:center;padding:32px;color:var(--fg2)">Searching Google…</div>';
+  try {
+    const params = new URLSearchParams({ q, start: String(start||1) });
+    if (country) params.set('country', country);
+    const data = await api(`prospect/search?${params}`);
+    if (data.error) throw new Error(data.error);
+    if (!data.results?.length) {
+      document.getElementById('ps-results').innerHTML = '<div class="empty">No results found. Try different keywords or check your Google Search API setup in Settings.</div>';
+      return;
+    }
+    _prospectTotal = data.totalResults || 0;
+    if (start===1) _prospectResults = data.results;
+    else _prospectResults = [..._prospectResults, ...data.results];
+    document.getElementById('ps-results').innerHTML = _renderGoogleResults(_prospectResults);
+  } catch(e) {
+    document.getElementById('ps-results').innerHTML = `<div class="empty" style="color:var(--red)">⚠ ${esc(e.message)}</div>`;
+  } finally {
+    if (btn) { btn.disabled=false; btn.textContent='🔍 Search'; }
+  }
+}
+
+function _renderGoogleResults(results) {
+  return `
+    <div style="font-size:11px;color:var(--fg2);margin-bottom:12px">${results.length} results${_prospectTotal>0?` of ~${Number(_prospectTotal).toLocaleString()}`:''} — click "Find Email" to discover contacts via Hunter.io</div>
+    <div style="display:grid;gap:10px">
+      ${results.map((r,i)=>`
+        <div class="card" style="margin-bottom:0;padding:14px" id="psr-${i}">
+          <div style="display:flex;align-items:start;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:200px">
+              <div style="font-size:14px;font-weight:700;margin-bottom:3px">${esc(r.title)}</div>
+              <a href="${esc(r.link)}" target="_blank" style="color:var(--blue);font-size:11px">${esc(r.displayLink)}</a>
+              <div style="font-size:12px;color:var(--fg2);margin-top:6px;line-height:1.5">${esc(r.snippet)}</div>
+              <div id="pse-${i}" style="margin-top:8px"></div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
+              <button class="btn btn-blue btn-sm" onclick="prospectFindEmail(${i})">📧 Find Email</button>
+              <button class="btn btn-green btn-sm" onclick="prospectAddModal(${i},'')">＋ Add Contact</button>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>
+    ${_prospectTotal>results.length?`<button class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:12px" onclick="prospectSearch(${_prospectResults.length+1})">Load More Results →</button>`:''}`;
+}
+
+async function prospectFindEmail(idx) {
+  const r = _prospectResults[idx];
+  if (!r) return;
+  const el = document.getElementById(`pse-${idx}`);
+  if (!el) return;
+  el.innerHTML = '<div style="font-size:11px;color:var(--fg2)">Looking up emails via Hunter.io…</div>';
+  try {
+    const data = await api(`hunter/domain?domain=${encodeURIComponent(r.domain)}`);
+    if (data.error) throw new Error(data.error);
+    if (data.emails?.length) {
+      el.innerHTML = `
+        <div style="background:var(--bg3);border-radius:8px;padding:10px;margin-top:4px">
+          <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:6px">✅ ${data.emails.length} EMAIL${data.emails.length>1?'S':''} FOUND</div>
+          ${data.emails.map(e=>`
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;padding:5px 0;border-bottom:1px solid var(--border)">
+              <div style="flex:1;min-width:0">
+                <span style="font-size:12px;font-weight:700;color:var(--acid)">${esc(e.email)}</span>
+                ${(e.first_name||e.last_name)?`<span style="font-size:11px;color:var(--fg2);margin-left:6px">${esc((e.first_name+' '+e.last_name).trim())}${e.position?' · '+esc(e.position):''}</span>`:''}
+                <span style="font-size:10px;color:var(--green);margin-left:4px">${e.confidence}%</span>
+              </div>
+              <button class="btn btn-acid btn-xs" onclick="prospectAddModal(${idx},'${e.email.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}','${esc((e.first_name+' '+e.last_name).trim()).replace(/'/g,"\\'")}')">＋ Add</button>
+            </div>`).join('')}
+        </div>`;
+    } else {
+      el.innerHTML = `<div style="font-size:11px;color:var(--fg2);margin-top:4px">No emails found on Hunter.io for <em>${esc(r.domain)}</em>. <button class="btn btn-ghost btn-xs" style="margin-left:4px" onclick="prospectAddModal(${idx},'')">Add manually</button></div>`;
+    }
+  } catch(e) {
+    const isConfig = e.message.includes('not configured');
+    el.innerHTML = `<div style="font-size:11px;color:${isConfig?'var(--orange)':'var(--red)'};margin-top:4px">⚠ ${esc(e.message)}${isConfig?' — <a onclick="nav(\'settings\')" style="color:var(--blue);cursor:pointer">Set up in Settings</a>':''}</div>`;
+  }
+}
+
+function prospectAddModal(idx, emailPrefill, namePrefill) {
+  const r = _prospectResults[idx];
+  if (!r) return;
+  const company = r.title.length>70 ? r.title.slice(0,70) : r.title;
+  const country = document.getElementById('ps-country')?.value || '';
+  const co = PROSPECT_COUNTRIES.map(c=>`<option value="${c}" ${c===country?'selected':''}>${c}</option>`).join('');
+  showModal(`
+    <div class="modal-header">
+      <div style="font-size:16px;font-weight:800">Add Prospect as Contact</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label class="form-label">Name</label><input type="text" id="pa-name" value="${esc(namePrefill||'')}" placeholder="Contact person's name"></div>
+        <div class="form-group"><label class="form-label">Company / Practice</label><input type="text" id="pa-company" value="${esc(company)}"></div>
+        <div class="form-group"><label class="form-label">Email</label><input type="email" id="pa-email" value="${esc(emailPrefill||'')}"></div>
+        <div class="form-group"><label class="form-label">Website</label><input type="url" id="pa-website" value="${esc(r.link)}"></div>
+        <div class="form-group"><label class="form-label">Country</label><select id="pa-country"><option value="">—</option>${co}</select></div>
+        <div class="form-group"><label class="form-label">Type</label><select id="pa-type">
+          <option>Hospital</option><option>Clinic</option><option>Surgeon</option><option>Medical Distributor</option><option>Retailer</option><option>Other</option>
+        </select></div>
+        <div class="form-group"><label class="form-label">Priority</label><select id="pa-priority"><option>Cold</option><option>Warm</option><option>Hot</option></select></div>
+        <div class="form-group"><label class="form-label">Source</label><select id="pa-source"><option>Google Search</option><option>LinkedIn</option><option>Instagram DM</option><option>Other</option></select></div>
+        <div class="form-group full"><label class="form-label">Notes</label><textarea id="pa-notes" rows="2">Found via Google Search: ${esc(r.link)}</textarea></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px">
+        <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-acid" onclick="prospectSaveContact()">＋ Add Contact</button>
+      </div>
+    </div>`);
+}
+
+async function prospectSaveContact() {
+  const company = document.getElementById('pa-company')?.value.trim();
+  if (!company) { toast('Company/Practice name required','⚠'); return; }
+  const data = {
+    name: document.getElementById('pa-name')?.value.trim() || company,
+    company,
+    email: document.getElementById('pa-email')?.value.trim() || '',
+    website: document.getElementById('pa-website')?.value.trim() || '',
+    country: document.getElementById('pa-country')?.value || '',
+    type: document.getElementById('pa-type')?.value || 'Hospital',
+    priority: document.getElementById('pa-priority')?.value || 'Cold',
+    source: document.getElementById('pa-source')?.value || 'Google Search',
+    notes: document.getElementById('pa-notes')?.value.trim() || '',
+    status: 'New', market: '', phone: '', instagram: ''
+  };
+  const r = await api('contacts',{method:'POST',body:JSON.stringify(data)});
+  if (r.error) { toast(r.error,'⚠'); return; }
+  await loadContacts();
+  closeModal();
+  toast(`Added: ${data.company}`,'✅');
 }
 
 function fmtDate(ts) {

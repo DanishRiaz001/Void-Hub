@@ -149,7 +149,7 @@ export async function onRequest(context) {
     // Export CSV — must come before generic path[1] handler
     if (method === 'GET' && path[1] === 'export') {
       const { results } = await env.DB.prepare('SELECT * FROM contacts ORDER BY added DESC').all();
-      const cols = ['id','name','company','email','phone','country','market','website','instagram','type','source','status','priority','notes','added','updated'];
+      const cols = ['id','name','company','email','phone','country','market','website','instagram','type','source','status','priority','notes','followup_date','added','updated'];
       const escape = v => { const s = String(v ?? ''); return (s.includes(',') || s.includes('"') || s.includes('\n')) ? `"${s.replace(/"/g, '""')}"` : s; };
       const rows = results.map(r => cols.map(c => escape(r[c])).join(','));
       const csv = [cols.join(','), ...rows].join('\r\n');
@@ -174,6 +174,8 @@ export async function onRequest(context) {
       if (market) { q += ' AND market=?'; args.push(market); }
       if (priority) { q += ' AND priority=?'; args.push(priority); }
       if (search) { q += ' AND (name LIKE ? OR company LIKE ? OR email LIKE ? OR country LIKE ?)'; args.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`); }
+      const followup = url.searchParams.get('followup') || '';
+      if (followup === '1') { q += " AND followup_date != ''"; }
       const countQ = q.replace('SELECT *', 'SELECT COUNT(*) as n');
       const [{ results }, countRow] = await Promise.all([
         env.DB.prepare(q + ' ORDER BY added DESC LIMIT ? OFFSET ?').bind(...args, limit, offset).all(),
@@ -196,8 +198,8 @@ export async function onRequest(context) {
         const id = uid();
         const t = now();
         await env.DB.prepare(
-          'INSERT INTO contacts (id,name,company,email,phone,country,market,website,instagram,type,source,status,priority,notes,added,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
-        ).bind(id, c.name, c.company, c.email||'', c.phone||'', c.country||'', c.market||'', c.website||'', c.instagram||'', c.type||'Retailer', c.source||'', c.status||'New', c.priority||'Warm', c.notes||'', t, t).run();
+          'INSERT INTO contacts (id,name,company,email,phone,country,market,website,instagram,type,source,status,priority,notes,followup_date,added,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
+        ).bind(id, c.name, c.company, c.email||'', c.phone||'', c.country||'', c.market||'', c.website||'', c.instagram||'', c.type||'Retailer', c.source||'', c.status||'New', c.priority||'Warm', c.notes||'', c.followup_date||'', t, t).run();
         await env.DB.prepare('INSERT INTO activity (id,contact_id,message,icon,created_at) VALUES (?,?,?,?,?)').bind(uid(), id, `Added: ${c.name} @ ${c.company}`, '👤', t).run();
         inserted.push(id);
       }
@@ -207,8 +209,8 @@ export async function onRequest(context) {
     if (method === 'PUT' && path[1]) {
       const c = await request.json();
       await env.DB.prepare(
-        'UPDATE contacts SET name=?,company=?,email=?,phone=?,country=?,market=?,website=?,instagram=?,type=?,source=?,status=?,priority=?,notes=?,updated=? WHERE id=?'
-      ).bind(c.name, c.company, c.email||'', c.phone||'', c.country||'', c.market||'', c.website||'', c.instagram||'', c.type||'Retailer', c.source||'', c.status||'New', c.priority||'Warm', c.notes||'', now(), path[1]).run();
+        'UPDATE contacts SET name=?,company=?,email=?,phone=?,country=?,market=?,website=?,instagram=?,type=?,source=?,status=?,priority=?,notes=?,followup_date=?,updated=? WHERE id=?'
+      ).bind(c.name, c.company, c.email||'', c.phone||'', c.country||'', c.market||'', c.website||'', c.instagram||'', c.type||'Retailer', c.source||'', c.status||'New', c.priority||'Warm', c.notes||'', c.followup_date||'', now(), path[1]).run();
       await env.DB.prepare('INSERT INTO activity (id,contact_id,message,icon,created_at) VALUES (?,?,?,?,?)').bind(uid(), path[1], `Updated: ${c.name}`, '✏', now()).run();
       return json({ ok: true });
     }
@@ -229,7 +231,7 @@ export async function onRequest(context) {
       try {
         const gmailId = await sendGmail(env, to, to_name, subject, body);
         const id = uid();
-        await env.DB.prepare('INSERT INTO emails_sent (id,contact_id,to_email,to_name,subject,body,status,gmail_id,sent_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(id, contact_id||null, to, to_name||'', subject, body, 'sent', gmailId||'', now()).run();
+        await env.DB.prepare('INSERT INTO emails_sent (id,contact_id,to_email,to_name,subject,body,status,gmail_id,template_id,sent_at) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(id, contact_id||null, to, to_name||'', subject, body, 'sent', gmailId||'', template_id||'', now()).run();
         if (contact_id) {
           await env.DB.prepare('UPDATE contacts SET status=?,updated=? WHERE id=? AND status=?').bind('Email Sent', now(), contact_id, 'New').run();
           await env.DB.prepare('INSERT INTO activity (id,contact_id,message,icon,created_at) VALUES (?,?,?,?,?)').bind(uid(), contact_id, `Email sent: "${subject}"`, '✉', now()).run();
@@ -282,7 +284,7 @@ export async function onRequest(context) {
         try {
           const gmailId = await sendGmail(env, c.email, c.name, subject, body);
           const id = uid();
-          await env.DB.prepare('INSERT INTO emails_sent (id,contact_id,to_email,to_name,subject,body,status,gmail_id,sent_at) VALUES (?,?,?,?,?,?,?,?,?)').bind(id, c.id, c.email, c.name, subject, body, 'sent', gmailId||'', batchTime).run();
+          await env.DB.prepare('INSERT INTO emails_sent (id,contact_id,to_email,to_name,subject,body,status,gmail_id,template_id,sent_at) VALUES (?,?,?,?,?,?,?,?,?,?)').bind(id, c.id, c.email, c.name, subject, body, 'sent', gmailId||'', template_id, batchTime).run();
           await env.DB.prepare('INSERT INTO activity (id,contact_id,message,icon,created_at) VALUES (?,?,?,?,?)').bind(uid(), c.id, `Bulk email: "${tpl.name}"`, '📨', batchTime).run();
           await env.DB.prepare("UPDATE contacts SET status='Email Sent',updated=? WHERE id=? AND status='New'").bind(batchTime, c.id).run();
           sent.push(c.id);
@@ -312,6 +314,9 @@ export async function onRequest(context) {
       if (email.contact_id) {
         await env.DB.prepare("UPDATE contacts SET status='Replied',updated=? WHERE id=? AND status IN ('New','Email Sent')").bind(now(), email.contact_id).run();
         await env.DB.prepare('INSERT INTO activity (id,contact_id,message,icon,created_at) VALUES (?,?,?,?,?)').bind(uid(), email.contact_id, `Reply marked on: "${email.subject}"`, '↩', now()).run();
+      }
+      if (email.template_id) {
+        await env.DB.prepare('UPDATE templates SET reply_count=reply_count+1 WHERE id=?').bind(email.template_id).run();
       }
       return json({ ok: true });
     }
@@ -366,13 +371,15 @@ export async function onRequest(context) {
 
   // ── STATS ─────────────────────────────────────────────────────────────────
   if (path[0] === 'stats' && method === 'GET') {
-    const [total, byStatus, byMarket, byPriority, recentEmails, recentContacts] = await Promise.all([
+    const today = new Date().toISOString().slice(0, 10);
+    const [total, byStatus, byMarket, byPriority, recentEmails, recentContacts, followups] = await Promise.all([
       env.DB.prepare('SELECT COUNT(*) as n FROM contacts').first(),
       env.DB.prepare("SELECT status, COUNT(*) as n FROM contacts GROUP BY status").all(),
       env.DB.prepare("SELECT market, COUNT(*) as n FROM contacts WHERE market != '' GROUP BY market ORDER BY n DESC LIMIT 8").all(),
       env.DB.prepare("SELECT priority, COUNT(*) as n FROM contacts GROUP BY priority").all(),
       env.DB.prepare('SELECT COUNT(*) as n FROM emails_sent WHERE sent_at > ?').bind(now() - 7*86400000).first(),
       env.DB.prepare('SELECT COUNT(*) as n FROM contacts WHERE added > ?').bind(now() - 7*86400000).first(),
+      env.DB.prepare("SELECT id,name,company,status,priority,followup_date FROM contacts WHERE followup_date != '' AND followup_date <= ? ORDER BY followup_date ASC LIMIT 50").bind(today).all(),
     ]);
     return json({
       total: total.n,
@@ -380,7 +387,8 @@ export async function onRequest(context) {
       byMarket: byMarket.results,
       byPriority: byPriority.results,
       emailsThisWeek: recentEmails.n,
-      newThisWeek: recentContacts.n
+      newThisWeek: recentContacts.n,
+      followups: followups.results
     });
   }
 
@@ -424,6 +432,62 @@ export async function onRequest(context) {
       const data = await resp.json();
       if (data.errors?.length) return err(data.errors[0]?.details || 'Hunter.io error');
       return json({ email: data.data?.email, confidence: data.data?.score, first_name: data.data?.first_name, last_name: data.data?.last_name });
+    }
+  }
+
+  // ── PROSPECT SEARCH ───────────────────────────────────────────────────────────
+  if (path[0] === 'prospect') {
+    if (path[1] === 'status' && method === 'GET') {
+      return json({ connected: !!(env.GOOGLE_SEARCH_API_KEY && env.GOOGLE_SEARCH_CX) });
+    }
+
+    if (path[1] === 'search' && method === 'GET') {
+      const apiKey = env.GOOGLE_SEARCH_API_KEY;
+      const cx = env.GOOGLE_SEARCH_CX;
+      if (!apiKey || !cx) return err('Google Search not configured. Set GOOGLE_SEARCH_API_KEY and GOOGLE_SEARCH_CX in Cloudflare secrets.');
+      const q = url.searchParams.get('q') || '';
+      const country = url.searchParams.get('country') || '';
+      const start = Math.max(1, parseInt(url.searchParams.get('start') || '1'));
+      if (!q) return err('Missing query');
+      const query = country ? `${q} ${country}` : q;
+      const params = new URLSearchParams({ key: apiKey, cx, q: query, num: '10', start: String(start) });
+      const resp = await fetch(`https://www.googleapis.com/customsearch/v1?${params}`);
+      const data = await resp.json();
+      if (data.error) return err(data.error.message || 'Google Search API error');
+      const results = (data.items || []).map(item => {
+        let domain = '';
+        try { domain = new URL(item.link).hostname.replace(/^www\./, ''); } catch {}
+        return { title: item.title || '', link: item.link || '', snippet: item.snippet || '', displayLink: item.displayLink || domain, domain };
+      });
+      return json({ results, totalResults: parseInt(data.searchInformation?.totalResults || '0') });
+    }
+  }
+
+  // ── PRODUCTS ───────────────────────────────────────────────────────────────
+  if (path[0] === 'products') {
+    if (method === 'GET' && !path[1]) {
+      const rows = await env.DB.prepare('SELECT * FROM products ORDER BY created_at DESC').all();
+      return json(rows.results || []);
+    }
+    if (method === 'POST' && !path[1]) {
+      const b = await request.json();
+      if (!b.name) return err('name required');
+      const id = uid();
+      await env.DB.prepare(
+        'INSERT INTO products (id,name,sku,description,category,price,unit,images,created_at) VALUES (?,?,?,?,?,?,?,?,?)'
+      ).bind(id, b.name, b.sku||'', b.description||'', b.category||'', b.price||'', b.unit||'piece', b.images||'', now()).run();
+      return json({ id });
+    }
+    if (method === 'PUT' && path[1]) {
+      const b = await request.json();
+      await env.DB.prepare(
+        'UPDATE products SET name=?,sku=?,description=?,category=?,price=?,unit=?,images=? WHERE id=?'
+      ).bind(b.name||'', b.sku||'', b.description||'', b.category||'', b.price||'', b.unit||'piece', b.images||'', path[1]).run();
+      return json({ ok: true });
+    }
+    if (method === 'DELETE' && path[1]) {
+      await env.DB.prepare('DELETE FROM products WHERE id=?').bind(path[1]).run();
+      return json({ ok: true });
     }
   }
 

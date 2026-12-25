@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Void Supply website</title>
+<meta name="claude:search" content="A clickable website prototype for a clothing, socks, uniforms, motorbike suit and medical tools manufacturer that sells to boutiques and brands. Browse a filtered catalogue, open product pages, build an enquiry list and fill a three-step sample and quote request. White pages with cobalt panels, wide bold type and drawn garments. Also called a B2B supplier site, private label manufacturer site or wholesale catalogue mock-up.">
+<meta name="description" content="Private label hoodies, tracksuits, teamwear, socks, motorbike suits and medical tools, made in Pakistan for boutiques and brands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c0c0d);--ink:light-dark(#0f0f10,#f1f1ee);--mute:light-dark(#54565b,#a7a8ac);
+--line:light-dark(#e3e3df,#2a2b2e);--panel:light-dark(#f3f3ef,#161618);--art:light-dark(#f0f0ec,#2f3034);
+--sand:light-dark(#ebe5da,#2a2621);--acc:light-dark(#2433ff,#808bff);--on:light-dark(#ffffff,#0c0c0d);
+--soft:light-dark(#eceeff,#1a1d38);--cob:light-dark(#2433ff,#1e2ad4);--deep:light-dark(#0f0f10,#18181b);
+--disp:"Archivo",ui-sans-serif,system-ui,sans-serif;--body:"Geist",ui-sans-serif,system-ui,-apple-system,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--disp);font-stretch:125%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.012em}
+h1{font-size:clamp(34px,4.3vw,52px)}
+h2{font-size:clamp(30px,3.3vw,40px)}
+h3{font-size:19px;font-stretch:110%;font-weight:700;line-height:1.2}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+ul,ol{margin:0;padding:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,92px);padding-inline:max(5vw,16px)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:62ch}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--bg);padding:10px 14px;z-index:99;border-radius:6px}
+.skip:focus{top:12px}
+.sec{align-content:start}
+.head{display:grid;gap:14px;margin-bottom:clamp(24px,3vw,40px);max-width:760px}
+.ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* placeholders */
+.ph{justify-self:start;display:inline-block;border:1.5px dashed var(--acc);background:var(--soft);color:var(--acc);border-radius:5px;padding:0 .45em;font-weight:600;line-height:1.45;white-space:nowrap;font-family:var(--body);font-stretch:100%;letter-spacing:0}
+.dk .ph,.cob .ph{border-color:rgba(255,255,255,.75);background:rgba(255,255,255,.1);color:#fff}
+.slot{display:grid;place-items:center;gap:8px;text-align:center;border:1.5px dashed var(--acc);background:var(--soft);color:var(--acc);border-radius:12px;padding:16px;font-weight:600;font-size:15px}
+.slot .ico{width:30px;height:30px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:7px;font:600 16px/1.1 var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;background:none;white-space:nowrap;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.btn:active{transform:translateY(1px)}
+.b1{background:var(--acc);color:var(--on)}
+.b1:hover{background:light-dark(#1726e0,#9aa3ff)}
+.b2{border-color:var(--ink);color:var(--ink)}
+.b2:hover{background:var(--ink);color:var(--bg)}
+.bw{background:#fff;color:#0f0f10}
+.bw:hover{background:#e9ebff}
+.bo{border-color:rgba(255,255,255,.8);color:#fff}
+.bo:hover{background:rgba(255,255,255,.12)}
+.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.link{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;min-height:44px}
+.link:hover{text-decoration:underline}
+
+/* header */
+.proto{background:var(--soft);font-size:13px;text-align:center;padding:7px 16px;line-height:1.5}
+.proto .ph{font-size:12px;padding:0 .35em}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:14px;height:68px;padding-inline:max(5vw,16px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:baseline;gap:7px;text-decoration:none;margin-right:auto;flex:none}
+.logo b{font:900 25px/1 var(--disp);font-stretch:125%;letter-spacing:-.02em}
+.logo span{font:600 12px/1 var(--disp);font-stretch:112%;color:var(--mute)}
+.nav{display:flex;gap:2px}
+.nav a{padding:10px 12px;border-radius:7px;text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--panel)}
+.nav a[aria-current=page]{background:var(--panel);font-weight:600}
+.bag{position:relative}
+.count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:99px;background:var(--acc);color:var(--on);font-size:13px;font-weight:700}
+.top .menu-btn{display:none}
+@media(max-width:1020px){.nav,.top .cta{display:none}.top .menu-btn{display:grid}}
+@media(max-width:760px){.bag .lbl{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);min-height:min(800px,calc(100svh - 104px))}
+.hero .txt{align-self:center;display:grid;gap:22px;padding-block:clamp(40px,5vw,72px);padding-left:max(16px,5vw,calc((100vw - 1240px)/2));padding-right:clamp(20px,4vw,64px)}
+.hero h1{max-width:13em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:10px}
+.facts div{padding:14px 12px 0 0;display:grid;gap:6px}
+.facts dt{font-size:14px;color:var(--mute)}
+.facts dd{margin:0;font-weight:600}
+.cob{background:var(--cob);color:#fff}
+.hpanel{position:relative;overflow:hidden;display:grid;place-items:center;align-content:center;gap:18px;padding:clamp(28px,4vw,56px) max(16px,4vw);
+background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:44px 44px}
+.hpanel .wm{position:absolute;left:-2%;bottom:-6%;font:900 clamp(140px,22vw,330px)/.8 var(--disp);font-stretch:125%;color:rgba(255,255,255,.07);letter-spacing:-.04em;pointer-events:none;user-select:none}
+.hart{position:relative;width:min(100%,500px);aspect-ratio:400/440}
+.hart svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;display:flex;align-items:center;gap:7px;transform:translate(-7px,-50%);background:#fff;color:#0f0f10;font-size:13px;font-weight:600;line-height:1;padding:7px 11px 7px 7px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pin::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--cob);box-shadow:0 0 0 3px #c9ceff}
+.swrow{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.swrow .l{font-size:14px;font-weight:600;margin-right:4px}
+.sw{width:44px;height:44px;border-radius:50%;border:2px solid transparent;padding:4px;background:none;cursor:pointer;display:grid;place-items:center}
+.sw i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.sw[aria-pressed=true]{border-color:currentColor}
+.note{font-size:13px;opacity:.85}
+@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:0}.hero .txt{padding-right:max(5vw,16px);padding-top:28px}.hpanel{order:-1;padding:18px 16px 16px;gap:10px}.hart{width:min(100%,400px)}}
+@media(max-width:600px){.hart{width:min(64vw,260px)}.swrow .l{display:none}.hpanel .note{font-size:13px;text-align:center}}
+@media(max-width:520px){.facts{grid-template-columns:1fr}.facts div{grid-template-columns:9em 1fr;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}}
+
+/* category bento */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:repeat(2,minmax(250px,auto));gap:16px}
+.tile{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:16px;overflow:hidden;text-decoration:none;padding:22px;min-height:250px;isolation:isolate}
+.tile:first-child{grid-row:span 2}
+.tile .art{display:grid;place-items:center;padding-top:8px}
+.tile .art svg{width:min(100%,260px);height:auto;transition:transform .35s}
+.tile:first-child .art svg{width:min(100%,420px)}
+.tile:hover .art svg{transform:translateY(-6px) rotate(-1.5deg)}
+.tile .t{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tile h3{font-size:clamp(20px,1.9vw,26px);font-stretch:125%;font-weight:800}
+.tile p{font-size:14px;margin-top:6px;opacity:.85;max-width:30ch}
+.tile .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;flex:none}
+.f-art{background:var(--art)}.f-sand{background:var(--sand)}.f-graph{background:#1c1d20;color:#fff}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}.tile:first-child{grid-column:span 2;grid-row:auto}}
+@media(max-width:560px){.bento{grid-template-columns:1fr}.tile:first-child{grid-column:auto}}
+
+/* buyer types */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.who article{background:var(--panel);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.who .ico{width:30px;height:30px;color:var(--acc)}
+.who ul{list-style:none;display:grid;gap:6px;font-size:15px}
+.who li{display:flex;gap:8px}
+.who li::before{content:"";flex:none;width:6px;height:6px;margin-top:.6em;border-radius:50%;background:var(--acc)}
+@media(max-width:1000px){.who{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.who{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));list-style:none}
+.step{position:relative;padding:30px 18px 0 0;border-top:2px solid var(--ink);display:grid;gap:8px;align-content:start}
+.step::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--bg)}
+.step .when{font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.step .chk{font-size:14px;border-top:1px dashed var(--line);padding-top:8px;margin-top:2px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.step{border-top:0;border-left:2px solid var(--ink);padding:0 0 26px 26px}.step::before{left:-8px;top:3px}}
+
+/* dark band figures */
+.dk{background:var(--deep);color:#f1f1ee}
+.dk .mute,.dk .lead{color:#b4b5b9}
+.figs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden}
+.fig{background:var(--deep);padding:24px 20px;display:grid;gap:12px;align-content:space-between;min-height:170px}
+.fig dt{font-size:15px;color:#c3c4c8}
+.fig dd{margin:0;display:grid;gap:6px}
+.fig .big{font:800 clamp(24px,2.4vw,32px)/1.1 var(--disp);font-stretch:125%}
+.fig .big .ph{font:inherit;font-stretch:125%;padding:2px .35em}
+.fig small{font-size:13px;color:#b4b5b9}
+@media(max-width:1000px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.figs{grid-template-columns:1fr}}
+
+/* certificates */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.certs{grid-template-columns:1fr}}
+.cert{border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:12px;align-content:start;background:var(--bg)}
+.cert .ttl{display:flex;gap:12px;align-items:flex-start}
+.cert .ttl .ico{width:28px;height:28px;color:var(--acc);margin-top:2px}
+.cert dl{display:grid;gap:8px;margin:0;font-size:14px}
+.cert dl div{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+.cert dt{color:var(--mute)}
+.cert dd{margin:0}
+.cert .who-for{font-size:14px;font-weight:600;color:var(--acc)}
+
+/* proof strip */
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.proof .slot{aspect-ratio:4/3}
+@media(max-width:760px){.proof{grid-template-columns:1fr 1fr}.proof .slot:last-child{grid-column:span 2;aspect-ratio:8/3}}
+.facts2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.facts2 div{background:var(--panel);border-radius:14px;padding:18px 20px;display:grid;gap:6px}
+.facts2 dt{font-size:14px;color:var(--mute)}
+.facts2 dd{margin:0;font-weight:600}
+@media(max-width:760px){.facts2{grid-template-columns:1fr}}
+
+/* cta band */
+.ctab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center}
+.ctab .btns{justify-content:flex-end}
+@media(max-width:860px){.ctab{grid-template-columns:1fr}.ctab .btns{justify-content:flex-start}}
+
+/* catalogue */
+.ctools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px;position:sticky;top:68px;z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500;font-size:15px}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{font-size:13px;opacity:.7}
+.search{position:relative;flex:1 1 200px;max-width:300px}
+.search .ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.search input[type=search]{padding-left:44px}
+@media(max-width:760px){.ctools{position:static}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px;scrollbar-width:none}.chip{flex:none}.search{max-width:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.card .art{display:grid;place-items:center;background:var(--art);aspect-ratio:1/1;padding:14px}
+.card .art svg{width:88%;height:auto;transition:transform .3s}
+.card:hover .art svg{transform:translateY(-5px)}
+@media(max-width:600px){.card .art{aspect-ratio:4/3}.card .art svg{width:62%}}
+.card .body{display:grid;gap:8px;padding:16px 16px 18px;flex:1;align-content:start}
+.card .cat{font-size:13px;color:var(--mute)}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{font-size:15px;color:var(--mute)}
+.card .moq{font-size:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.card .row{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.add[aria-pressed=true]{background:var(--soft);border-color:var(--acc);color:var(--acc)}
+.grid.rel{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.mine{display:grid;align-content:center;gap:14px;padding:24px;border:1.5px dashed var(--acc);border-radius:14px;background:var(--soft)}
+.mine .ico{width:34px;height:34px;color:var(--acc)}
+.empty{display:grid;place-items:center;gap:12px;text-align:center;padding:56px 16px;border:1.5px dashed var(--line);border-radius:14px}
+.custom-cta{margin-top:32px;background:var(--panel);border-radius:16px;padding:24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+
+/* product */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mute);margin-bottom:20px}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.stage{position:sticky;top:88px;background:var(--art);border-radius:18px;padding:clamp(16px,3vw,32px);display:grid;gap:16px;justify-items:center}
+.stage .big{width:min(100%,520px);aspect-ratio:400/440}
+.stage .big svg{width:100%;height:100%}
+.stage .swrow{color:var(--ink)}
+.pinfo{display:grid;gap:20px}
+.pinfo .cat{font-size:15px;color:var(--acc);font-weight:600;text-decoration:none}
+.kv{display:grid;margin:0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.kv dt{color:var(--mute);font-size:15px}
+.kv dd{margin:0;font-weight:600}
+.tiers{width:100%;border-collapse:collapse;font-size:15px}
+.tiers th,.tiers td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.tiers th{font-weight:600;color:var(--mute);font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px;list-style:none}
+#plOpts{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){#plOpts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts li{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:500}
+.opts .ico{color:var(--acc)}
+.spec{width:100%;border-collapse:collapse}
+.spec th,.spec td{text-align:left;vertical-align:top;padding:12px 10px 12px 0;border-bottom:1px solid var(--line)}
+.spec th{width:34%;font-weight:600;font-size:15px}
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:56px;font-weight:600;padding-block:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 26px/1 var(--body);color:var(--acc)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding-bottom:16px;color:var(--mute);max-width:66ch}
+.sec{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+@media(max-width:900px){.pd,.two{grid-template-columns:1fr}.stage{position:static}}
+
+/* private label */
+.fitlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fitlist article{border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.fitlist .y{background:var(--soft)}.fitlist .n{background:var(--panel)}.fitlist .t{border:1px solid var(--line)}
+.fitlist ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.fitlist li{display:flex;gap:10px}
+.fitlist li .ico{width:20px;height:20px;margin-top:2px;color:var(--acc)}
+.fitlist .n li .ico{color:var(--mute)}
+@media(max-width:900px){.fitlist{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+.lt{width:100%;border-collapse:collapse;min-width:520px}
+.lt th,.lt td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line)}
+.lt thead th{font-size:14px;color:var(--mute);font-weight:600;background:var(--panel)}
+.lt tbody tr:last-child td,.lt tbody tr:last-child th{border-bottom:0}
+.lt tbody th{font-weight:600}
+.send{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.send article{background:var(--panel);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.send .ico{width:30px;height:30px;color:var(--acc)}
+@media(max-width:900px){.send{grid-template-columns:1fr}}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.sheet{background:var(--art);border-radius:18px;padding:22px;position:relative}
+.sheet .hd{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:8px}
+.sheet svg{width:100%;height:auto;display:block}
+@media(max-width:900px){.tp{grid-template-columns:1fr}}
+
+/* form */
+.qlay{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:960px){.qlay{grid-template-columns:1fr}}
+.stepper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin-bottom:24px}
+.stepper li{border-top:4px solid var(--line);padding-top:10px;font-size:14px;color:var(--mute)}
+.stepper li.on{border-color:var(--acc);color:var(--ink);font-weight:600}
+.stepper li.done{border-color:var(--ink);color:var(--ink)}
+form fieldset{border:0;padding:0;margin:0;display:grid;gap:20px}
+legend{font:800 clamp(24px,2.4vw,30px)/1.1 var(--disp);font-stretch:125%;margin-bottom:14px;padding:0}
+.f{display:grid;gap:8px;align-content:start}
+.f>label,.f>.lbl{font-weight:600;font-size:15px}
+.f .hint{font-size:14px;color:var(--mute)}
+.f .err{font-size:14px;color:light-dark(#b3261e,#ff8a80);font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+input[type=text],input[type=email],input[type=tel],input[type=url],input[type=search],select,textarea{width:100%;font:16px/1.4 var(--body);min-height:48px;padding:12px 14px;border:1.5px solid light-dark(#c9c9c4,#3a3b3f);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+[aria-invalid=true]{border-color:light-dark(#b3261e,#ff8a80)!important}
+.opts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.opt{display:flex;gap:10px;align-items:center;min-height:52px;padding:10px 14px;border:1.5px solid light-dark(#d6d6d1,#36373b);border-radius:10px;cursor:pointer;font-weight:500;font-size:15px;background:var(--bg)}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--soft)}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.opt.big{align-items:flex-start;flex-direction:column;gap:4px;padding:14px 16px}
+.opt.big .t{display:flex;gap:10px;align-items:center;font-weight:600}
+.opt.big small{color:var(--mute);font-size:14px;font-weight:400;padding-left:30px}
+.drop{display:grid;place-items:center;gap:8px;text-align:center;border:1.5px dashed light-dark(#b9b9b3,#45464a);border-radius:12px;padding:24px 16px;cursor:pointer;background:var(--panel)}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--soft)}
+.drop .ico{width:30px;height:30px;color:var(--acc)}
+.files{list-style:none;display:grid;gap:6px;font-size:14px}
+.files li{display:flex;gap:8px;align-items:center}
+.picked{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:4px 4px 4px 12px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:14px;font-weight:500}
+.pchip button{width:32px;height:32px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.pchip button:hover{background:rgba(0,0,0,.08)}
+.pchip .ico{width:16px;height:16px}
+.navrow{display:flex;justify-content:space-between;gap:12px;margin-top:28px;flex-wrap:wrap}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;cursor:pointer}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--acc);flex:none}
+.aside{display:grid;gap:16px;position:sticky;top:88px}
+@media(max-width:960px){.aside{position:static}}
+.box{background:var(--panel);border-radius:16px;padding:22px;display:grid;gap:14px}
+.box h3{font-size:18px}
+.nextlist{list-style:none;display:grid;gap:12px;font-size:15px}
+.nextlist li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start}
+.nextlist .ico{color:var(--acc)}
+.done-card{display:grid;gap:18px;background:var(--soft);border-radius:18px;padding:clamp(22px,4vw,40px)}
+.done-card .tick{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center}
+.done-card .tick .ico{width:30px;height:30px;stroke-width:2.4}
+
+/* factory */
+.fhero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.fhero .slot{aspect-ratio:4/3;font-size:16px}
+@media(max-width:900px){.fhero{grid-template-columns:1fr}}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nums div{background:var(--bg);padding:22px 20px;display:grid;gap:10px}
+.nums dt{color:var(--mute);font-size:15px}
+.nums dd{margin:0;font:800 clamp(22px,2.2vw,28px)/1.1 var(--disp);font-stretch:125%}
+.nums dd .ph{font:inherit;font-stretch:125%}
+@media(max-width:800px){.nums{grid-template-columns:1fr 1fr}}
+.depts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.depts article{display:grid;gap:10px;align-content:start}
+.depts .slot{aspect-ratio:1/1;font-size:14px}
+.depts p{font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.depts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.depts{grid-template-columns:1fr 1fr}}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.team article{display:grid;gap:8px}
+.team .slot{aspect-ratio:1/1;border-radius:50%;font-size:14px}
+@media(max-width:800px){.team{grid-template-columns:1fr 1fr}}
+.docs{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.docs li{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.docs li span{display:flex;gap:10px;align-items:center;font-weight:500}
+
+/* contact */
+.chan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.chan article{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
+.chan .ico{width:30px;height:30px;color:var(--acc)}
+@media(max-width:1000px){.chan{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.chan{grid-template-columns:1fr}}
+.clocks{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;border-radius:18px;overflow:hidden}
+.clocks .home{padding:clamp(22px,4vw,40px);display:grid;gap:12px;align-content:center}
+.clocks .home .t{font:800 clamp(44px,6vw,72px)/1 var(--disp);font-stretch:125%}
+.clocks ul{list-style:none;background:var(--panel);padding:12px clamp(16px,3vw,28px)}
+.clocks li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.clocks li:last-child{border-bottom:0}
+.clocks li b{font-variant-numeric:tabular-nums}
+@media(max-width:800px){.clocks{grid-template-columns:1fr}}
+.map{aspect-ratio:16/9}
+
+/* hub */
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);align-items:stretch;gap:0}
+.flow .node{border-radius:16px;padding:20px;display:grid;gap:8px;align-content:start}
+.flow .node small{font-size:13px;font-weight:600;opacity:.8}
+.flow .arr{display:grid;place-items:center;color:var(--acc)}
+.flow .arr .ico{width:28px;height:28px}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow .arr{height:40px}.flow .arr .ico{transform:rotate(90deg)}}
+.n-hub{background:var(--deep);color:#f1f1ee}
+.n-web{background:var(--cob);color:#fff}
+.n-you{background:var(--panel)}
+.pubpriv{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pubpriv article{border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.pubpriv ul{list-style:none;display:grid;gap:8px}
+.pubpriv li{display:flex;gap:10px}
+.pubpriv .ico{width:20px;height:20px;margin-top:2px}
+@media(max-width:700px){.pubpriv{grid-template-columns:1fr}}
+
+/* footer */
+footer.dk{padding-bottom:40px}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:32px}
+.fgrid h3{font-size:15px;font-stretch:100%;font-family:var(--body);font-weight:600;color:#b4b5b9;margin-bottom:12px}
+.fgrid ul{list-style:none;display:grid;gap:4px}
+.fgrid a{text-decoration:none;display:inline-flex;min-height:36px;align-items:center}
+.fgrid a:hover{text-decoration:underline}
+.fbig{font:900 clamp(44px,8.4vw,112px)/.9 var(--disp);font-stretch:125%;letter-spacing:-.04em;margin-top:48px;color:#f1f1ee}
+.fbase{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;border-top:1px solid rgba(255,255,255,.16);padding-top:20px;margin-top:28px;font-size:14px;color:#b4b5b9}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:span 2}}
+
+/* drawers, toast, mobile bar */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:50;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.drawer.open{transform:none;visibility:visible;transition:transform .3s}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer .dh h2{font-size:24px}
+.drawer .db{flex:1;overflow:auto;padding:16px 20px;display:grid;gap:12px;align-content:start}
+.drawer .df{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:10px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.iconbtn:hover{background:var(--line)}
+.bitem{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.bitem .th{background:var(--art);border-radius:10px;aspect-ratio:1/1;display:grid;place-items:center;padding:4px}
+.bitem a{font-weight:600;text-decoration:none}
+.bitem small{display:block;color:var(--mute);font-size:13px}
+.mnav{display:grid;gap:4px}
+.mnav a{font:800 26px/1.1 var(--disp);font-stretch:125%;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;font-size:15px;transition:opacity .2s,transform .2s;display:flex;gap:10px;align-items:center;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+@media(max-width:760px){
+.mbar{display:grid;grid-template-columns:1fr auto;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+body{padding-bottom:72px}.toast{bottom:88px}}
+[hidden]{display:none!important}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td,.stack th{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8.5em!important;text-align:start}.stack td::before,.stack th::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute);font-weight:500}.stack td:empty{display:none}.lt{min-width:0}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l]),.stack tbody th:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<div class="proto">Prototype for review. Boxes like <span class="ph">this</span> mark details you still need to add. Drawings stand in for your photos.</div>
+
+<header class="top">
+<div class="in">
+<a class="logo" href="#home" aria-label="VOID SUPPLY CO. home"><b>VOID</b><span>SUPPLY CO.</span></a>
+<nav class="nav" aria-label="Main">
+<a href="#catalogue" data-nav="catalogue">Catalogue</a>
+<a href="#private-label" data-nav="private-label">Private label</a>
+<a href="#factory" data-nav="factory">Factory</a>
+<a href="#contact" data-nav="contact">Contact</a>
+</nav>
+<button class="btn sm b2 bag" type="button" data-open="bagd" aria-label="Enquiry list"><svg class="ico" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z M9 7a3 3 0 0 1 6 0"/></svg><span class="lbl">Enquiry list</span><span class="count" id="bcount">0</span></button>
+<a class="btn sm b1 cta" href="#samples">Samples &amp; quote</a>
+<button class="iconbtn menu-btn" type="button" data-open="menud" aria-label="Open menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16 M4 12h16 M4 17h16"/></svg></button>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<!-- HOME -->
+<section class="view" data-view="home" aria-labelledby="h-home">
+<div class="hero">
+<div class="txt">
+<h1 id="h-home" tabindex="-1">Hoodies, tracksuits and teamwear, made under your label</h1>
+<p class="lead">We cut, sew, print and pack clothing, socks, uniforms, motorbike suits and medical tools in Pakistan for boutiques and brands in North America, the UK and Scandinavia.</p>
+<div class="btns"><a class="btn b1" href="#samples">Request a sample</a><a class="btn b2" href="#catalogue">Browse the catalogue</a></div>
+<dl class="facts">
+<div><dt>Minimum order</dt><dd><span class="ph">Your MOQ</span> per style</dd></div>
+<div><dt>Sample ready in</dt><dd><span class="ph">Days</span></dd></div>
+<div><dt>First reply within</dt><dd><span class="ph">Hours</span></dd></div>
+</dl>
+</div>
+<div class="hpanel cob">
+<div class="wm" aria-hidden="true">VOID</div>
+<div class="hart">
+<div id="heroArt"></div>
+<span class="pin" style="left:49%;top:22.5%">Your woven neck label</span>
+<span class="pin" style="left:46.5%;top:35%">Drawcords and tips</span>
+<span class="pin" style="left:36%;top:50%">Print or embroidery</span>
+<span class="pin" style="left:58%;top:83%">Rib cuffs and hem</span>
+</div>
+<div class="swrow" id="heroSw" role="group" aria-label="Try a colour"></div>
+<p class="note">Drawn preview of the heavyweight hoodie. Your own photos replace it.</p>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="head"><h2>Five product lines, one factory to deal with</h2><p class="lead">Start from one of our base styles or send your own design. Every line can carry your label and packaging.</p></div>
+<div class="bento" id="bento"></div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Built for four kinds of buyer</h2><p class="lead">Tell us which one you are on the quote form and we answer the questions that matter to you first.</p></div>
+<div class="who">
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5 M3 9v11h18V9 M3 9h18 M9 20v-6h6v6"/></svg><h3>Boutiques</h3><ul><li>A few styles in small runs</li><li>Mixed sizes in one order</li><li>Hang tags and shop-ready packing</li></ul></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-2 3-4 3s-3-1-4-3z"/></svg><h3>Streetwear brands</h3><ul><li>Your tech pack, a photo or a mood board</li><li>Heavy fleece, washes and prints</li><li>Your neck labels and polybags</li></ul></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7l4 3-1.5 5h-5L8 10z M12 3v4 M16 10l4.5-1.5 M14.5 15l2.5 4 M9.5 15L7 19 M8 10L3.5 8.5"/></svg><h3>Teamwear and clubs</h3><ul><li>Kits with crests, names and numbers</li><li>Training wear and socks to match</li><li>Top-up orders through the season</li></ul></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16v13H4z M9 7V4h6v3 M4 12h16 M11 12v2h2v-2"/></svg><h3>Uniform buyers</h3><ul><li>The same shade and fit every run</li><li>Logo position and size you choose</li><li>Packed by person, team or site</li></ul></article>
+</div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Six steps from your idea to boxes at your door</h2><p class="lead">Each step says what we check, so you always know where your order is.</p></div>
+<ol class="steps" id="stepsHome"></ol>
+<p style="margin-top:24px"><a class="link" href="#private-label">See the full private label process <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></a></p>
+</div>
+</div>
+
+<div class="band dk">
+<div class="in">
+<div class="head"><h2>The numbers buyers ask first, on the first page</h2><p class="lead">No need to email to find out if we fit your order size or season.</p></div>
+<dl class="figs">
+<div class="fig"><dt>Minimum order</dt><dd><span class="big"><span class="ph">Pieces</span></span><small>per style, per colour</small></dd></div>
+<div class="fig"><dt>Sample time</dt><dd><span class="big"><span class="ph">Days</span></span><small>from approved brief</small></dd></div>
+<div class="fig"><dt>Bulk production</dt><dd><span class="big"><span class="ph">Weeks</span></span><small>after sample sign-off</small></dd></div>
+<div class="fig"><dt>Shipping terms</dt><dd><span class="big"><span class="ph">FOB / DDP</span></span><small>air or sea freight</small></dd></div>
+<div class="fig"><dt>Payment</dt><dd><span class="big"><span class="ph">Terms</span></span><small>deposit, then balance</small></dd></div>
+</dl>
+</div>
+</div>
+
+<div class="band">
+<div class="in">
+<div class="head"><h2>Proof you can check yourself</h2><p class="lead">Every certificate shows its number, its expiry date and a link to the issuer's own database. We list only what we hold today.</p></div>
+<div class="certs" id="certsHome"></div>
+<dl class="facts2">
+<div><dt>Company registration</dt><dd><span class="ph">Registration number</span></dd></div>
+<div><dt>Chamber of commerce member</dt><dd><span class="ph">Membership number</span></dd></div>
+<div><dt>Third-party inspection</dt><dd>Your inspector is welcome <span class="ph">Confirm</span></dd></div>
+</dl>
+<div class="proof">
+<div class="slot"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Photo of your cutting table</div>
+<div class="slot"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>Photo of your stitching line</div>
+<div class="slot"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h12v10H3z M15 10l6-3v10l-6-3"/></svg>30-second factory video</div>
+</div>
+</div>
+</div>
+
+<div class="band cob">
+<div class="in ctab">
+<div class="sec"><h2>Send a tech pack, a sketch or a photo</h2><p style="font-size:18px;max-width:52ch">We reply with a unit price, a sample cost and a lead time. You choose if you go ahead.</p></div>
+<div class="btns"><a class="btn bw" href="#samples">Start a sample request</a><a class="btn bo" href="#contact">Message on WhatsApp</a></div>
+</div>
+</div>
+</section>
+
+<!-- CATALOGUE -->
+<section class="view band" data-view="catalogue" aria-labelledby="h-cat" hidden>
+<div class="in">
+<div class="head"><h1 id="h-cat" tabindex="-1">Catalogue</h1><p class="lead">Base styles we make every week. Each can carry your label, colours and packaging. Add styles to your enquiry list and ask for one price for all of them.</p></div>
+<div class="ctools">
+<div class="chips" id="chips" role="group" aria-label="Filter by product line"></div>
+<label class="search"><span class="sr">Search the catalogue</span><svg class="ico" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M20 20l-4-4"/></svg><input type="search" id="csearch" placeholder="Search styles, like fleece or socks" autocomplete="off"></label>
+</div>
+<p class="small mute" id="cstat" aria-live="polite"></p>
+<div class="grid" id="cgrid" style="margin-top:12px"></div>
+</div>
+</section>
+
+<!-- PRODUCT -->
+<section class="view band" data-view="product" aria-labelledby="h-prod" hidden>
+<div class="in" id="pd"></div>
+</section>
+
+<!-- PRIVATE LABEL -->
+<section class="view" data-view="private-label" aria-labelledby="h-pl" hidden>
+<div class="band">
+<div class="in tp">
+<div class="sec">
+<h1 id="h-pl" tabindex="-1">Private label, from your idea to boxes at your door</h1>
+<p class="lead">Send a full tech pack, or just a photo and the quantities. We turn it into a sample, then into a bulk order with your labels, tags and packing.</p>
+<div class="btns"><a class="btn b1" href="#samples">Start with a sample</a><a class="btn b2" href="#catalogue">Pick a base style</a></div>
+</div>
+<div class="sheet" aria-label="Tech pack drawing">
+<div class="hd"><span>Tech pack</span><span>Heavyweight hoodie, front</span></div>
+<div id="tpArt"></div>
+</div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>The six steps, with what we check at each one</h2></div>
+<ol class="steps" id="stepsPl"></ol>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>What you can change</h2><p class="lead">Everything that makes the garment yours. Ask if you need something not listed here.</p></div>
+<ul class="opts" id="plOpts"></ul>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Minimum orders and lead times by product line</h2><p class="lead">Minimums are per style and per colour. Sizes can be split inside one colour.</p></div>
+<div class="table-wrap"><table class="lt stack"><thead><tr><th scope="col">Product line</th><th scope="col">Minimum order</th><th scope="col">Sample</th><th scope="col">Bulk</th></tr></thead><tbody id="ltBody"></tbody></table></div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Three ways to send us your idea</h2></div>
+<div class="send">
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></svg><h3>A full tech pack</h3><p class="mute">Measurements, fabric, trims and artwork. The fastest route to an exact price.</p><span><span class="ph">Tech pack template PDF</span></span></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h4l2-3h4l2 3h4v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg><h3>A photo or a garment</h3><p class="mute">Send a reference photo, a sketch or post us a garment you like. We measure it and draft the spec with you.</p></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M4 5h7v7H4z M13 5h7v7h-7z M4 14h7v6H4z M13 14h7v6h-7z"/></svg><h3>A base style from us</h3><p class="mute">Choose a style from the catalogue and change colour, fabric weight, print and labels.</p><a class="link" href="#catalogue">Open the catalogue <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></a></article>
+</div>
+</div>
+</div>
+
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Is private label with us a good fit?</h2><p class="lead">An honest answer up front saves both of us time.</p></div>
+<div class="fitlist">
+<article class="y"><h3>Good fit</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Brands ordering <span class="ph">Your MOQ</span> or more per style</span></li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Fleece, jersey, sportswear, socks and leather</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg><span>Buyers who plan <span class="ph">Weeks</span> ahead of their launch</span></li>
+</ul></article>
+<article class="n"><h3>Not the best fit</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg>Single pieces or print-on-demand</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg>Delivery needed inside two weeks</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg><span>Tailored suits and bridal wear <span class="ph">Confirm</span></span></li>
+</ul></article>
+<article class="t"><h3>How samples work</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>Sample cost <span class="ph">Price per style</span></span></li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>Taken off your bulk order <span class="ph">Yes / No</span></span></li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>Courier to you in <span class="ph">Days</span></span></li>
+</ul></article>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SAMPLES & QUOTE -->
+<section class="view band" data-view="samples" aria-labelledby="h-q" hidden>
+<div class="in">
+<div class="head"><h1 id="h-q" tabindex="-1">Samples and quote request</h1><p class="lead">Three short steps. Phone number and files are optional. We reply with a unit price, sample cost and lead time.</p></div>
+<div class="qlay">
+<div id="qdone" hidden></div>
+<div id="qwrap">
+<ol class="stepper" id="stepper"><li>What you need</li><li>Your order</li><li>About you</li></ol>
+<form id="qform" novalidate>
+<fieldset data-step="0">
+<legend>What do you need?</legend>
+<div class="f"><span class="lbl" id="l-need">I want</span>
+<div class="opts2" role="radiogroup" aria-labelledby="l-need">
+<label class="opt big"><span class="t"><input type="radio" name="need" id="need-sample" value="Samples first">Samples first</span><small>Feel the fabric and check the fit</small></label>
+<label class="opt big"><span class="t"><input type="radio" name="need" id="need-price" value="A bulk price">A bulk price</span><small>For an order you are planning</small></label>
+<label class="opt big"><span class="t"><input type="radio" name="need" id="need-both" value="Both" checked>Both</span><small>A price now, a sample to approve</small></label>
+</div></div>
+<div class="f"><span class="lbl" id="l-lines">Product lines</span><span class="hint">Choose all that apply.</span>
+<div class="opts2" id="lineOpts" role="group" aria-labelledby="l-lines"></div></div>
+<div class="f"><label for="qty">Quantity per style</label>
+<select id="qty"><option value="">Choose a range</option><option>Under 100 pieces</option><option>100 to 300 pieces</option><option>300 to 1,000 pieces</option><option>Over 1,000 pieces</option><option>Not sure yet</option></select></div>
+</fieldset>
+
+<fieldset data-step="1" hidden>
+<legend>Tell us about your order</legend>
+<div class="f"><span class="lbl">Styles in your enquiry list</span>
+<div class="picked" id="picked"></div>
+<a class="link" href="#catalogue">Add styles from the catalogue <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg></a></div>
+<div class="f"><span class="lbl" id="l-cus">Make it yours</span>
+<div class="opts2" role="group" aria-labelledby="l-cus">
+<label class="opt"><input type="checkbox" id="c-label">Your labels and tags</label>
+<label class="opt"><input type="checkbox" id="c-print">Print</label>
+<label class="opt"><input type="checkbox" id="c-emb">Embroidery</label>
+<label class="opt"><input type="checkbox" id="c-col">Custom colours</label>
+<label class="opt"><input type="checkbox" id="c-names">Names and numbers</label>
+<label class="opt"><input type="checkbox" id="c-pack">Custom packaging</label>
+</div></div>
+<div class="row2">
+<div class="f"><label for="when">When do you need it?</label>
+<select id="when"><option value="">Choose a time</option><option>Within 1 month</option><option>In 1 to 3 months</option><option>In 3 to 6 months</option><option>Just exploring</option></select></div>
+<div class="f"><label for="target">Target price per piece <span class="mute">(optional)</span></label><input type="text" id="target" placeholder="For example 14 USD" autocomplete="off"></div>
+</div>
+<div class="f"><label for="notes">Anything else we should know?</label><textarea id="notes" placeholder="Fabric, colours, sizes, where your logo goes, delivery address"></textarea></div>
+<div class="f"><span class="lbl">Tech pack, artwork or photos <span class="mute">(optional)</span></span>
+<label class="drop" id="drop" for="files"><svg class="ico" viewBox="0 0 24 24"><path d="M12 16V4 M7 9l5-5 5 5 M4 20h16"/></svg><span><b>Choose files</b> or drop them here</span><span class="hint">PDF, AI, PNG or JPG, up to 50 MB each</span></label>
+<input type="file" id="files" multiple class="sr">
+<ul class="files" id="flist"></ul></div>
+</fieldset>
+
+<fieldset data-step="2" hidden>
+<legend>About you</legend>
+<div class="row2">
+<div class="f"><label for="name">Your name</label><input type="text" id="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name" hidden>Please add your name.</span></div>
+<div class="f"><label for="company">Brand or company</label><input type="text" id="company" autocomplete="organization" required aria-describedby="e-company"><span class="err" id="e-company" hidden>Please add your brand or company.</span></div>
+</div>
+<div class="row2">
+<div class="f"><label for="email">Work email</label><input type="email" id="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email" hidden>Please add an email we can reply to.</span></div>
+<div class="f"><label for="phone">WhatsApp or phone <span class="mute">(optional)</span></label><input type="tel" id="phone" autocomplete="tel" placeholder="With country code"></div>
+</div>
+<div class="row2">
+<div class="f"><label for="country">Country</label>
+<select id="country" required aria-describedby="e-country"><option value="">Choose your country</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Finland</option><option>Germany</option><option>Netherlands</option><option>Other</option></select><span class="err" id="e-country" hidden>Please choose your country.</span></div>
+<div class="f"><label for="btype">You are a</label>
+<select id="btype"><option value="">Choose one</option><option>Boutique or shop</option><option>Streetwear or fashion brand</option><option>Team, club or teamwear supplier</option><option>Uniform or workwear buyer</option><option>Medical distributor</option><option>Other</option></select></div>
+</div>
+<div class="f"><label for="site">Website or Instagram <span class="mute">(optional)</span></label><input type="text" id="site" autocomplete="url" placeholder="So we can see your brand"></div>
+<label class="check"><input type="checkbox" id="news"><span>Send me new fabrics and styles now and then. You can stop this any time.</span></label>
+<p class="small mute">We use your details only to answer this enquiry. Read our <span class="ph">Privacy notice</span>.</p>
+</fieldset>
+
+<div class="navrow">
+<button type="button" class="btn b2" id="back" hidden>Back</button>
+<span></span>
+<button type="button" class="btn b1" id="next">Continue</button>
+<button type="submit" class="btn b1" id="submit" hidden>Send my request</button>
+</div>
+</form>
+</div>
+<aside class="aside">
+<div class="box">
+<h3>What happens next</h3>
+<ul class="nextlist">
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2"/></svg><span>A real person replies within <span class="ph">Hours</span>, on working days.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4 M9 12h6 M9 16h6"/></svg><span>You get a unit price by quantity, the sample cost and a lead time.</span></li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h12v10H3z M15 10l6-3v10l-6-3"/></svg><span>Want to see the factory first? Ask for a video call.</span></li>
+</ul>
+</div>
+<div class="box">
+<h3>Rather talk now?</h3>
+<p class="mute">Message us on WhatsApp at <span class="ph">Your WhatsApp number</span> or email <span class="ph">Your email</span>.</p>
+<a class="btn b2 sm" href="#contact">All the ways to reach us</a>
+</div>
+</aside>
+</div>
+</div>
+</section>
+
+<!-- FACTORY -->
+<section class="view" data-view="factory" aria-labelledby="h-f" hidden>
+<div class="band">
+<div class="in fhero">
+<div class="sec">
+<h1 id="h-f" tabindex="-1">Where your order is made</h1>
+<p class="lead">Our factory in <span class="ph">City</span>, Pakistan is where your order is cut, sewn, printed, checked and packed. Come and see it in person or on a video call.</p>
+<div class="btns"><a class="btn b1" href="#contact">Book a factory video call</a></div>
+</div>
+<div class="slot"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h12v10H3z M15 10l6-3v10l-6-3"/></svg>Your factory floor photo or 30-second video</div>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in">
+<dl class="nums">
+<div><dt>Making clothes since</dt><dd><span class="ph">Year</span></dd></div>
+<div><dt>People on the team</dt><dd><span class="ph">Number</span></dd></div>
+<div><dt>Machines</dt><dd><span class="ph">Number</span></dd></div>
+<div><dt>Pieces a month</dt><dd><span class="ph">Capacity</span></dd></div>
+</dl>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Every department, under one roof <span class="ph">Confirm</span></h2></div>
+<div class="depts" id="depts"></div>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Five quality checks on every order</h2><p class="lead">You get photos and a short report from the final check before you pay the balance.</p></div>
+<ol class="steps" id="qcSteps" style="--n:5"></ol>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="head"><h2>Certificates and audits</h2><p class="lead">Add each one only once you hold it. Buyers check these numbers.</p></div>
+<div class="certs" id="certsFactory"></div>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in two">
+<div class="sec">
+<h2>The people you will talk to</h2>
+<p class="lead">Real names and faces build more trust than any badge.</p>
+<div class="team">
+<article><div class="slot">Photo</div><b>Owner</b><span class="ph">Name</span></article>
+<article><div class="slot">Photo</div><b>Production</b><span class="ph">Name</span></article>
+<article><div class="slot">Photo</div><b>Quality</b><span class="ph">Name</span></article>
+<article><div class="slot">Photo</div><b>Buyer contact</b><span class="ph">Name</span></article>
+</div>
+</div>
+<div class="sec">
+<h2>Documents buyers ask for</h2>
+<p class="lead">Buyers in the UK, the US and Norway must check their suppliers. Make it easy.</p>
+<ul class="docs">
+<li><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>Supplier code of conduct</span><span class="ph">PDF</span></li>
+<li><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>Latest social audit summary</span><span class="ph">PDF</span></li>
+<li><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>Where your cotton comes from</span><span class="ph">PDF</span></li>
+<li><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>Fabric test reports</span><span class="ph">PDF</span></li>
+<li><span><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/></svg>Company registration papers</span><span class="ph">PDF</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" data-view="contact" aria-labelledby="h-c" hidden>
+<div class="band">
+<div class="in">
+<div class="head"><h1 id="h-c" tabindex="-1">Contact us</h1><p class="lead">Message us on WhatsApp, send an email, or book a video call and we walk you round the factory.</p></div>
+<div class="chan">
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg><h3>WhatsApp</h3><p class="mute">Fastest for quick questions and photos.</p><span class="ph">Your WhatsApp number</span></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 7 9-7"/></svg><h3>Email</h3><p class="mute">Best for tech packs and price lists.</p><span class="ph">Your email</span></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h12v10H3z M15 10l6-3v10l-6-3"/></svg><h3>Video call</h3><p class="mute">See the factory and the fabrics live.</p><span class="ph">Booking link</span></article>
+<article><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><h3>Visit</h3><p class="mute">Buyers and inspectors are welcome.</p><span class="ph">Factory address</span></article>
+</div>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in">
+<div class="clocks">
+<div class="home cob"><span>Right now in Pakistan</span><span class="t" id="pkTime">--:--</span><span>We work <span class="ph">Working hours</span>, Pakistan time, and reply within <span class="ph">Hours</span>.</span></div>
+<ul id="clockList" aria-label="Time where our buyers are"></ul>
+</div>
+</div>
+</div>
+<div class="band" style="padding-top:0">
+<div class="in two">
+<form id="cform" class="sec" novalidate>
+<h2>Send a quick message</h2>
+<div class="f"><label for="cname">Your name</label><input type="text" id="cname" autocomplete="name"></div>
+<div class="f"><label for="cemail">Email</label><input type="email" id="cemail" autocomplete="email"></div>
+<div class="f"><label for="cmsg">Message</label><textarea id="cmsg"></textarea></div>
+<div><button class="btn b1" type="submit">Send message</button></div>
+<p class="small" id="cnote" role="status"></p>
+</form>
+<div class="sec">
+<h2>Company details</h2>
+<dl class="kv">
+<div><dt>Registered name</dt><dd><span class="ph">Legal company name</span></dd></div>
+<div><dt>Registration</dt><dd><span class="ph">Registration number</span></dd></div>
+<div><dt>Tax number</dt><dd><span class="ph">NTN</span></dd></div>
+<div><dt>Chamber member</dt><dd><span class="ph">Chamber and number</span></dd></div>
+<div><dt>Address</dt><dd><span class="ph">Street, city, Pakistan</span></dd></div>
+</dl>
+<div class="slot map"><svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z M12 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>Map of your factory location</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HUB -->
+<section class="view band" data-view="hub" aria-labelledby="h-hub" hidden>
+<div class="in" style="display:grid;gap:clamp(40px,5vw,72px)">
+<div class="head" style="margin:0"><h1 id="h-hub" tabindex="-1">How this website works with VOID HUB</h1><p class="lead">This page is for you, not for buyers. Nothing is connected yet. It shows the plan: one product list feeds the website, and every enquiry lands in your desk.</p></div>
+<div class="sec">
+<h2>Your products appear on the site by themselves</h2>
+<div class="flow">
+<div class="node n-hub"><small>VOID HUB, Products</small><h3>You add or edit a product</h3><p>Photos, description, minimum order, sample time, certificates, and a switch: show on website.</p></div>
+<div class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></div>
+<div class="node n-web"><small>Website</small><h3>The product page updates</h3><p>Within about a minute, in the catalogue and on its own page, with the right filters.</p></div>
+<div class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></div>
+<div class="node n-you"><small>Buyers and search engines</small><h3>Everyone sees the same facts</h3><p>The site never shows a number you did not type into the desk.</p></div>
+</div>
+</div>
+<div class="sec">
+<h2>Every enquiry lands in your desk</h2>
+<div class="flow">
+<div class="node n-web"><small>Website</small><h3>A buyer sends the form</h3><p>Their styles, quantity, files, country and buyer type.</p></div>
+<div class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></div>
+<div class="node n-hub"><small>VOID HUB, Leads</small><h3>A new lead appears</h3><p>With the products attached and the files saved. It shows on Today as a job for you.</p></div>
+<div class="arr" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14 M13 6l6 6-6 6"/></svg></div>
+<div class="node n-you"><small>You</small><h3>You get an alert</h3><p>By email or WhatsApp. The buyer gets an instant reply saying when you will answer.</p></div>
+</div>
+</div>
+<div class="sec">
+<h2>What buyers see, and what stays private</h2>
+<div class="pubpriv">
+<article style="background:var(--soft)"><h3>Shown on the website</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Name, photos, description, category</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Minimum order, sample time, lead time</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Sizes, colours, fabric, options</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Certificates with number, expiry and check link</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>A price guide, only if you switch it on</li>
+</ul></article>
+<article style="background:var(--panel)"><h3>Kept inside VOID HUB</h3><ul>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your cost and exact prices per buyer</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"/></svg>Notes about buyers and orders</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"/></svg>Fabric suppliers and their prices</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"/></svg>Drafts you have not switched on</li>
+<li><svg class="ico" viewBox="0 0 24 24"><path d="M6 11h12v9H6z M8 11V8a4 4 0 0 1 8 0v3"/></svg>Buyers' files and contact details</li>
+</ul></article>
+</div>
+</div>
+<div class="sec">
+<h2>Languages, later</h2>
+<p class="lead">English first. German next, then Swedish, Danish and Norwegian for the main pages, once buyers there search in their own language. Each product is translated once in the desk and every language page updates with it.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="band dk">
+<div class="in">
+<div class="fgrid">
+<div class="sec" style="gap:12px"><p style="font-size:18px;max-width:34ch">Private label clothing, socks, uniforms, motorbike suits and medical tools, made in Pakistan.</p><p class="mute small">Language: English. German, Swedish, Danish and Norwegian planned.</p></div>
+<div><h3>Products</h3><ul id="fcats"></ul></div>
+<div><h3>For buyers</h3><ul><li><a href="#samples">Samples and quote</a></li><li><a href="#private-label">Private label process</a></li><li><a href="#private-label">Minimum orders and lead times</a></li><li><a href="#factory">Certificates</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="#factory">The factory</a></li><li><a href="#contact">Contact</a></li><li><a href="#hub">How the site connects to VOID HUB</a></li></ul></div>
+</div>
+<div class="fbig" aria-hidden="true">VOID SUPPLY CO.</div>
+<div class="fbase"><span>© 2026 VOID SUPPLY CO. <span class="ph">Legal company name</span></span><span><span class="ph">Privacy notice</span> <span class="ph">Terms of trade</span></span></div>
+</div>
+</footer>
+
+<div class="mbar"><a class="btn b1" href="#samples">Request a sample</a><a class="btn b2" href="#contact" aria-label="WhatsApp and contact"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg></a></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bagd" aria-label="Enquiry list" aria-hidden="true">
+<div class="dh"><h2>Enquiry list</h2><button class="iconbtn" type="button" data-close aria-label="Close enquiry list"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>
+<div class="db" id="bagBody"></div>
+<div class="df"><a class="btn b1" href="#samples" data-close>Ask for a price for these</a><a class="btn b2" href="#catalogue" data-close>Keep browsing</a></div>
+</aside>
+<aside class="drawer" id="menud" aria-label="Menu" aria-hidden="true">
+<div class="dh"><a class="logo" href="#home" data-close><b>VOID</b><span>SUPPLY CO.</span></a><button class="iconbtn" type="button" data-close aria-label="Close menu"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>
+<div class="db"><nav class="mnav" aria-label="Mobile">
+<a href="#home" data-close>Home</a><a href="#catalogue" data-close>Catalogue</a><a href="#private-label" data-close>Private label</a><a href="#samples" data-close>Samples and quote</a><a href="#factory" data-close>Factory</a><a href="#contact" data-close>Contact</a>
+</nav></div>
+<div class="df"><a class="btn b1" href="#samples" data-close>Request a sample</a></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const IC={label:'M3 12V4h8l9 9-8 8-9-9z M7.5 7.5h.01',camera:'M4 8h4l2-3h4l2 3h4v11H4z M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z',print:'M4 7h16v10H4z M8 7V3h8v4 M8 17v4h8v-4',thread:'M4 20L18 6 M16 4l4 4 M6 14c3 0 4 4 7 4',drop:'M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z',box:'M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8',ruler:'M3 17L17 3l4 4L7 21z M7 13l2 2 M10 10l2 2 M13 7l2 2',num:'M5 9h14 M4 15h14 M10 4L8 20 M16 4l-2 16',fabric:'M4 4h16v16H4z M4 9h16 M4 14h16 M9 4v16 M14 4v16',laser:'M4 20l7-7 M14 4l6 6-7 7-6-6z',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M9 12l2 2 4-4',arrow:'M5 12h14 M13 6l6 6-6 6',plus:'M12 5v14 M5 12h14',check:'M5 12l5 5 9-10',x:'M6 6l12 12 M18 6L6 18',file:'M6 3h8l4 4v14H6z M14 3v4h4'};
+const ic=(n,c='ico')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
+
+const CATS=[
+{id:'clothing',name:'Clothing',d:'Hoodies, tracksuits, sweatsuits and tees'},
+{id:'teamwear',name:'Uniforms & teamwear',d:'Kits, training wear, polos and scrubs'},
+{id:'hosiery',name:'Hosiery',d:'Crew, sports and grip socks'},
+{id:'moto',name:'Motorbike suits',d:'Leather suits and textile jackets'},
+{id:'medical',name:'Medical tools',d:'Scissors, forceps and needle holders'}];
+const catName=id=>(CATS.find(c=>c.id===id)||{}).name||'';
+const CN={'#e9e4da':'Bone','#151515':'Black','#8e9196':'Heather grey','#2433ff':'Cobalt','#2f4a3a':'Forest','#7a2e22':'Oxblood','#f1f1ee':'White','#1f2a44':'Navy','#8a1f1a':'Race red','#2b5f73':'Teal','#5b6d4f':'Olive','#2d3034':'Graphite','#b4bac1':'Satin steel','#d9dee3':'Mirror steel','#45494e':'Black coated'};
+
+const T=['label','print','thread','drop','ruler','box'];
+const P=[
+{id:'heavyweight-hoodie',cat:'clothing',name:'Heavyweight hoodie',line:'Brushed-back fleece, double-layer hood, kangaroo pocket, rib cuffs and hem.',art:{t:'top',neck:'hood',pocket:'kanga'},colors:['#e9e4da','#151515','#8e9196','#2433ff','#2f4a3a','#7a2e22'],
+specs:[['Fabric','Cotton or cotton-polyester fleece, brushed back'],['Weight','320 to 450 gsm'],['Sizes','XS to 3XL, or your own size chart'],['Fits','Regular, boxy or oversized'],['Details','Double-layer hood, flat or round drawcords, metal or plastic tips']],custom:T},
+{id:'zip-hoodie',cat:'clothing',name:'Full-zip hoodie',line:'Fleece hoodie with a metal or nylon zip and split front pockets.',art:{t:'top',neck:'hood',zip:true,pocket:'welt'},colors:['#151515','#8e9196','#e9e4da','#1f2a44','#2f4a3a'],
+specs:[['Fabric','Cotton or cotton-polyester fleece'],['Weight','300 to 420 gsm'],['Sizes','XS to 3XL'],['Zip','Metal or nylon, branded pull available'],['Pockets','Split pouch or side seam']],custom:T},
+{id:'tracksuit',cat:'clothing',name:'Tracksuit',line:'Zip jacket and joggers in matching colours, plain or with side stripes.',art:{t:'set',a:{neck:'stand',zip:true,pocket:'welt',stripe:'#f1f1ee'},b:{cuff:true,stripe:'#f1f1ee'}},colors:['#151515','#1f2a44','#2f4a3a','#7a2e22','#8e9196'],
+specs:[['Fabric','Fleece, French terry or polyester tricot'],['Weight','280 to 400 gsm'],['Sizes','XS to 3XL'],['Details','Side stripes, zip pockets, cuffed or open hem'],['Sold as','Set, or jacket and pants apart']],custom:T},
+{id:'crewneck-sweatsuit',cat:'clothing',name:'Crewneck sweatsuit',line:'Crewneck sweatshirt and joggers cut from the same fleece.',art:{t:'set',a:{neck:'crew'},b:{cuff:true}},colors:['#8e9196','#e9e4da','#151515','#2f4a3a'],
+specs:[['Fabric','Cotton fleece or French terry'],['Weight','320 to 450 gsm'],['Sizes','XS to 3XL'],['Fits','Regular or relaxed'],['Washes','Garment dye or acid wash on request']],custom:T},
+{id:'heavyweight-tee',cat:'clothing',name:'Heavyweight T-shirt',line:'Thick cotton jersey, boxy or regular fit, ready for print.',art:{t:'top',neck:'crew',sleeve:'short',rib:false},colors:['#f1f1ee','#151515','#e9e4da','#8e9196','#2433ff'],
+specs:[['Fabric','Combed cotton single jersey'],['Weight','200 to 300 gsm'],['Sizes','XS to 3XL'],['Fits','Boxy, regular or oversized'],['Neck','Rib collar, taped shoulder seams']],custom:['label','print','thread','drop','ruler','box']},
+{id:'football-kit',cat:'teamwear',name:'Sublimated football kit',line:'Shirt and shorts printed edge to edge with your crest, names and numbers.',art:{t:'top',neck:'v',sleeve:'short',rib:false,stripe:'#f1f1ee'},colors:['#2433ff','#7a2e22','#151515','#2f4a3a','#f1f1ee'],
+specs:[['Fabric','Polyester interlock or mesh, moisture wicking'],['Weight','130 to 160 gsm'],['Sizes','Kids 4 years to adult 3XL'],['Print','Full sublimation, no minimum on names and numbers'],['Set','Shirt, shorts and matching socks']],custom:['print','num','label','drop','ruler','box']},
+{id:'training-tracksuit',cat:'teamwear',name:'Club training tracksuit',line:'Light polyester jacket and pants with your crest and colours.',art:{t:'set',a:{neck:'stand',zip:true,stripe:'#2433ff',rib:false,hem:false},b:{stripe:'#2433ff'}},colors:['#151515','#1f2a44','#f1f1ee','#7a2e22'],
+specs:[['Fabric','Polyester tricot or micro twill'],['Weight','180 to 260 gsm'],['Sizes','Kids to adult 3XL'],['Details','Zip pockets, ankle zips, crest embroidery'],['Reorders','Top-ups in the same colour through the season']],custom:['thread','print','num','drop','ruler','box']},
+{id:'uniform-polo',cat:'teamwear',name:'Uniform polo shirt',line:'Pique polo for staff and clubs, embroidered and packed by size.',art:{t:'top',neck:'polo',sleeve:'short',rib:false},colors:['#1f2a44','#f1f1ee','#151515','#2f4a3a','#8e9196'],
+specs:[['Fabric','Cotton or poly-cotton pique'],['Weight','180 to 240 gsm'],['Sizes','XS to 5XL, men and women'],['Branding','Chest and sleeve embroidery or print'],['Packing','By person, team or site']],custom:['thread','print','label','drop','ruler','box']},
+{id:'scrubs',cat:'teamwear',name:'Medical scrubs',line:'V-neck top and drawstring trousers in stretch poly-cotton.',art:{t:'set',a:{neck:'v',sleeve:'short',rib:false,pocket:'chest'},b:{}},colors:['#2b5f73','#1f2a44','#151515','#5b6d4f'],
+specs:[['Fabric','Poly-cotton or poly-viscose with stretch'],['Weight','160 to 220 gsm'],['Sizes','XS to 3XL'],['Details','Chest and side pockets, drawstring or elastic waist'],['Care','Industrial wash tested on request']],custom:['thread','label','drop','ruler','box']},
+{id:'crew-socks',cat:'hosiery',name:'Crew socks with your logo',line:'Combed cotton crew socks with a knitted-in logo and cushioned sole.',art:{t:'socks',trim:'#2433ff',logo:true},colors:['#f1f1ee','#151515','#8e9196','#e9e4da'],
+specs:[['Yarn','Combed cotton with nylon and elastane'],['Needle count','144 or 168 needle'],['Sizes','EU 35 to 47'],['Logo','Knitted-in jacquard or embroidery'],['Packing','Pairs on hooks, bands or boxes']],custom:['drop','label','box','ruler']},
+{id:'sports-socks',cat:'hosiery',name:'Ribbed sports socks',line:'Classic ribbed socks with stripes in your colours.',art:{t:'socks',trim:'#2433ff',stripes:true},colors:['#f1f1ee','#151515','#1f2a44','#7a2e22'],
+specs:[['Yarn','Cotton, polyester or bamboo blend'],['Rib','2x1 or 3x1'],['Sizes','EU 35 to 47'],['Stripes','Up to four colours'],['Sole','Terry cushion or plain']],custom:['drop','label','box','ruler']},
+{id:'grip-socks',cat:'hosiery',name:'Grip socks for teams',line:'Mid-calf football socks with grip dots on the sole.',art:{t:'socks',trim:'#151515',grip:true},colors:['#2433ff','#f1f1ee','#151515','#7a2e22'],
+specs:[['Yarn','Polyester and nylon blend'],['Grip','Silicone dots or pads on the sole'],['Sizes','Kids to adult'],['Colours','Club colours, dyed to match'],['Packing','Pairs in team bundles']],custom:['drop','label','box','ruler']},
+{id:'race-suit',cat:'moto',name:'Leather race suit',line:'One-piece leather suit with armour pockets, knee sliders and stretch panels.',art:{t:'moto'},colors:['#151515','#f1f1ee','#2433ff','#8a1f1a'],
+specs:[['Shell','Cowhide leather, 1.2 to 1.4 mm'],['Armour','Shoulder, elbow, knee and hip, tested to EN 1621-1'],['Extras','Knee sliders, stretch panels, back hump'],['Sizes','Standard sizes or made to measure'],['Rating','EN 17092 class to be confirmed per model']],custom:['drop','print','thread','ruler','label','shield']},
+{id:'touring-jacket',cat:'moto',name:'Textile touring jacket',line:'Abrasion-resistant textile jacket with armour, vents and a removable liner.',art:{t:'top',neck:'stand',zip:true,pocket:'welt',rib:false,armour:true},colors:['#2d3034','#151515','#5b6d4f','#8e9196'],
+specs:[['Shell','Polyester or polyamide textile, 600 to 1000 denier'],['Armour','Shoulder and elbow, back pocket'],['Weather','Removable waterproof and thermal liners'],['Sizes','XS to 4XL'],['Rating','EN 17092 class to be confirmed per model']],custom:['drop','thread','label','ruler','shield','box']},
+{id:'mayo-scissors',cat:'medical',name:'Mayo dissecting scissors',line:'Straight or curved blades, satin or mirror finish, your mark laser-etched.',art:{t:'tool',k:'scissors'},colors:['#b4bac1','#d9dee3','#45494e'],
+specs:[['Material','Surgical stainless steel'],['Lengths','14.5, 17 and 23 cm'],['Blades','Straight or curved'],['Finish','Satin, mirror or black coated'],['Marking','Your brand laser-etched']],custom:['laser','box','shield']},
+{id:'tissue-forceps',cat:'medical',name:'Tissue forceps',line:'Serrated grips with toothed or plain tips, in standard lengths.',art:{t:'tool',k:'forceps'},colors:['#b4bac1','#d9dee3','#45494e'],
+specs:[['Material','Surgical stainless steel'],['Lengths','12 to 20 cm'],['Tips','1x2 teeth or plain serrated'],['Finish','Satin or mirror'],['Marking','Your brand laser-etched']],custom:['laser','box','shield']},
+{id:'needle-holder',cat:'medical',name:'Needle holder',line:'Ratchet lock with fine jaws, plain or with tungsten carbide inserts.',art:{t:'tool',k:'needle'},colors:['#b4bac1','#d9dee3','#45494e'],
+specs:[['Material','Surgical stainless steel'],['Lengths','14 to 20 cm'],['Jaws','Serrated, or tungsten carbide inserts'],['Lock','Three-step ratchet'],['Marking','Your brand laser-etched']],custom:['laser','box','shield']}];
+const OPTN={label:'Your labels and tags',print:'Screen or puff print',thread:'Embroidery',drop:'Your colours',ruler:'Your size chart',box:'Your packaging',num:'Names and numbers',laser:'Laser marking',shield:'Test reports'};
+
+const CERTS=[
+{n:'OEKO-TEX Standard 100',c:['clothing','teamwear','hosiery'],w:'Fabric and trims tested for harmful substances.',f:'Clothing, uniforms and socks'},
+{n:'amfori BSCI or Sedex audit',c:['clothing','teamwear','hosiery','moto','medical'],w:'Independent check of working conditions and pay.',f:'All products'},
+{n:'ISO 9001',c:['clothing','teamwear','hosiery','moto','medical'],w:'Audited quality management system.',f:'All products'},
+{n:'CE type-examination to EN 17092',c:['moto'],w:'Issued by a notified body under EU PPE rules 2016/425, valid up to five years. Armour tested to EN 1621. Accepted in the UK.',f:'Motorbike suits'},
+{n:'ISO 13485 and CE under EU MDR',c:['medical'],w:'Device quality system and CE with the notified body number. For the US: FDA listing and the Import Alert 76-01 green list. The FDA issues no certificates.',f:'Medical tools'},
+{n:'GOTS or GRS',c:['clothing','teamwear','hosiery'],w:'Only if you offer organic or recycled fabric.',f:'Optional'}];
+
+const STEPS=[
+{n:'Brief',d:'Send a tech pack, a photo or a mood board, with quantities and dates.',w:'Day 1',k:'We check we can make it and say so plainly.'},
+{n:'Quote',d:'You get a unit price by quantity, the sample cost and a lead time.',w:'ph:Days',k:'Fabric, trims and print method agreed in writing.'},
+{n:'Sample',d:'We make your sample and send photos and a video before we post it.',w:'ph:Days',k:'Measurements against your size chart.'},
+{n:'Approve',d:'You sign off fit, colour and trims, or ask for one more round.',w:'Your call',k:'Approved sample kept as the reference for bulk.'},
+{n:'Bulk',d:'We cut, sew, print and pack your order with your labels and tags.',w:'ph:Weeks',k:'Checks on the line every day.'},
+{n:'Check and ship',d:'Final inspection, then air or sea freight to your door or forwarder.',w:'ph:Days',k:'Photos and a report before you pay the balance.'}];
+const QC=[
+{n:'Fabric in',d:'Every roll checked for weight, shade and faults.'},
+{n:'Cutting',d:'First pieces measured against the pattern.'},
+{n:'On the line',d:'Seams, stitches and prints checked through the day.'},
+{n:'Final check',d:'Random pieces checked to an agreed standard.',w:'ph:AQL level'},
+{n:'Packing',d:'Counts, sizes, labels and cartons checked against your order.'}];
+const DEPTS=[['Cutting','Fabric laid, marked and cut by size.'],['Stitching','Lines for fleece, jersey, sportswear and leather.'],['Print and embroidery','Screen, puff and sublimation print, logo embroidery.'],['Quality','Checks at every stage, with photos for you.'],['Packing','Your tags, polybags, barcodes and cartons.']];
+
+/* drawing */
+let U=0;
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return'#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
+function top(o,g){
+const c=o.c,d=shade(c,-.15),dd=shade(c,-.34),l=shade(c,.38),tr=o.trim||(lum(c)>.6?'#2a2a2a':'#f4f4f0'),long=o.sleeve!=='short';
+const B='M142 86 Q200 100 258 86 L272 96 L268 378 L132 378 L128 96 Z';
+const SL=long?'M128 96 C108 104 96 128 91 168 L73 334 L105 341 L131 196 Z':'M128 96 C110 102 92 118 82 146 L70 178 L108 192 L131 160 Z';
+const SR=long?'M272 96 C292 104 304 128 309 168 L327 334 L295 341 L269 196 Z':'M272 96 C290 102 308 118 318 146 L330 178 L292 192 L269 160 Z';
+let s='';
+if(o.neck==='hood')s+=`<path d="M152 94 C140 32 260 32 248 94 Z" fill="${dd}"/>`;
+s+=`<path d="${SL}" fill="${c}"/><path d="${SR}" fill="${c}"/><path d="${B}" fill="${c}"/><path d="${SL}" fill="url(#${g})"/><path d="${SR}" fill="url(#${g})"/><path d="${B}" fill="url(#${g})"/>`;
+s+=`<path d="M131 176 L141 182 L139 350 L132 352 Z" fill="${dd}" opacity=".28"/><path d="M269 176 L259 182 L261 350 L268 352 Z" fill="${dd}" opacity=".4"/>`;
+if(long)s+=`<path d="M86 236 Q99 243 112 236 M80 286 Q94 293 107 286 M314 236 Q301 243 288 236 M320 286 Q306 293 293 286" stroke="${dd}" stroke-opacity=".4" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+if(o.armour){const a=o.armour===true?shade(c,lum(c)>.5?-.32:.26):o.armour;s+=`<path d="M128 96 C112 102 101 118 97 140 L122 148 L135 104 Z" fill="${a}"/><path d="M272 96 C288 102 299 118 303 140 L278 148 L265 104 Z" fill="${a}"/><ellipse cx="91" cy="244" rx="13" ry="27" fill="${a}" transform="rotate(7 91 244)"/><ellipse cx="309" cy="244" rx="13" ry="27" fill="${a}" transform="rotate(-7 309 244)"/>`}
+if(o.stripe){if(long)s+=`<path d="M124 101 C107 109 98 131 93 170 L76 333 M276 101 C293 109 302 131 307 170 L324 333" stroke="${o.stripe}" stroke-width="8" fill="none"/>`;else s+=`<path d="M71 174 L108 188 M329 174 L292 188" stroke="${o.stripe}" stroke-width="9"/><path d="M135 198 L139 377 M265 198 L261 377" stroke="${o.stripe}" stroke-width="6"/>`}
+if(o.rib!==false){
+if(long)s+=`<path d="M73 334 L105 341 L103 364 L71 357 Z" fill="${d}"/><path d="M327 334 L295 341 L297 364 L329 357 Z" fill="${d}"/>`;
+if(o.hem!==false){let r='';for(let x=138;x<266;x+=7)r+=`M${x} 357 L${x} 377 `;s+=`<path d="M132 352 L268 352 L268 380 L132 380 Z" fill="${d}"/><path d="${r}" stroke="${dd}" stroke-opacity=".35" stroke-width="1.5"/>`}
+}else if(o.hem!==false){s+=`<path d="M135 368 L265 368" stroke="${dd}" stroke-opacity=".45" stroke-dasharray="5 4" stroke-width="1.6"/>`;if(!long)s+=`<path d="M75 168 L111 182 M325 168 L289 182" stroke="${dd}" stroke-opacity=".45" stroke-dasharray="5 4" stroke-width="1.6"/>`}
+if(o.pocket==='kanga')s+=`<path d="M152 272 L248 272 L262 346 L138 346 Z" fill="${dd}" fill-opacity=".14"/><path d="M152 272 L248 272 M152 272 L138 346 M248 272 L262 346" stroke="${dd}" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+if(o.pocket==='welt')s+=`<path d="M150 302 L168 262 M250 302 L232 262" stroke="${dd}" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+if(o.pocket==='chest')s+=`<path d="M222 142 h30 v34 h-30 Z" fill="none" stroke="${dd}" stroke-opacity=".6" stroke-width="2.5"/>`;
+if(o.zip){const y=o.neck==='hood'?108:92;s+=`<path d="M200 ${y} L200 ${o.hem===false?376:352}" stroke="${dd}" stroke-width="3.5"/><path d="M200 ${y} L200 ${o.hem===false?376:352}" stroke="${l}" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/><rect x="196" y="${y+6}" width="8" height="20" rx="3" fill="#c5cad0"/>`}
+if(o.neck==='hood'){s+=`<path d="M160 92 C162 52 238 52 240 92 Q200 126 160 92 Z" fill="${c}"/><path d="M160 92 C162 52 238 52 240 92 Q200 126 160 92 Z" fill="url(#${g})"/><path d="M172 92 C176 66 224 66 228 92 Q200 115 172 92 Z" fill="${dd}"/>`;
+if(!o.zip||true)s+=`<path d="M190 108 C188 130 186 150 185 170 M210 108 C212 130 214 150 215 168" stroke="${tr}" stroke-width="3.5" fill="none" stroke-linecap="round"/><rect x="181.5" y="168" width="7" height="14" rx="2.5" fill="#c5cad0"/><rect x="211.5" y="166" width="7" height="14" rx="2.5" fill="#c5cad0"/>`}
+if(o.neck==='crew')s+=`<path d="M164 86 Q200 96 236 86 Q200 120 164 86 Z" fill="${dd}"/><path d="M164 86 Q200 120 236 86" stroke="${d}" stroke-width="9" fill="none"/>`;
+if(o.neck==='v')s+=`<path d="M166 86 Q200 96 234 86 L200 134 Z" fill="${dd}"/><path d="M166 86 L200 134 L234 86" stroke="${o.stripe||d}" stroke-width="8" fill="none" stroke-linejoin="round"/>`;
+if(o.neck==='polo')s+=`<path d="M166 86 Q200 96 234 86 Q200 108 166 86 Z" fill="${dd}"/><rect x="193" y="100" width="14" height="62" fill="${d}"/><circle cx="200" cy="118" r="3" fill="${l}"/><circle cx="200" cy="142" r="3" fill="${l}"/><path d="M162 80 L198 104 L184 128 L154 98 Z" fill="${c}"/><path d="M238 80 L202 104 L216 128 L246 98 Z" fill="${c}"/><path d="M162 80 L198 104 L184 128 L154 98 Z M238 80 L202 104 L216 128 L246 98 Z" fill="none" stroke="${dd}" stroke-opacity=".45" stroke-width="2"/>`;
+if(o.neck==='stand')s+=`<path d="M168 66 L232 66 L236 94 Q200 104 164 94 Z" fill="${d}"/><path d="M168 66 L232 66" stroke="${l}" stroke-opacity=".6" stroke-width="2"/>`;
+s+=`<path d="${long?'M142 86 L128 96 C108 104 96 128 91 168 L73 334':'M142 86 L128 96 C110 102 92 118 82 146 L70 178'}" stroke="${l}" stroke-opacity=".75" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+return s}
+function pants(o,g){
+const c=o.c,d=shade(c,-.15),dd=shade(c,-.34),l=shade(c,.38),tr=lum(c)>.6?'#2a2a2a':'#f4f4f0';
+const L='M138 86 L262 86 L272 394 L214 398 L200 180 L186 398 L128 394 Z';
+let s=`<path d="${L}" fill="${c}"/><path d="${L}" fill="url(#${g})"/><path d="M200 180 L213 396 L205 396 L198 204 Z" fill="${dd}" opacity=".35"/>`;
+let r='';for(let x=144;x<260;x+=7)r+=`M${x} 64 L${x} 84 `;
+s+=`<path d="M138 60 L262 60 L262 88 L138 88 Z" fill="${d}"/><path d="${r}" stroke="${dd}" stroke-opacity=".3" stroke-width="1.5"/>`;
+s+=`<path d="M194 88 C192 104 190 116 188 130 M206 88 C208 104 210 116 212 128" stroke="${tr}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+s+=`<path d="M146 98 Q158 126 150 152 M254 98 Q242 126 250 152 M150 250 Q164 256 178 250 M222 250 Q236 256 250 250" stroke="${dd}" stroke-opacity=".45" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+if(o.stripe)s+=`<path d="M139 92 L129 392 M261 92 L271 392" stroke="${o.stripe}" stroke-width="7"/>`;
+if(o.armour)s+=`<rect x="143" y="252" width="36" height="62" rx="16" fill="${o.armour}"/><rect x="221" y="252" width="36" height="62" rx="16" fill="${o.armour}"/><rect x="150" y="300" width="22" height="12" rx="6" fill="${shade(o.armour,-.3)}"/><rect x="228" y="300" width="22" height="12" rx="6" fill="${shade(o.armour,-.3)}"/>`;
+if(o.cuff)s+=`<path d="M128 394 L186 398 L185 420 L129 416 Z" fill="${d}"/><path d="M214 398 L272 394 L271 416 L215 420 Z" fill="${d}"/>`;
+s+=`<path d="M138 86 L128 394" stroke="${l}" stroke-opacity=".75" stroke-width="2" fill="none"/>`;
+return s}
+function sock(c,o,g){
+const d=shade(c,-.14),dd=shade(c,-.32),l=shade(c,.4);let tr=o.trim;if(tr.toLowerCase()===c.toLowerCase())tr=c==='#2433ff'?'#f1f1ee':'#2433ff';
+const S='M150 40 L222 40 L222 236 C222 262 236 276 262 286 L300 300 C330 312 338 350 312 364 C296 372 262 372 226 360 L176 342 C150 332 150 306 150 284 Z';
+let r='';for(let x=156;x<220;x+=7)r+=`M${x} 44 L${x} 80 `;
+let s=`<path d="${S}" fill="${c}"/><path d="${S}" fill="url(#${g})"/><path d="M150 40 L222 40 L222 82 L150 82 Z" fill="${d}"/><path d="${r}" stroke="${dd}" stroke-opacity=".35" stroke-width="1.5"/>`;
+if(o.stripes)s+=`<path d="M150 98 H222 M150 116 H222" stroke="${tr}" stroke-width="9"/>`;
+s+=`<path d="M150 266 L150 290 C150 318 156 334 180 344 L200 350 C190 330 188 300 194 272 C180 270 164 268 150 266 Z" fill="${tr}"/><path d="M288 296 L300 300 C330 312 338 350 312 364 C302 369 290 371 276 371 C292 352 296 322 288 296 Z" fill="${tr}"/>`;
+s+=`<path d="M176 342 L226 360 C262 372 296 372 312 364 C296 368 262 366 230 354 Z" fill="${dd}" opacity=".35"/>`;
+if(o.logo)s+=`<path d="M172 128 L186 160 L200 128" stroke="${tr}" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/>`;
+if(o.grip)s+=[[206,356],[228,362],[250,366],[272,367],[293,363]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="${tr}"/>`).join('');
+s+=`<path d="M150 40 L150 284" stroke="${l}" stroke-opacity=".7" stroke-width="2"/>`;
+return s}
+function tool(k,m){
+const dk='#5d646c',rings=`<circle cx="164" cy="336" r="27" fill="none" stroke="url(#${m})" stroke-width="11"/><circle cx="236" cy="336" r="27" fill="none" stroke="url(#${m})" stroke-width="11"/><path d="M168 310 L194 214 L206 216 L183 313 Z M232 310 L206 214 L194 216 L217 313 Z" fill="url(#${m})"/>`;
+if(k==='scissors')return`<g transform="rotate(-28 200 220)">${rings}<path d="M192 220 L181 66 Q183 46 191 40 L207 214 Z" fill="url(#${m})"/><path d="M208 220 L219 66 Q217 46 209 40 L193 214 Z" fill="url(#${m})"/><path d="M200 46 L201 214" stroke="${dk}" stroke-opacity=".5" stroke-width="1.2"/><circle cx="200" cy="216" r="8" fill="${dk}"/><circle cx="200" cy="216" r="8" fill="none" stroke="#e8ebee" stroke-width="2"/></g>`;
+if(k==='needle'){let h='';for(let y=140;y<206;y+=9)h+=`M194 ${y} L206 ${y+9} M206 ${y} L194 ${y+9} `;return`<g transform="rotate(-28 200 220)">${rings}<path d="M193 220 L190 132 Q200 110 210 132 L207 220 Z" fill="url(#${m})"/><path d="${h}" stroke="${dk}" stroke-width="1.2" opacity=".7"/><path d="M182 292 l5 -7 l5 7 l5 -7 l5 7 l5 -7 l5 7" stroke="${dk}" stroke-width="2.2" fill="none"/><circle cx="200" cy="218" r="8" fill="${dk}"/><circle cx="200" cy="218" r="8" fill="none" stroke="#e8ebee" stroke-width="2"/></g>`}
+let sr='';for(let y=150;y<236;y+=9){const a=(y-48)*22/302;sr+=`M${(199-a-6).toFixed(1)} ${y} L${(199-a+5).toFixed(1)} ${y} M${(201+a-5).toFixed(1)} ${y} L${(201+a+6).toFixed(1)} ${y} `}
+return`<g transform="rotate(24 200 210)"><path d="M196 48 L168 342 Q168 354 178 354 L186 354 L204 52 Z" fill="url(#${m})"/><path d="M204 48 L232 342 Q232 354 222 354 L214 354 L196 52 Z" fill="url(#${m})"/><path d="M188 30 Q200 16 212 30 L212 58 L188 58 Z" fill="url(#${m})"/><path d="${sr}" stroke="${dk}" stroke-width="1.6" opacity=".7"/><path d="M174 346 l4 -8 l4 8 M218 346 l4 -8 l4 8" stroke="${dk}" stroke-width="1.6" fill="none"/></g>`}
+function art(p,col,label){
+col=col||p.colors[0];const a=p.art,g='g'+(U++),m=g+'m';let s='',sy=400,rx=118;
+if(a.t==='top')s=top({...a,c:col},g);
+else if(a.t==='set'){s=`<g transform="translate(146 132) scale(.66)">${pants({...a.b,c:col},g)}</g><g transform="translate(26 30) scale(.66)">${top({...a.a,c:col},g)}</g>`;sy=414;rx=130}
+else if(a.t==='moto'){const ar=lum(col)>.5?'#151515':'#efefeb',st=col==='#2433ff'?'#f1f1ee':'#2433ff';s=`<g transform="translate(60 124) scale(.7)">${pants({c:col,armour:ar,stripe:st},g)}</g><g transform="translate(60 16) scale(.7)">${top({c:col,neck:'stand',zip:true,rib:false,hem:false,armour:ar,stripe:st},g)}</g>`;sy=422;rx=92}
+else if(a.t==='socks'){s=`<g transform="translate(34 -6)">${sock(shade(col,-.08),a,g)}</g><g transform="translate(-30 30)">${sock(col,a,g)}</g>`;sy=414;rx=132}
+else{s=tool(a.k,m);sy=404;rx=96}
+const name=label||`${p.name}, ${CN[col]||'colour'}`;
+return`<svg viewBox="0 0 400 440" role="img" aria-label="${esc(name)} drawing"><defs><linearGradient id="${g}" x1="60" x2="340" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".46" stop-color="#fff" stop-opacity="0"/><stop offset=".54" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><linearGradient id="${m}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(col,.72)}"/><stop offset="1" stop-color="${shade(col,-.45)}"/></linearGradient></defs><ellipse cx="200" cy="${sy}" rx="${rx}" ry="10" fill="#000" opacity=".16"/>${s}</svg>`}
+
+/* state */
+const KEY='void-site-v1';
+let S={basket:[],form:{},step:0,done:null,cat:'all',search:'',pcol:{},hero:'#e9e4da'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toastEl=$('#toast');let tt;
+function toast(t){toastEl.innerHTML=ic('check')+esc(t);toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2200)}
+
+/* static renders */
+function swatches(colors,cur,attr){return colors.map(c=>`<button type="button" class="sw" ${attr}="${c}" aria-pressed="${c===cur}" aria-label="${esc(CN[c]||c)}" title="${esc(CN[c]||c)}"><i style="background:${c}"></i></button>`).join('')}
+function renderHero(){$('#heroArt').innerHTML=art(P[0],S.hero,'Heavyweight hoodie with callouts for label, drawcords, print and rib');$('#heroSw').innerHTML='<span class="l">Try a colour</span>'+swatches(['#e9e4da','#151515','#8e9196','#2f4a3a','#7a2e22','#f1f1ee'],S.hero,'data-hero')}
+function stepsHtml(list,ph=true){return list.map(s=>`<li class="step"><h3>${esc(s.n)}</h3><p>${esc(s.d)}</p>${s.w?`<p class="when">${ic('arrow','ico')}${s.w.startsWith('ph:')?`<span class="ph">${esc(s.w.slice(3))}</span>`:esc(s.w)}</p>`:''}${s.k?`<p class="chk"><b>We check:</b> ${esc(s.k)}</p>`:''}</li>`).join('')}
+function certHtml(c){return`<article class="cert"><div class="ttl">${ic('shield')}<div><h3>${esc(c.n)}</h3><p class="who-for">${esc(c.f)}</p></div></div><p class="mute small">${esc(c.w)}</p><dl><div><dt>Certificate no.</dt><dd><span class="ph">Add number</span></dd></div><div><dt>Valid until</dt><dd><span class="ph">Add date</span></dd></div><div><dt>Check it</dt><dd><span class="ph">Issuer link</span></dd></div></dl></article>`}
+function renderStatic(){
+const tiles=[{c:'clothing',p:0,col:'#e9e4da',cls:'cob'},{c:'teamwear',p:5,col:'#2433ff',cls:'f-art'},{c:'hosiery',p:9,col:'#f1f1ee',cls:'f-sand'},{c:'moto',p:12,col:'#f1f1ee',cls:'f-graph'},{c:'medical',p:14,col:'#b4bac1',cls:'f-art'}];
+$('#bento').innerHTML=tiles.map(t=>{const cat=CATS.find(c=>c.id===t.c),n=P.filter(p=>p.cat===t.c).length;return`<a class="tile ${t.cls}" href="#catalogue-${t.c}"><div class="t"><div><h3>${esc(cat.name)}</h3><p>${esc(cat.d)}. ${n} base styles.</p></div><span class="go" aria-hidden="true">${ic('arrow')}</span></div><div class="art">${art(P[t.p],t.col)}</div></a>`}).join('');
+$('#stepsHome').innerHTML=stepsHtml(STEPS);$('#stepsPl').innerHTML=stepsHtml(STEPS);$('#qcSteps').innerHTML=stepsHtml(QC.map(q=>({...q,k:''})));
+$('#certsHome').innerHTML=CERTS.map(certHtml).join('');$('#certsFactory').innerHTML=CERTS.map(certHtml).join('');
+$('#plOpts').innerHTML=['label','print','thread','drop','ruler','fabric','num','box'].map(k=>`<li>${ic(k)}${esc(k==='fabric'?'Fabric and weight':OPTN[k])}</li>`).join('');
+$('#ltBody').innerHTML=CATS.map(c=>`<tr><th scope="row">${esc(c.name)}</th><td><span class="ph">Pieces</span></td><td><span class="ph">Days</span></td><td><span class="ph">Weeks</span></td></tr>`).join('');
+$('#tpArt').innerHTML=tpArt();
+$('#depts').innerHTML=DEPTS.map(d=>`<article><div class="slot">${ic('camera')}Photo: ${esc(d[0].toLowerCase())}</div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></article>`).join('');
+$('#fcats').innerHTML=CATS.map(c=>`<li><a href="#catalogue-${c.id}">${esc(c.name)}</a></li>`).join('');
+$('#lineOpts').innerHTML=CATS.map(c=>`<label class="opt"><input type="checkbox" id="line-${c.id}">${esc(c.name)}</label>`).join('');
+}
+function tpArt(){
+const base=art(P[0],'#e9e4da','Tech pack drawing of a hoodie with measurement lines');
+const dims=`<g stroke="var(--acc)" stroke-width="1.6" fill="none"><path d="M132 410 L268 410 M132 404 L132 416 M268 404 L268 416"/><path d="M352 86 L352 378 M346 86 L358 86 M346 378 L358 378"/><path d="M40 98 L62 330 M34 98 L46 98 M56 330 L68 330"/></g><g fill="var(--acc)" font-family="Geist,system-ui,sans-serif" font-size="15" font-weight="600"><text x="200" y="432" text-anchor="middle">Chest width</text><text x="364" y="236" transform="rotate(90 364 236)" text-anchor="middle">Body length</text><text x="30" y="214" transform="rotate(-84 30 214)" text-anchor="middle">Sleeve</text></g>`;
+return base.replace('viewBox="0 0 400 440"','viewBox="0 0 400 444"').replace(/<ellipse[^>]*\/>/,'').replace('</svg>',dims+'</svg>')}
+
+/* catalogue */
+function card(p){const on=S.basket.includes(p.id);return`<article class="card"><a class="art" href="#product-${p.id}" tabindex="-1" aria-hidden="true">${art(p)}</a><div class="body"><span class="cat">${esc(catName(p.cat))}</span><h3><a href="#product-${p.id}">${esc(p.name)}</a></h3><p>${esc(p.line)}</p><span class="moq">Minimum order <span class="ph">Your MOQ</span></span><div class="row"><button type="button" class="btn sm b2 add" data-add="${p.id}" aria-pressed="${on}">${on?ic('check')+'In your list':ic('plus')+'Add to enquiry'}</button></div></div></article>`}
+function renderCat(){
+const f=S.cat||'all',q=(S.search||'').toLowerCase().trim();
+const list=P.filter(p=>(f==='all'||p.cat===f)&&(!q||(p.name+' '+p.line+' '+catName(p.cat)+' '+p.specs.map(s=>s[1]).join(' ')).toLowerCase().includes(q)));
+$('#chips').innerHTML=[{id:'all',name:'All'},...CATS].map(c=>`<button type="button" class="chip" data-cat="${c.id}" aria-pressed="${c.id===f}">${esc(c.name)} <small>${c.id==='all'?P.length:P.filter(p=>p.cat===c.id).length}</small></button>`).join('');
+const mine=`<article class="mine">${ic('ruler')}<h3>Not in the catalogue?</h3><p class="mute">We make to your own design from a tech pack, a reference garment or a photo.</p><a class="btn b2 sm" href="#private-label">How private label works</a></article>`;
+$('#cgrid').innerHTML=list.length?list.map(card).join('')+mine:`<div class="empty" style="grid-column:1/-1"><h3>No styles match "${esc(S.search)}"</h3><p class="mute">Try another word, or send us your own design.</p><button type="button" class="btn b2 sm" id="clearSearch">Clear the search</button></div>`;
+$('#cstat').textContent=`${list.length} ${list.length===1?'style':'styles'}${f!=='all'?' in '+catName(f):''}${q?' matching "'+S.search+'"':''}`}
+
+/* product */
+function renderProduct(id){
+const p=P.find(x=>x.id===id)||P[0],col=S.pcol[p.id]||p.colors[0],on=S.basket.includes(p.id);
+const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3);
+const certs=CERTS.filter(c=>c.c.includes(p.cat));
+document.title=p.name+' | VOID SUPPLY CO.';
+$('#pd').innerHTML=`<nav class="crumbs" aria-label="Breadcrumb"><a href="#catalogue">Catalogue</a><span aria-hidden="true">/</span><a href="#catalogue-${p.cat}">${esc(catName(p.cat))}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
+<div class="pd"><div class="stage"><div class="big" id="pdArt">${art(p,col)}</div><div class="swrow" role="group" aria-label="Colour">${'<span class="l">'+esc(CN[col]||'Colour')+'</span>'+swatches(p.colors,col,'data-pc')}</div><p class="note mute">Drawn preview. Your product photos replace it.</p></div>
+<div class="pinfo"><a class="cat" href="#catalogue-${p.cat}">${esc(catName(p.cat))}</a><h1 id="h-prod" tabindex="-1">${esc(p.name)}</h1><p class="lead">${esc(p.line)}</p>
+<dl class="kv"><div><dt>Minimum order</dt><dd><span class="ph">Pieces</span> per colour</dd></div><div><dt>Sample ready in</dt><dd><span class="ph">Days</span></dd></div><div><dt>Bulk production</dt><dd><span class="ph">Weeks</span></dd></div><div><dt>Made in</dt><dd><span class="ph">City</span>, Pakistan</dd></div></dl>
+<div class="btns"><button type="button" class="btn b1 add" data-add="${p.id}" aria-pressed="${on}">${on?ic('check')+'In your enquiry list':ic('plus')+'Add to enquiry list'}</button><a class="btn b2" href="#samples" data-sample="${p.id}">Request a sample</a></div>
+<div class="sec"><h3>Price guide</h3><table class="tiers"><thead><tr><th scope="col">Order size</th><th scope="col">Price per piece</th></tr></thead><tbody><tr><td><span class="ph">MOQ</span> pieces</td><td><span class="ph">From price</span></td></tr><tr><td><span class="ph">Mid</span> pieces</td><td><span class="ph">From price</span></td></tr><tr><td><span class="ph">Large</span> pieces</td><td><span class="ph">From price</span></td></tr></tbody></table><p class="small mute">Prices depend on fabric, print and packing. Your quote confirms them.</p></div>
+<div class="sec"><h3>Make it yours</h3><ul class="opts">${p.custom.map(k=>`<li>${ic(k)}${esc(OPTN[k])}</li>`).join('')}</ul></div>
+<div class="sec"><h3>Specifications</h3><table class="spec"><tbody>${p.specs.map(s=>`<tr><th scope="row">${esc(s[0])}</th><td>${esc(s[1])}</td></tr>`).join('')}</tbody></table><p class="small mute">Sample specs for the prototype. Replace them with yours in VOID HUB.</p></div>
+<div class="sec"><h3>Certificates for this product</h3>${certs.map(c=>`<p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${ic('shield')}<b>${esc(c.n)}</b><span class="ph">Add number</span></p>`).join('')}</div>
+<div class="sec"><h3>Common questions</h3><div class="faq">
+<details><summary>Can I mix colours and sizes in one order?</summary><p>Yes. The minimum is per colour, from <span class="ph">Pieces</span> pieces, and you split sizes any way you like inside it.</p></details>
+<details><summary>Do I need a tech pack?</summary><p>No. A photo, a sketch or a garment you post to us is enough to start. We draft the spec with you before the sample.</p></details>
+<details><summary>Is the sample cost taken off my order?</summary><p><span class="ph">Your sample policy</span></p></details>
+<details><summary>Can my inspector check the goods before shipping?</summary><p>Yes, any inspection company you choose. <span class="ph">Confirm</span></p></details>
+</div></div>
+</div></div>
+${rel.length?`<div class="sec" style="margin-top:clamp(48px,6vw,88px)"><h2>More ${esc(catName(p.cat).toLowerCase())}</h2><div class="grid rel">${rel.map(card).join('')}</div></div>`:''}`}
+
+/* basket */
+function renderBag(){
+$('#bcount').textContent=S.basket.length;
+const items=S.basket.map(id=>P.find(p=>p.id===id)).filter(Boolean);
+$('#bagBody').innerHTML=items.length?items.map(p=>`<div class="bitem"><div class="th">${art(p)}</div><div><a href="#product-${p.id}" data-close>${esc(p.name)}</a><small>${esc(catName(p.cat))}</small></div><button type="button" class="iconbtn" data-add="${p.id}" aria-label="Remove ${esc(p.name)}">${ic('x')}</button></div>`).join(''):`<div class="empty"><h3>Your list is empty</h3><p class="mute">Add styles from the catalogue, then ask for one price for all of them.</p></div>`;
+$('#picked').innerHTML=items.length?items.map(p=>`<span class="pchip">${esc(p.name)}<button type="button" data-add="${p.id}" aria-label="Remove ${esc(p.name)}">${ic('x')}</button></span>`).join(''):'<span class="mute small">No styles yet. That is fine: describe what you need below.</span>';
+$$('[data-add]').forEach(b=>{if(b.closest('.bitem')||b.closest('.pchip'))return;const on=S.basket.includes(b.dataset.add);b.setAttribute('aria-pressed',on);const big=b.classList.contains('b1');b.innerHTML=on?ic('check')+(big?'In your enquiry list':'In your list'):ic('plus')+(big?'Add to enquiry list':'Add to enquiry')})}
+function toggle(id,force){const i=S.basket.indexOf(id);if(i>-1&&force!==true){S.basket.splice(i,1)}else if(i===-1){S.basket.push(id);toast('Added to your enquiry list')}renderBag();save()}
+
+/* form */
+const FIELDS=()=>$$('#qform input:not([type=file]),#qform select,#qform textarea');
+function restoreForm(){FIELDS().forEach(e=>{if(!(e.id in S.form))return;if(e.type==='checkbox'||e.type==='radio')e.checked=!!S.form[e.id];else e.value=S.form[e.id]})}
+function showStep(){
+const done=S.done;
+$('#qwrap').hidden=!!done;$('#qdone').hidden=!done;
+if(done){$('#qdone').innerHTML=`<div class="done-card"><span class="tick">${ic('check')}</span><h2>Thanks, ${esc(done.name)}. Your request is ready.</h2><p class="lead" style="color:inherit">${done.styles.length?'Styles: '+esc(done.styles.join(', '))+'. ':''}On the live site we reply within <span class="ph">Hours</span> with a unit price, sample cost and lead time.</p><p class="small mute">Prototype: nothing was sent. On the live site this request arrives in VOID HUB as a new lead.</p><div class="btns"><button type="button" class="btn b2" id="again">Start a new request</button><a class="btn b1" href="#catalogue">Back to the catalogue</a></div></div>`;return}
+$$('#qform fieldset').forEach(f=>f.hidden=+f.dataset.step!==S.step);
+$$('#stepper li').forEach((li,i)=>{li.className=i===S.step?'on':i<S.step?'done':'';li.setAttribute('aria-current',i===S.step?'step':'false')});
+$('#back').hidden=S.step===0;$('#next').hidden=S.step===2;$('#submit').hidden=S.step!==2}
+function validate(){let ok=true,first=null;[['name',v=>v.trim()],['company',v=>v.trim()],['email',v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())],['country',v=>v]].forEach(([id,t])=>{const e=$('#'+id),bad=!t(e.value);e.setAttribute('aria-invalid',bad);$('#e-'+id).hidden=!bad;if(bad){ok=false;first=first||e}});if(first)first.focus();return ok}
+
+/* clocks */
+const ZONES=[['New York','America/New_York'],['Toronto','America/Toronto'],['London','Europe/London'],['Stockholm','Europe/Stockholm'],['Oslo','Europe/Oslo'],['Copenhagen','Europe/Copenhagen']];
+function tick(){const f=z=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:z}).format(new Date());try{$('#pkTime').textContent=f('Asia/Karachi');$('#clockList').innerHTML=ZONES.map(z=>`<li><span>${z[0]}</span><b>${f(z[1])}</b></li>`).join('')}catch(e){}}
+
+/* router */
+const TITLES={home:'VOID SUPPLY CO. | Private label clothing made in Pakistan',catalogue:'Catalogue | VOID SUPPLY CO.','private-label':'Private label process | VOID SUPPLY CO.',samples:'Samples and quote | VOID SUPPLY CO.',factory:'The factory | VOID SUPPLY CO.',contact:'Contact | VOID SUPPLY CO.',hub:'Website and VOID HUB | VOID SUPPLY CO.'};
+let first=true,cur='home';
+function parse(){const h=decodeURIComponent(location.hash.slice(1));if(!h||h==='home')return['home',''];if(h==='catalogue')return['catalogue','all'];if(h.startsWith('catalogue-'))return['catalogue',h.slice(10)];if(h.startsWith('product-'))return['product',h.slice(8)];if(TITLES[h])return[h,''];return null}
+function render(){
+const r=parse();if(!r)return;const[v,a]=r;cur=v;
+if(v==='catalogue'){S.cat=CATS.some(c=>c.id===a)?a:'all';renderCat()}
+if(v==='product')renderProduct(a);
+if(v==='samples')showStep();
+$$('.view').forEach(s=>s.hidden=s.dataset.view!==v);
+$$('[data-nav]').forEach(n=>n.dataset.nav===v||(v==='product'&&n.dataset.nav==='catalogue')?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current'));
+if(v!=='product')document.title=TITLES[v];
+if(!first){scrollTo(0,0);const h=document.querySelector(`.view[data-view="${v}"] h1`);h&&h.focus({preventScroll:true})}
+first=false;save()}
+function go(){if(document.startViewTransition&&!reduce.matches&&!first)document.startViewTransition(render);else render()}
+
+/* drawers */
+let lastFocus=null;
+function openD(id){lastFocus=document.activeElement;const d=$('#'+id);d.classList.add('open');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('open');setTimeout(()=>d.querySelector('button,a')?.focus(),50)}
+function closeD(){$$('.drawer.open').forEach(d=>{d.classList.remove('open');d.setAttribute('aria-hidden','true')});$('#scrim').classList.remove('open');lastFocus&&lastFocus.focus&&lastFocus.focus()}
+
+/* events */
+document.addEventListener('click',e=>{
+const t=e.target;
+const add=t.closest('[data-add]');if(add){e.preventDefault();toggle(add.dataset.add);return}
+const sm=t.closest('[data-sample]');if(sm){toggle(sm.dataset.sample,true);S.form['need-sample']=true;S.form['need-both']=false;S.form['need-price']=false;S.form['line-'+(P.find(p=>p.id===sm.dataset.sample)||{}).cat]=true;S.step=0;S.done=null;restoreForm();save()}
+const hs=t.closest('[data-hero]');if(hs){S.hero=hs.dataset.hero;renderHero();save();return}
+const pc=t.closest('[data-pc]');if(pc){const r=parse();const p=P.find(x=>x.id===(r&&r[1]))||P[0];S.pcol[p.id]=pc.dataset.pc;$('#pdArt').innerHTML=art(p,pc.dataset.pc);const row=pc.parentElement;row.innerHTML='<span class="l">'+esc(CN[pc.dataset.pc]||'Colour')+'</span>'+swatches(p.colors,pc.dataset.pc,'data-pc');row.querySelector(`[data-pc="${pc.dataset.pc}"]`).focus();save();return}
+const cat=t.closest('[data-cat]');if(cat){location.hash=cat.dataset.cat==='all'?'catalogue':'catalogue-'+cat.dataset.cat;return}
+if(t.closest('#clearSearch')){S.search='';$('#csearch').value='';renderCat();save();return}
+const op=t.closest('[data-open]');if(op){openD(op.dataset.open);return}
+if(t.closest('[data-close]')||t.id==='scrim'){closeD()}
+if(t.closest('#again')){S.done=null;S.step=0;showStep();save();$('#need-both').checked=true;$('#qwrap').scrollIntoView({block:'start'});return}
+if(t.closest('#skip')){e.preventDefault();$('#main').focus();return}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.drawer.open'))closeD()});
+$('#csearch').addEventListener('input',e=>{S.search=e.target.value;renderCat();save()});
+$('#qform').addEventListener('input',e=>{const el=e.target;if(!el.id||el.type==='file')return;if(el.type==='radio'){$$(`#qform input[name="${el.name}"]`).forEach(r=>S.form[r.id]=r.checked)}else S.form[el.id]=el.type==='checkbox'?el.checked:el.value;if(el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid','false');const er=$('#e-'+el.id);er&&(er.hidden=true)}save()});
+$('#next').addEventListener('click',()=>{S.step=Math.min(2,S.step+1);showStep();save();$('#qwrap').scrollIntoView({block:'start'});$(`#qform fieldset[data-step="${S.step}"] legend`)?.scrollIntoView({block:'nearest'})});
+$('#back').addEventListener('click',()=>{S.step=Math.max(0,S.step-1);showStep();save()});
+$('#qform').addEventListener('submit',e=>{e.preventDefault();if(S.step!==2){$('#next').click();return}if(!validate())return;
+S.done={name:$('#name').value.trim().split(' ')[0],styles:S.basket.map(id=>(P.find(p=>p.id===id)||{}).name).filter(Boolean)};S.form={};S.basket=[];S.step=0;$('#qform').reset();renderBag();showStep();save();scrollTo(0,0)});
+const fi=$('#files'),drop=$('#drop');
+function showFiles(list){$('#flist').innerHTML=[...list].map(f=>`<li>${ic('file')}${esc(f.name)} <span class="mute">${(f.size/1048576).toFixed(1)} MB</span></li>`).join('')}
+fi.addEventListener('change',()=>showFiles(fi.files));
+['dragenter','dragover'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(x=>drop.addEventListener(x,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length)showFiles(e.dataTransfer.files)});
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const n=$('#cname').value.trim();$('#cnote').textContent=`Prototype: nothing was sent${n?', '+n:''}. On the live site this message reaches VOID HUB and you get an alert.`;e.target.reset();S.cform={};save()});
+$('#cform').addEventListener('input',e=>{S.cform=S.cform||{};S.cform[e.target.id]=e.target.value;save()});
+addEventListener('hashchange',go);
+
+/* boot */
+function boot(d){
+let ls={};try{ls=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+S=Object.assign(S,ls,d&&typeof d==='object'&&!Array.isArray(d)?d:{});
+if(!Array.isArray(S.basket))S.basket=[];if(!S.form||typeof S.form!=='object')S.form={};if(!S.pcol)S.pcol={};
+renderStatic();renderHero();restoreForm();
+if(S.cform)Object.entries(S.cform).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.value=v});
+$('#csearch').value=S.search||'';
+renderBag();render();tick();setInterval(tick,30000)}
+const H=window.claude?.hot;
+try{H?.snapshot?.(()=>S)}catch(e){}
+if(H?.ready)H.ready(boot);else boot(H?.data??{});
+}
+</script>
+</body>
+</html>
