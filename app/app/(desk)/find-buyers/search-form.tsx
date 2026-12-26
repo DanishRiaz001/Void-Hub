@@ -14,9 +14,11 @@ type Props = {
   where: (Choice & { inText: string; rule: Rule })[];
   sizes: Choice[];
   offers: Choice[];
+  /** The medical specialties, in order, the first one meaning "no specialty chosen". */
+  specialties: Choice[];
   /** Kinds of product, such as medical, that have a product with its certificate. */
   certified: string[];
-  chosen: { who: string; where: string; size: string; offer: string; typed: string; repeat: boolean };
+  chosen: { who: string; where: string; size: string; offer: string; typed: string; specialty: string; repeat: boolean };
 };
 
 function Picker({ title, name, choices, value, pick, note }: {
@@ -34,23 +36,33 @@ function Picker({ title, name, choices, value, pick, note }: {
   );
 }
 
-export function SearchForm({ who, where, sizes, offers, certified, chosen }: Props) {
+export function SearchForm({ who, where, sizes, offers, specialties, certified, chosen }: Props) {
   const [state, search, pending] = useActionState(startSearch, {});
   const [buyer, setBuyer] = useState(chosen.who);
   const [country, setCountry] = useState(chosen.where);
   const [size, setSize] = useState(chosen.size);
   const [offer, setOffer] = useState(chosen.offer);
   const [typed, setTyped] = useState(chosen.typed);
+  const [specialty, setSpecialty] = useState(chosen.specialty);
   const [repeat, setRepeat] = useState(chosen.repeat);
   const place = where.find(({ value }) => value === country);
   const need = certificateNeed(typed);
   const isTyped = typed.trim() !== "";
   const locked = offers.some(({ disabled }) => disabled);
+  const isMedical = buyer === "Medical suppliers";
+
+  const pickBuyer = (value: string) => {
+    setBuyer(value);
+    if (value !== "Medical suppliers") setSpecialty(specialties[0].value);
+  };
 
   return (
     <form action={search} aria-label="Search for buyers">
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <Picker title="Who buys from you?" name="who" choices={who.map((value) => ({ value, label: value }))} value={buyer} pick={setBuyer} />
+        <Picker title="Who buys from you?" name="who" choices={who.map((value) => ({ value, label: value }))} value={buyer} pick={pickBuyer} />
+        {isMedical && (
+          <Picker title="Which specialty?" name="specialty" choices={specialties} value={specialty} pick={setSpecialty} />
+        )}
         <Picker
           title="Where are they?"
           name="where"

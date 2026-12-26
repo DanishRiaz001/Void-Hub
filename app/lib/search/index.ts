@@ -11,7 +11,7 @@ export function getSearchProvider(): SearchProvider {
 
 export { isSkippedSite, toPlainDomain } from "./domain";
 export { findCompanies, type CompanySearch, type FoundCompany } from "./find-companies";
-export { buildSearchPhrases, cleanProduct, type SearchChoices } from "./phrases";
+export { buildSearchPhrases, cleanProduct, cleanSpecialty, type SearchChoices } from "./phrases";
 export {
   SearchError,
   type SearchErrorCode,

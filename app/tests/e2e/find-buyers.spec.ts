@@ -246,6 +246,33 @@ test("problems say what happened and what to do", async ({ page }) => {
   await picture(page, "not-connected-390");
 });
 
+test("a medical specialty only shows for medical suppliers, and any country can be chosen", async ({ page }) => {
+  await page.setViewportSize({ width: 1360, height: 1080 });
+  const owner = await newOwner("specialty");
+  await addProduct(owner.workspace, "Surgical scissors", { category: "medical", certificate_needed: true });
+  await signIn(page, owner);
+  await page.goto("/find-buyers");
+
+  await expect(page.getByLabel("Which specialty?")).toBeHidden();
+  await page.getByLabel("Who buys from you?").selectOption({ label: "Medical suppliers" });
+  await expect(page.getByLabel("Which specialty?")).toBeVisible();
+  await expect(page.getByLabel("Which specialty?")).toHaveValue("Any specialty");
+
+  // A country outside the old 6-country list is selectable, and still waits for permission, not "allowed".
+  await page.getByLabel("Where are they?").selectOption({ label: "Brazil" });
+  await expect(page.getByText("Confirm permission for each contact in Brazil")).toBeVisible();
+  await page.getByLabel("Where are they?").selectOption({ label: "Mexico" });
+  await expect(page.getByText("Confirm permission for each contact in Mexico")).toBeVisible();
+
+  await page.getByLabel("Which specialty?").selectOption({ label: "Neurosurgeons" });
+  await page.getByLabel("Who buys from you?").selectOption({ label: "Clothing brands" });
+  await expect(page.getByLabel("Which specialty?")).toBeHidden();
+
+  // Switching back to Medical suppliers resets the specialty, instead of keeping the old choice hidden.
+  await page.getByLabel("Who buys from you?").selectOption({ label: "Medical suppliers" });
+  await expect(page.getByLabel("Which specialty?")).toHaveValue("Any specialty");
+});
+
 test("another owner's search cannot be opened", async ({ page }) => {
   const [first, second] = [await newOwner("first"), await newOwner("second")];
   const product = await addProduct(first.workspace, "Hoodies");

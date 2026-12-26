@@ -4,9 +4,10 @@ import { ButtonLink } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Panel } from "@/components/ui/panel";
 import { EmptyState, ErrorState } from "@/components/ui/states";
-import { businessSizes, buyerTypes, mayOffer, placeInText, places, ruleFor } from "@/lib/find-buyers/choices";
+import { businessSizes, buyerTypes, mayOffer, medicalSpecialties, placeInText, ruleFor } from "@/lib/find-buyers/choices";
 import { loadCountryRules } from "@/lib/find-buyers/load";
 import { certificateNeed } from "@/lib/find-buyers/typed-product";
+import { countries } from "@/lib/leads/countries";
 import { hasWorkspace } from "@/lib/leads/records";
 import { listProducts, listSearches, loadSearchView, type SavedSearch, type SearchView } from "@/lib/find-buyers/view";
 import { newBusinesses } from "@/lib/scout/scout";
@@ -18,8 +19,8 @@ import { SocialProfiles } from "./social-profiles";
 export const metadata: Metadata = { title: "Find buyers" };
 export const maxDuration = 300;
 
-const searchName = ({ buyer_type, country, product, product_text }: SavedSearch) =>
-  `${buyer_type} in ${placeInText(country)}${product_text || product ? `, ${product_text || product?.name}` : ""}`;
+const searchName = ({ buyer_type, country, product, product_text, specialty }: SavedSearch) =>
+  `${buyer_type}${specialty ? ` (${specialty})` : ""} in ${placeInText(country)}${product_text || product ? `, ${product_text || product?.name}` : ""}`;
 
 export default async function FindBuyersPage({ searchParams }: PageProps<"/find-buyers">) {
   if (!(await hasWorkspace())) {
@@ -58,20 +59,22 @@ export default async function FindBuyersPage({ searchParams }: PageProps<"/find-
           <SearchForm
             key={current?.id ?? "new"}
             who={[...buyerTypes]}
-            where={places.map(({ code, name, inText }) => ({ value: code, label: name, inText, rule: ruleFor(rules, code) }))}
+            where={countries.map(({ code, name }) => ({ value: code, label: name, inText: placeInText(code), rule: ruleFor(rules, code) }))}
             sizes={businessSizes.map(({ value, label }) => ({ value, label }))}
             offers={products.map((product) => ({
               value: product.id,
               label: mayOffer(product) ? product.name : `${product.name} (needs a certificate)`,
               disabled: !mayOffer(product),
             }))}
+            specialties={medicalSpecialties.map((value) => ({ value, label: value }))}
             certified={certified}
             chosen={{
               who: buyerTypes.find((type) => type === current?.buyer_type) ?? buyerTypes[0],
-              where: places.find(({ code }) => code === current?.country)?.code ?? places[0].code,
+              where: countries.find(({ code }) => code === current?.country)?.code ?? "US",
               size: businessSizes.find(({ value }) => value === current?.size)?.value ?? businessSizes[0].value,
               offer: offer?.id ?? "",
               typed,
+              specialty: medicalSpecialties.find((value) => value === current?.specialty) ?? medicalSpecialties[0],
               repeat: current?.repeat_daily ?? false,
             }}
           />

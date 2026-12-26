@@ -11,6 +11,7 @@ export type SavedSearch = {
   buyer_type: string;
   country: string;
   size: string;
+  specialty: string | null;
   product_id: string | null;
   product_text: string;
   repeat_daily: boolean;
@@ -89,7 +90,7 @@ const readProblems: Record<string, string> = {
   no_text: "The website has too little text to read. Open it yourself.",
 };
 
-const searchColumns = `id, buyer_type, country, size, product_id, product_text, repeat_daily, last_run_at, last_result,
+const searchColumns = `id, buyer_type, country, size, specialty, product_id, product_text, repeat_daily, last_run_at, last_result,
   product:products!searches_product_id_fkey(name)`;
 
 export type SavedProduct = OfferProduct & Pick<ProductRecord, "category">;

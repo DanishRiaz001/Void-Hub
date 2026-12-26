@@ -28,7 +28,7 @@ function stoppedEarly(problem: SearchError | null): string | null {
 }
 
 async function searchTheWeb(
-  choices: { buyerType: string; country: string; product: string; size: "small" | "any" },
+  choices: { buyerType: string; country: string; product: string; size: "small" | "any"; specialty?: string },
   known: string[],
   signal: AbortSignal,
 ) {
@@ -43,10 +43,13 @@ export const runSearchJob: JobHandler<"run_search"> = async (job, { db, signal }
   const workspaceId = job.workspace_id;
   const { data: search, error } = await db
     .from("searches")
-    .select("id, buyer_type, country, size, product_id, product_text")
+    .select("id, buyer_type, country, size, specialty, product_id, product_text")
     .eq("workspace_id", workspaceId)
     .eq("id", job.payload.search_id)
-    .maybeSingle<{ id: string; buyer_type: string; country: string; size: "small" | "any"; product_id: string | null; product_text: string }>();
+    .maybeSingle<{
+      id: string; buyer_type: string; country: string; size: "small" | "any"; specialty: string | null; product_id: string | null;
+      product_text: string;
+    }>();
   if (error) throw new Error("Could not load the search.");
   if (!search) return;
 
@@ -62,7 +65,7 @@ export const runSearchJob: JobHandler<"run_search"> = async (job, { db, signal }
 
   const known = await knownDomains(db, workspaceId);
   const found: CompanySearch = await searchTheWeb(
-    { buyerType: search.buyer_type, country: search.country, product: wanted, size: search.size },
+    { buyerType: search.buyer_type, country: search.country, product: wanted, size: search.size, specialty: search.specialty ?? undefined },
     known,
     signal,
   );

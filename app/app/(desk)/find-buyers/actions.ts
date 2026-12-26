@@ -5,12 +5,13 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { logActivity } from "@/lib/activity";
-import { buyerTypes, businessSizes, goodScore, notRefused, places } from "@/lib/find-buyers/choices";
+import { buyerTypes, businessSizes, goodScore, medicalSpecialties, notRefused } from "@/lib/find-buyers/choices";
 import { loadOfferable } from "@/lib/find-buyers/load";
 import { longestTyped } from "@/lib/find-buyers/typed-product";
 import { planProfiles } from "@/lib/find-profiles";
 import { enqueue, work, type JobType } from "@/lib/jobs";
 import { jobHandlers } from "@/lib/jobs/register";
+import { isCountry } from "@/lib/leads/countries";
 import { buildSearchPhrases, cleanProduct } from "@/lib/search";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { requireWorkspace } from "@/lib/workspace";
@@ -24,10 +25,11 @@ const id = z.uuid();
 
 const choices = z.object({
   who: z.enum(buyerTypes, "Choose who buys from you."),
-  where: z.enum(places.map(({ code }) => code), "Choose where they are."),
+  where: z.string().refine(isCountry, "Choose where they are."),
   size: z.enum(businessSizes.map(({ value }) => value), "Choose how big their business should be.").default("small"),
   typed: z.string().trim().max(longestTyped, `Use ${longestTyped} letters or fewer for the product name.`).default(""),
   offer: z.union([z.uuid(), z.literal("")], "Choose what you will offer.").default(""),
+  specialty: z.enum(medicalSpecialties, "Choose a medical specialty.").default(medicalSpecialties[0]),
 });
 
 // Work starts at once and goes on after the answer. What is left over is done by the worker.
@@ -45,8 +47,9 @@ export async function startSearch(_previous: FindState, form: FormData): Promise
   const { supabase, workspace } = await requireWorkspace();
   const parsed = choices.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { error: parsed.error.issues[0].message };
-  const { who, where, size, offer, typed } = parsed.data;
+  const { who, where, size, offer, typed, specialty: specialtyField } = parsed.data;
   const repeat_daily = form.get("repeat") === "on";
+  const specialty = who === "Medical suppliers" && specialtyField !== medicalSpecialties[0] ? specialtyField : null;
 
   if (!offer && !typed) return { error: "Choose what you will offer, or type a product name." };
   const [product] = offer ? await loadOfferable(supabase, workspace.id, offer) : [];
@@ -55,7 +58,7 @@ export async function startSearch(_previous: FindState, form: FormData): Promise
   let query: string;
   try {
     if (typed) product_text = cleanProduct(typed);
-    query = buildSearchPhrases({ buyerType: who, country: where, product: product_text || product.name, size }).join("\n");
+    query = buildSearchPhrases({ buyerType: who, country: where, product: product_text || product.name, size, specialty: specialty ?? undefined }).join("\n");
   } catch {
     return {
       error: typed
@@ -64,7 +67,7 @@ export async function startSearch(_previous: FindState, form: FormData): Promise
     };
   }
 
-  const search = { workspace_id: workspace.id, buyer_type: who, country: where, size, product_id: offer || null, product_text, query, repeat_daily };
+  const search = { workspace_id: workspace.id, buyer_type: who, country: where, size, specialty, product_id: offer || null, product_text, query, repeat_daily };
   const saved = await saveSearch(supabase, search);
   if (saved.error) return { error: notSaved };
 
@@ -86,27 +89,27 @@ export async function startSearch(_previous: FindState, form: FormData): Promise
 }
 
 type NewSearch = {
-  workspace_id: string; buyer_type: string; country: string; size: string; product_id: string | null; product_text: string; query: string;
-  repeat_daily: boolean;
+  workspace_id: string; buyer_type: string; country: string; size: string; specialty: string | null; product_id: string | null;
+  product_text: string; query: string; repeat_daily: boolean;
 };
 
-/** The same choices use the same search again. The database cannot compare an empty product, so that one is looked up first. */
+/**
+ * The same choices use the same search again. The database cannot compare an empty product or an unset specialty,
+ * so those are looked up by hand whenever either one is missing.
+ */
 async function saveSearch(supabase: Awaited<ReturnType<typeof requireWorkspace>>["supabase"], search: NewSearch) {
   const searches = supabase.from("searches");
-  if (search.product_id) {
+  if (search.product_id && search.specialty) {
     return searches
-      .upsert(search, { onConflict: "workspace_id,buyer_type,country,product_id,product_text,size" })
+      .upsert(search, { onConflict: "workspace_id,buyer_type,country,product_id,product_text,size,specialty" })
       .select("id")
       .single<{ id: string }>();
   }
-  const { workspace_id, buyer_type, country, size, product_text } = search;
-  const known = await searches
-    .select("id")
-    .match({ workspace_id, buyer_type, country, size, product_text })
-    .is("product_id", null)
-    .order("created_at")
-    .limit(1)
-    .maybeSingle<{ id: string }>();
+  const { workspace_id, buyer_type, country, size, product_id, product_text, specialty } = search;
+  let findKnown = searches.select("id").match({ workspace_id, buyer_type, country, size, product_text });
+  findKnown = product_id ? findKnown.eq("product_id", product_id) : findKnown.is("product_id", null);
+  findKnown = specialty ? findKnown.eq("specialty", specialty) : findKnown.is("specialty", null);
+  const known = await findKnown.order("created_at").limit(1).maybeSingle<{ id: string }>();
   if (known.error) return known;
   const { query, repeat_daily } = search;
   const save = known.data

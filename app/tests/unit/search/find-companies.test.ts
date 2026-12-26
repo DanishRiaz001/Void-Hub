@@ -184,3 +184,46 @@ describe("buildSearchPhrases", () => {
     expect(() => buildSearchPhrases(bad)).toThrow(/^Choose/);
   });
 });
+
+describe("a medical specialty", () => {
+  const medical = { buyerType: "Medical suppliers", country: "US", product: "Surgical scissors" };
+
+  test("with no specialty chosen, phrases are byte-identical to today's medical-supplier phrases", () => {
+    const plain = buildSearchPhrases(medical);
+    expect(buildSearchPhrases({ ...medical, specialty: undefined })).toEqual(plain);
+    expect(buildSearchPhrases({ ...medical, specialty: "Any specialty" })).toEqual(plain);
+    expect(buildSearchPhrases({ ...medical, specialty: "" })).toEqual(plain);
+    expect(plain).toEqual([
+      'medical supply company surgical scissors "about us" USA',
+      'surgical scissors distributor "request a catalog" USA',
+      'surgical and medical supplier surgical scissors "become a dealer" USA',
+      'independent medical supplier surgical scissors own brand "contact us" USA',
+    ]);
+  });
+
+  test("a real specialty is worked into every phrase", () => {
+    const phrases = buildSearchPhrases({ ...medical, specialty: "Neurosurgeons" });
+    expect(phrases.length).toBeGreaterThanOrEqual(3);
+    for (const phrase of phrases) {
+      expect(phrase).toContain("neurosurgeons");
+      expect(phrase).toContain("surgical scissors");
+      expect(phrase).toMatch(/USA$/);
+      expect(phrase).not.toMatch(/[{}]/);
+    }
+    expect(phrases).not.toEqual(buildSearchPhrases(medical));
+  });
+
+  test("a specialty is only worked in for medical suppliers, not other buyer types", () => {
+    const phrases = buildSearchPhrases({ buyerType: "Clothing brands", country: "US", product: "hoodie", specialty: "Neurosurgeons" });
+    expect(phrases).toEqual(buildSearchPhrases({ buyerType: "Clothing brands", country: "US", product: "hoodie" }));
+    for (const phrase of phrases) expect(phrase).not.toContain("neurosurgeon");
+  });
+
+  test("a specialty works together with the small-business size qualifier", () => {
+    const phrases = buildSearchPhrases({ ...medical, specialty: "Spine surgeons", size: "small" });
+    for (const phrase of phrases) {
+      expect(phrase).toContain("spine surgeons");
+      expect(phrase).toMatch(/small business USA$/);
+    }
+  });
+});

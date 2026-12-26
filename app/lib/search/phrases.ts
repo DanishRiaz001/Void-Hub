@@ -1,4 +1,4 @@
-export type SearchChoices = { buyerType: string; country: string; product: string; size?: "small" | "any" };
+export type SearchChoices = { buyerType: string; country: string; product: string; size?: "small" | "any"; specialty?: string };
 
 // Every phrase asks for words that stand on the pages of a business, such as "our story" or "stockists".
 // A phrase with only the product name would find product pages.
@@ -47,6 +47,15 @@ const phrasesByBuyer: Record<string, string[]> = {
   ],
 };
 
+// Used instead of phrasesByBuyer["medical supplier"] when a real specialty (not "Any specialty") is chosen,
+// to target the surgeons who would buy that instrument line rather than medical suppliers in general.
+const medicalSpecialtyPhrases = (specialty: string): string[] => [
+  `${specialty} instrument supplier {product} "about us" {country}`,
+  `${specialty} instrument distributor {product} "request a catalog" {country}`,
+  `surgical instrument supplier for ${specialty} {product} "become a dealer" {country}`,
+  `independent ${specialty} instrument supplier {product} own brand "contact us" {country}`,
+];
+
 const anyBuyer = [
   '{buyer} {product} "about us" {country}',
   '{buyer} {product} "wholesale inquiries" {country}',
@@ -86,12 +95,22 @@ function clean(value: string, question: string): string {
 /** A product name that the owner typed, without signs that a search service reads as commands. */
 export const cleanProduct = (typed: string) => clean(typed, "Type a product name with letters, such as velour tracksuit.");
 
+/** A medical specialty, cleaned the same way as a product name. */
+export const cleanSpecialty = (typed: string) => clean(typed, "Choose a medical specialty.");
+
+const noSpecialtyChosen = (specialty: string | undefined) => !specialty || specialty.trim().toLowerCase() === "any specialty";
+
 export function buildSearchPhrases(choices: SearchChoices): string[] {
   const buyer = clean(choices.buyerType, "Choose who buys from you.");
   const product = clean(choices.product, "Choose what you will offer.");
   const country = countryName(countryCode(choices.country));
   const kind = buyer.replace(/s$/, "");
-  const templates = Object.hasOwn(phrasesByBuyer, kind) ? phrasesByBuyer[kind] : anyBuyer;
+  const specialty = kind === "medical supplier" && !noSpecialtyChosen(choices.specialty) ? cleanSpecialty(choices.specialty!) : "";
+  const templates = specialty
+    ? medicalSpecialtyPhrases(specialty)
+    : Object.hasOwn(phrasesByBuyer, kind)
+      ? phrasesByBuyer[kind]
+      : anyBuyer;
   // Biases results toward small, independent shops instead of big manufacturers. A plain extra term, never a "-word" exclusion the search service may not support.
   const sized = choices.size === "small" ? templates.map((template) => template.replace(/\{country\}$/, "small business {country}")) : templates;
   return sized.map((template) =>
